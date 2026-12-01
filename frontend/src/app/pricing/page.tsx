@@ -17,10 +17,6 @@ const ALL_PLANS = [
     features: ['LED backdrop with fully custom visual themes','Live motion graphics overlay on 4K feed','Multi-camera 4K video production','Professional colour grade on all footage','Vertical & horizontal social media cuts included','Sennheiser microphone setup throughout'],
   },
   {
-    price: '₹25,000', unit: '+ GST / hour', name: 'Become a Podcaster', min: 'Minimum 1 hour', slug: 'become-a-podcaster',
-    features: ['Acoustically isolated near-silent recording room','Professional teleprompter for seamless delivery','Screen capture integration for slide-based content','Consistent multi-point lighting for long shoots','Multiple backdrop options: white, black, colour','Ideal for solo or 2-person class sessions'],
-  },
-  {
     price: '₹15,000', unit: '+ GST / hour', name: 'Monologue Shoot', min: 'Minimum 1 hour',  slug: 'monologue-shoot',
     features: ['Digitek professional teleprompter with tablet remote','Three-point lighting, broadcast standard','Multi-angle Sony Alpha 4K camera coverage','Colour-graded footage delivered post-session','Same-day export available on request','Perfect for creators, educators, and speakers'],
   },
@@ -105,7 +101,7 @@ export default function PricingPage() {
                 {/* Bottom CTA */}
                 <div className="p-6 pt-0 space-y-2">
                   <Link
-                    href="/register"
+                    href="/contact"
                     className="block w-full text-center bg-gray-900 dark:bg-black hover:bg-[#E5312A] text-white font-bold py-4 text-[11px] tracking-[0.22em] uppercase transition-colors"
                   >
                     Book Now

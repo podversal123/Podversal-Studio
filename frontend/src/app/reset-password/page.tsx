@@ -10,7 +10,6 @@ import { Eye, EyeOff } from 'lucide-react';
 import api from '@/lib/api';
 import dynamic from 'next/dynamic';
 import Logo from '@/components/Logo';
-const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), { ssr: false });
 
 const schema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters'),
@@ -48,7 +47,6 @@ function ResetPasswordForm() {
 
   return (
     <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#111111] flex items-center justify-center p-4 relative">
-      <div className="absolute top-4 right-4"><ThemeToggle /></div>
 
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
@@ -62,7 +60,7 @@ function ResetPasswordForm() {
               <p className="text-sm text-[#6b6b6b] dark:text-[#b0b0b0] mb-6">
                 This link is missing a reset token. Go back to the login page and request a new one.
               </p>
-              <a href="/login" className="inline-block btn-primary !w-auto px-6">Back to Sign In</a>
+              <a href="/admin/login" className="inline-block btn-primary !w-auto px-6">Back to Sign In</a>
             </div>
           ) : done ? (
             <div className="text-center py-4">
@@ -73,7 +71,7 @@ function ResetPasswordForm() {
               <p className="text-sm text-[#6b6b6b] dark:text-[#b0b0b0] mb-6">
                 Your password has been changed. You can now sign in with your new password.
               </p>
-              <button onClick={() => router.push('/login')} className="btn-primary">
+              <button onClick={() => router.push('/admin/login')} className="btn-primary">
                 Go to Sign In
               </button>
             </div>

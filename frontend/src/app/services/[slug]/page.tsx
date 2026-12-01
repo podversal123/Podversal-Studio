@@ -2,12 +2,13 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
+import CatalogService from "@/components/marketing/CatalogService";
+import { CATALOG, CATALOG_BY_SLUG } from "@/lib/catalog";
 import {
   Mic,
   Video,
   MonitorPlay,
   Newspaper,
-  Laptop,
   Camera,
 } from "lucide-react";
 
@@ -74,19 +75,6 @@ const SERVICES: Record<
     duration: "Minimum 2 hours",
     rate: "₹22,500 / hour",
   },
-  "become-a-podcaster": {
-    title: "Become a Podcaster",
-    icon: Laptop,
-    image: "/studio/s6.jpg",
-    paragraphs: [
-      "Become a Podcaster at Podversal Studio is built for educators, coaches, and trainers who want their course content to look and sound like a proper production, not a phone recording or a home webcam setup. The studio environment is acoustically isolated, meaning every module you record is free of background noise, reverb, and interruptions.",
-      "Our teleprompter system lets you deliver your course material naturally and confidently without cutting away to notes. For slide-based or screen-sharing content, we provide screen capture integration that syncs your slides with the on-camera video so learners see both simultaneously. Consistent multi-point lighting ensures your face, backdrop, and content look identical across every module, with no jarring quality drops between sessions.",
-      "Multiple backdrop options are available (white, black, and colour panels) so you can match your course branding. Sessions can run for multiple hours with the same consistent lighting and audio quality throughout, making batch recording of entire course modules in a single day entirely practical.",
-      "Every session includes an acoustically isolated recording environment, professional teleprompter, screen capture integration for slide-based delivery, consistent multi-point lighting, and a choice of white, black, or coloured backdrops.",
-    ],
-    duration: "Minimum 1 hour",
-    rate: "₹25,000 / hour",
-  },
   "product-shoots": {
     title: "Product Shoots",
     icon: Camera,
@@ -103,7 +91,9 @@ const SERVICES: Record<
 };
 
 export function generateStaticParams() {
-  return Object.keys(SERVICES).map((slug) => ({ slug }));
+  return [...Object.keys(SERVICES), ...CATALOG.map((c) => c.slug)].map(
+    (slug) => ({ slug }),
+  );
 }
 
 // Maps marketing slugs to the Service.type enum values in the database, so the
@@ -114,7 +104,6 @@ const SLUG_TO_SERVICE_TYPE: Record<string, string> = {
   "vfx-podcast": "VFX_PODCAST",
   "monologue-shoot": "MONOLOGUE",
   "news-shoot": "NEWS_SHOOT",
-  "become-a-podcaster": "ONLINE_CLASS",
   "product-shoots": "PRODUCT_SHOOT",
 };
 
@@ -140,6 +129,9 @@ export default async function ServicePage({
 }: {
   params: { slug: string };
 }) {
+  const catalogItem = CATALOG_BY_SLUG[params.slug];
+  if (catalogItem) return <CatalogService item={catalogItem} />;
+
   const service = SERVICES[params.slug];
   if (!service) notFound();
 
@@ -212,7 +204,7 @@ export default async function ServicePage({
                   </p>
                 </div>
                 <Link
-                  href="/register"
+                  href="/contact"
                   className="block w-full text-center bg-[#E5312A] hover:bg-[#c9261f] text-white font-bold py-3.5 text-sm tracking-wide transition-colors mb-3"
                 >
                   Book this Service

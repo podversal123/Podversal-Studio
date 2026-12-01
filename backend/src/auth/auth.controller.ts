@@ -1,5 +1,6 @@
 import {
   Body,
+  ForbiddenException,
   Controller,
   Get,
   Patch,
@@ -29,39 +30,20 @@ export class AuthController {
     private users: UsersService,
   ) {}
 
-  // POST /api/auth/register  public signup, always creates CUSTOMER
-  // Admins/Employees are created by SUPER_ADMIN via /employees or /agents endpoints
+  // POST /api/auth/register  public signup is closed. Clients no longer have
+  // accounts; they send an enquiry and the team handles the booking. Staff and
+  // admins are created by SUPER_ADMIN via /auth/create-staff, /employees, /agents.
   @Post("register")
-  register(@Body() dto: RegisterDto) {
-    // Strip any role passed by public users  only CUSTOMER allowed from this endpoint
-    dto.role = undefined;
-    return this.auth.register(dto);
+  register(@Body() _dto: RegisterDto) {
+    throw new ForbiddenException(
+      "Public sign-up is disabled. Please send us an enquiry from the contact page.",
+    );
   }
 
   // POST /api/auth/login
   @Post("login")
   login(@Body() dto: LoginDto) {
     return this.auth.login(dto);
-  }
-
-  // GET /api/auth/google   redirects to Google consent screen
-  @Get("google")
-  @UseGuards(AuthGuard("google"))
-  googleAuth() {}
-
-  // GET /api/auth/google/callback   Google redirects here after login.
-  // Tokens are never put in the URL  a short-lived one-time code is
-  // exchanged for them via POST /api/auth/exchange, so nothing sensitive
-  // lands in browser history, server access logs, or a leaked Referer.
-  @Get("google/callback")
-  @UseGuards(AuthGuard("google"))
-  async googleCallback(@Req() req: any, @Res() res: Response) {
-    const result = await this.auth.googleLogin(req.user);
-    const code = await this.auth.createExchangeCode(result);
-    const frontendUrl = (process.env.FRONTEND_URL ?? "http://localhost:3002")
-      .split(",")[0]
-      .trim();
-    return res.redirect(`${frontendUrl}/auth/callback?code=${code}`);
   }
 
   // POST /api/auth/exchange  one-time exchange of an OAuth callback code for tokens

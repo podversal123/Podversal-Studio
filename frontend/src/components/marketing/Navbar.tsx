@@ -4,10 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { isAuthenticated } from '@/lib/auth';
 import dynamic from 'next/dynamic';
 import Logo from '@/components/Logo';
-const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), { ssr: false });
 
 const NAV_LINKS = [
   { label: 'Home',     href: '/',          section: null },
@@ -20,11 +18,8 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [loggedIn, setLoggedIn] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname                = usePathname();
-
-  useEffect(() => { setLoggedIn(isAuthenticated()); }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -42,7 +37,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 bg-white dark:bg-[#111111] transition-all duration-300 ${
+    <nav className={`site-nav ${menuOpen ? 'menu-open' : ''} fixed top-0 left-0 right-0 z-50 bg-white dark:bg-[#111111] transition-all duration-300 ${
       scrolled
         ? 'border-b border-[#e5e5e5] dark:border-[#2a2a2a] shadow-[0_1px_16px_rgba(0,0,0,0.07)] dark:shadow-[0_1px_16px_rgba(0,0,0,0.35)]'
         : 'border-b border-transparent'
@@ -52,17 +47,18 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
-            <Logo height={72} />
+            <Logo height={72} adaptive />
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-7">
+          <div className="nav-pill hidden md:flex items-center">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleAnchorClick(e, link.section)}
-                className="text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors whitespace-nowrap"
+                aria-current={(link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)) ? 'page' : undefined}
+                className="nav-link text-gray-300 hover:text-white"
               >
                 {link.label}
               </Link>
@@ -71,25 +67,17 @@ export default function Navbar() {
 
           {/* Right side */}
           <div className="hidden md:flex items-center gap-3">
-            <ThemeToggle />
 
-            {loggedIn ? (
-              <Link href="/dashboard" className="text-sm font-bold px-5 py-2 bg-[#E5312A] text-white hover:bg-[#CC2A24] transition-colors">
-                Dashboard
-              </Link>
-            ) : (
-              <Link
-                href="/register"
-                className="text-sm font-bold px-5 py-2 bg-[#E5312A] text-white hover:bg-[#CC2A24] transition-colors"
-              >
-                Book Now
-              </Link>
-            )}
+            <Link
+              href="/contact"
+              className="glow-btn"
+            >
+              <span className="glow-dots" aria-hidden />Book Now
+            </Link>
           </div>
 
           {/* Mobile */}
           <div className="md:hidden flex items-center gap-2">
-            <ThemeToggle />
             <button className="p-2" onClick={() => setMenuOpen(!menuOpen)}>
               {menuOpen
                 ? <X    size={20} className="text-gray-900 dark:text-white" />
@@ -115,15 +103,9 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="pt-3 border-t border-[#e5e5e5] dark:border-[#2a2a2a] mt-1">
-              {loggedIn ? (
-                <Link href="/dashboard" className="btn-primary !py-2.5 text-sm text-center block">
-                  Go to Dashboard
-                </Link>
-              ) : (
-                <Link href="/register" className="btn-primary !py-2.5 text-sm text-center block" onClick={() => setMenuOpen(false)}>
-                  Book Now
-                </Link>
-              )}
+              <Link href="/contact" className="glow-btn w-full" onClick={() => setMenuOpen(false)}>
+                <span className="glow-dots" aria-hidden />Book Now
+              </Link>
             </div>
           </div>
         </div>

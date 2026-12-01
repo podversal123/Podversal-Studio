@@ -13,7 +13,6 @@ import Logo from '@/components/Logo';
 import api from '@/lib/api';
 import { AuthResponse } from '@/types';
 
-const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), { ssr: false });
 
 const loginSchema = z.object({
   email:    z.string().email('Enter a valid email address'),
@@ -81,7 +80,6 @@ export default function StaffLoginPage() {
   if (showForgot) {
     return (
       <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#111111] flex items-center justify-center p-4 relative">
-        <div className="absolute top-4 right-4"><ThemeToggle /></div>
         <div className="w-full max-w-md 2xl:max-w-lg 3xl:max-w-xl">
           <div className="flex justify-center mb-8">
             <Link href="/"><Logo height={76} /></Link>
@@ -125,7 +123,6 @@ export default function StaffLoginPage() {
 
   return (
     <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#111111] flex items-center justify-center p-4 relative">
-      <div className="absolute top-4 right-4"><ThemeToggle /></div>
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
           <Logo height={76} />

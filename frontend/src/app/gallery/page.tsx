@@ -241,7 +241,7 @@ export default function GalleryPage() {
           Professional studio. Seamless online booking. GST invoice included.
         </p>
         <Link
-          href="/register"
+          href="/contact"
           className="inline-flex items-center bg-white text-[#E5312A] font-bold px-7 py-3 hover:bg-white/90 transition-colors text-sm"
         >
           Book Now

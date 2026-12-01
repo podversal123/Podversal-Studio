@@ -22,7 +22,7 @@ function redirectToLogin() {
   if (role === 'SUPER_ADMIN')                                     window.location.href = '/admin/login';
   else if (role === 'REFERRAL_AGENT')                             window.location.href = '/agent/login';
   else if (role === 'STUDIO_MANAGER' || role === 'EMPLOYEE')      window.location.href = '/staff/login';
-  else                                                            window.location.href = '/login';
+  else                                                            window.location.href = '/admin/login';
 }
 
 let refreshing = false;

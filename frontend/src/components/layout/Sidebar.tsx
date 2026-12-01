@@ -11,7 +11,6 @@ import { AuthUser, Role } from '@/types';
 import { logout, ROLE_LABELS } from '@/lib/auth';
 import dynamic from 'next/dynamic';
 import Logo from '@/components/Logo';
-const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), { ssr: false });
 
 const ROLE_AVATAR_BG: Record<Role, string> = {
   SUPER_ADMIN:    'bg-[#E5312A]',
@@ -79,13 +78,7 @@ const NAV_BY_ROLE: Record<Role, NavItem[]> = {
     { label: 'Commissions', href: '/dashboard/commissions',icon: CreditCard      },
     { label: 'Profile',     href: '/dashboard/profile',    icon: User            },
   ],
-  CUSTOMER: [
-    { label: 'Dashboard',   href: '/dashboard',              icon: LayoutDashboard },
-    { label: 'Book Studio', href: '/dashboard/bookings/new', icon: Calendar        },
-    { label: 'My Bookings', href: '/dashboard/bookings',     icon: BookOpen        },
-    { label: 'Invoices',    href: '/dashboard/invoices',     icon: FileText        },
-    { label: 'Profile',     href: '/dashboard/profile',      icon: User            },
-  ],
+  CUSTOMER: [],
 };
 
 interface SidebarProps {
@@ -172,7 +165,6 @@ export default function Sidebar({ user, isOpen, onClose }: SidebarProps) {
               </span>
             )}
           </div>
-          <ThemeToggle />
         </div>
         <button
           onClick={logout}

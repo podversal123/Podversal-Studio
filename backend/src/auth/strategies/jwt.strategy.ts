@@ -26,7 +26,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       const cached = await this.redis.get(cacheKey);
       if (cached) {
         const user = JSON.parse(cached);
-        if (!user.isActive)
+        if (!user.isActive || user.role === "CUSTOMER")
           throw new UnauthorizedException("Account deactivated");
         return user;
       }
@@ -48,7 +48,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       },
     });
 
-    if (!user || !user.isActive)
+    if (!user || !user.isActive || user.role === "CUSTOMER")
       throw new UnauthorizedException("Account not found or deactivated");
 
     // Cache for 5 minutes  reduces DB hits on every request

@@ -247,3 +247,133 @@ body {
 .animate-marquee-left-slow {
   animation: marquee-left var(--dur, 40s) linear infinite;
 }
+
+/* ── Home hero: the navbar is part of the screen ─────────────────────────── */
+.logo-adapt img { display: none; }
+html.dark .logo-adapt .l-dark { display: block; }
+html:not(.dark) .logo-adapt .l-light { display: block; }
+html[data-hero="on"][data-tone="light"] .logo-adapt .l-dark { display: block; }
+html[data-hero="on"][data-tone="light"] .logo-adapt .l-light { display: none; }
+html[data-hero="on"][data-tone="dark"] .logo-adapt .l-light { display: block; }
+html[data-hero="on"][data-tone="dark"] .logo-adapt .l-dark { display: none; }
+
+nav.site-nav { transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease, color .35s ease; }
+html[data-hero="on"] nav.site-nav:not(.menu-open) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-hero="on"] nav.site-nav:not(.menu-open) a:not(.nav-cta),
+html[data-hero="on"] nav.site-nav:not(.menu-open) button,
+html[data-hero="on"] nav.site-nav:not(.menu-open) svg {
+  color: var(--nav-fg) !important;
+  transition: color .35s ease;
+}
+html[data-hero="on"] nav.site-nav:not(.menu-open) .nav-cta {
+  background-color: transparent !important;
+  color: var(--nav-fg) !important;
+  box-shadow: inset 0 0 0 1px var(--nav-fg);
+  border-radius: 999px;
+}
+
+/* ── Type system ─────────────────────────────────────────────────────────── */
+h1, h2 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em;
+}
+
+/* On the home page the navbar scrolls away with the page instead of riding over the sections. */
+html[data-tone] nav.site-nav {
+  position: absolute !important;
+}
+.font-black, .font-extrabold { font-weight: 600 !important; }
+.uppercase { text-transform: none !important; }
+.tracking-wider, .tracking-widest { letter-spacing: 0.01em !important; }
+
+/* ── Glow button: a black pill with a light running round its edge ───────── */
+@property --glow-a {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@keyframes glow-run { to { --glow-a: 360deg; } }
+
+.glow-btn {
+  --glow: 229 49 42; /* brand red as r g b; change this one value to recolour */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0.62rem 1.5rem;
+  border-radius: 999px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  color: #fff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  animation: glow-run 6s linear infinite;
+  transition: transform .2s ease;
+}
+.glow-btn:hover { transform: translateY(-1px); animation-duration: 3s; }
+/* soft wash that trails the light */
+.glow-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: conic-gradient(from var(--glow-a), transparent 0deg, transparent 230deg, rgb(var(--glow) / 0.3) 270deg, rgb(var(--glow) / 0.9) 350deg, transparent 360deg);
+}
+/* the light on the rim */
+.glow-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--glow-a), transparent 0deg, transparent 300deg, rgb(var(--glow) / 0.5) 335deg, rgb(var(--glow)) 352deg, #fff 358deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* fine dots, visible only inside the wash */
+.glow-btn .glow-dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(255 255 255 / 0.55) 0.55px, transparent 0.9px);
+  background-size: 5px 5px;
+  -webkit-mask-image: conic-gradient(from var(--glow-a), transparent 0deg, transparent 280deg, #000 345deg, transparent 360deg);
+  mask-image: conic-gradient(from var(--glow-a), transparent 0deg, transparent 280deg, #000 345deg, transparent 360deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-btn { animation: none; --glow-a: 200deg; }
+}
+
+/* ── Navbar links: one soft pill, the current page lit ───────────────────── */
+.nav-pill {
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.nav-link {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease;
+}
+.nav-link:hover { background: rgb(255 255 255 / 0.1); }
+.nav-link[aria-current="page"] { background: rgb(255 255 255 / 0.16); color: #fff; }

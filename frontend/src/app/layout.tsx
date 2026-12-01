@@ -11,6 +11,13 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
+// One typeface for the whole site: headings use the same Inter as the body.
+const display = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
+});
+
 const SITE_URL = 'https://www.podversal.com';
 
 export const metadata: Metadata = {
@@ -55,15 +62,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('podversal-theme');if(t!=='light'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+            __html: `document.documentElement.classList.add('dark');`,
           }}
         />
       </head>
-      <body className={`${inter.className} font-sans bg-white dark:bg-[#111111] text-gray-900 dark:text-white transition-colors duration-200`}>
+      <body className={`${inter.className} ${display.variable} font-sans bg-white dark:bg-[#111111] text-gray-900 dark:text-white transition-colors duration-200`}>
         <ThemeProvider>
           {children}
           <Toaster

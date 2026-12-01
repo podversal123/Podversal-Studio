@@ -64,13 +64,13 @@ export default function MarketingFooter() {
         <div className="site-wrap">
 
           {/* ── Main grid ── */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 py-14 border-b border-gray-200 dark:border-white/10">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 py-14 border-b border-gray-200 dark:border-white/10">
 
             {/* Brand */}
             <div className="col-span-2 md:col-span-3 lg:col-span-1">
               <div className="mb-4"><Logo height={64} /></div>
               <p className="text-sm text-gray-500 dark:text-gray-300 leading-relaxed mb-4 max-w-[220px]">
-                Broadcast-quality studio in Greater Noida West. Open 6 AM – 2 AM, 7 days a week.
+                Tech and digital marketing, with our own studio in Greater Noida West.
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-300 mb-1">
                 +91 78278 82058
@@ -80,43 +80,39 @@ export default function MarketingFooter() {
               </p>
             </div>
 
-            {/* Services */}
             <div>
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-white/60 mb-5">Services</h4>
+              <h4 className="text-sm font-medium text-gray-500 dark:text-white/60 mb-2">Tech</h4>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4 max-w-[200px]">Websites and apps, designed and built end to end.</p>
               <ul className="space-y-2.5">
-                {[
-                  { label: 'Podcast Studio',  slug: 'podcast-studio'  },
-                  { label: 'VFX Podcast',     slug: 'vfx-podcast'     },
-                  { label: 'Monologue Shoot', slug: 'monologue-shoot' },
-                  { label: 'News Shoot',      slug: 'news-shoot'      },
-                  { label: 'Become a Podcaster', slug: 'become-a-podcaster' },
-                  { label: 'Product Shoots',  slug: 'product-shoots'  },
-                ].map(s => (
-                  <li key={s.slug}>
-                    <Link href={`/services/${s.slug}`} className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">
-                      {s.label}
-                    </Link>
-                  </li>
-                ))}
+                <li><Link href="/services/website-development" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Website Building</Link></li>
+                <li><Link href="/services/ui-ux-design" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">UI/UX Designing</Link></li>
+                <li><Link href="/services/figma-design" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Figma Design</Link></li>
+                <li><Link href="/services/mobile-app-development" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Mobile App Development</Link></li>
               </ul>
             </div>
 
-            {/* Pricing */}
             <div>
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-white/60 mb-5">Pricing</h4>
+              <h4 className="text-sm font-medium text-gray-500 dark:text-white/60 mb-2">Digital Marketing</h4>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4 max-w-[200px]">Content and growth, run for you every month.</p>
               <ul className="space-y-2.5">
-                {[
-                  'Podcast Studio',
-                  'VFX Podcast',
-                  'Monologue Shoot',
-                  'News Shoot',
-                  'Become a Podcaster',
-                  'Product Shoots',
-                ].map(label => (
-                  <li key={label}>
-                    <Link href="/pricing" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">
-                      {label}
-                    </Link>
+                <li><Link href="/services/shooting" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Shooting</Link></li>
+                <li><Link href="/services/video-editing" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Editing</Link></li>
+                <li><Link href="/services/social-media-management" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Social Media Management</Link></li>
+                <li><Link href="/services/lead-generation" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Lead Generation</Link></li>
+                <li><Link href="/services/consultancy" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Consultancy</Link></li>
+                <li><Link href="/services/content-creation" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] dark:hover:text-[#E5312A] transition-colors">Content Creation</Link></li>
+              </ul>
+            </div>
+
+            {/* How we work */}
+            <div>
+              <h4 className="text-sm font-medium text-gray-500 dark:text-white/60 mb-2">How we work</h4>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4 max-w-[200px]">One team from the first idea to published work.</p>
+              <ul className="space-y-2.5">
+                {['Understand your offer and audience', 'Design, build or shoot', 'Launch and manage', 'Track leads and improve'].map((step) => (
+                  <li key={step} className="text-sm text-gray-600 dark:text-gray-300 flex gap-2.5">
+                    <span aria-hidden className="mt-[9px] w-1 h-1 rounded-full bg-[#E5312A] shrink-0" />
+                    {step}
                   </li>
                 ))}
               </ul>
@@ -124,20 +120,23 @@ export default function MarketingFooter() {
 
             {/* Quick Links */}
             <div>
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-white/60 mb-5">Quick Links</h4>
+              <h4 className="text-sm font-medium text-gray-500 dark:text-white/60 mb-2">Quick Links</h4>
+              <div aria-hidden className="mb-4 hidden lg:block min-h-[2.5rem]" />
               <ul className="space-y-2.5">
                 <li><Link href="/"          className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Home</Link></li>
                 <li><Link href="/our-work"  className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Our Work</Link></li>
                 <li><Link href="/about"     className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">About Us</Link></li>
                 <li><Link href="/blog"      className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Blog</Link></li>
                 <li><Link href="/contact"   className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Contact</Link></li>
-                <li><Link href="/register"  className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Book a Session</Link></li>
+                <li><Link href="/pricing"   className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Studio Pricing</Link></li>
+                <li><Link href="/contact"  className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Send an Enquiry</Link></li>
               </ul>
             </div>
 
             {/* Legal */}
             <div>
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-white/60 mb-5">Legal</h4>
+              <h4 className="text-sm font-medium text-gray-500 dark:text-white/60 mb-2">Legal</h4>
+              <div aria-hidden className="mb-4 hidden lg:block min-h-[2.5rem]" />
               <ul className="space-y-2.5">
                 <li><Link href="/terms"          className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Terms &amp; Conditions</Link></li>
                 <li><Link href="/privacy-policy" className="text-sm text-gray-600 dark:text-gray-300 hover:text-[#E5312A] transition-colors">Privacy Policy</Link></li>

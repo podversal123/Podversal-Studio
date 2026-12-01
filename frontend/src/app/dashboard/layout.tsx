@@ -15,10 +15,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   useEffect(() => {
     if (!isAuthenticated()) {
-      router.replace('/login');
+      router.replace('/admin/login');
       return;
     }
-    setUser(getStoredUser());
+    const u = getStoredUser();
+    if (u?.role === 'CUSTOMER') {
+      router.replace('/');
+      return;
+    }
+    setUser(u);
   }, [router]);
 
   useLiveEvents((event) => {

@@ -3,7 +3,6 @@
 import { Menu } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Logo from '@/components/Logo';
-const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), { ssr: false });
 
 interface Props {
   onOpen: () => void;
@@ -22,7 +21,6 @@ export default function MobileHeader({ onOpen }: Props) {
       <div className="flex-1">
         <Logo height={52} />
       </div>
-      <ThemeToggle />
     </header>
   );
 }

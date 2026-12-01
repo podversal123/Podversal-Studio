@@ -73,6 +73,10 @@ export class AuthService {
     if (!user.isActive)
       throw new UnauthorizedException("Account is deactivated");
 
+    // Client (CUSTOMER) logins were retired; only staff/admin/agents sign in.
+    if (user.role === Role.CUSTOMER)
+      throw new UnauthorizedException("Invalid email or password");
+
     return this.generateTokens(user);
   }
 
@@ -171,7 +175,7 @@ export class AuthService {
         },
       });
 
-      if (!user || !user.isActive)
+      if (!user || !user.isActive || user.role === Role.CUSTOMER)
         throw new UnauthorizedException("Account not found or deactivated");
 
       return this.generateTokens(user);

@@ -249,7 +249,7 @@ export default function VideosPage() {
           Book your studio session today
         </h2>
         <Link
-          href="/register"
+          href="/contact"
           className="inline-flex items-center bg-white text-[#E5312A] font-bold px-7 py-3 hover:bg-white/90 transition-colors text-sm"
         >
           Book Now

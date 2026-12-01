@@ -25,6 +25,7 @@ const slide = (ready: boolean, delay = 0): React.CSSProperties => ({
 
 function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -36,16 +37,33 @@ function ContactForm() {
         name: fd.get("name"),
         phone: fd.get("phone"),
         email: fd.get("email"),
-        message: fd.get("message"),
+        message: fd.get("interest")
+          ? `Interested in: ${fd.get("interest")}
+
+${fd.get("message")}`
+          : fd.get("message"),
       });
-      toast.success("Message sent! We'll get back to you within a few hours.");
-      formRef.current?.reset();
+      setSent(true);
     } catch {
       toast.error("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
+
+  if (sent) {
+    return (
+      <div className="flex-1 flex items-center">
+        <div
+          role="status"
+          className="w-full border border-gray-300 dark:border-[#444] px-6 py-8 text-center text-[#f59e0b] text-lg sm:text-xl leading-relaxed"
+        >
+          Thank you. Your enquiry has been received. Our team will get back to
+          you within a few hours.
+        </div>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -89,6 +107,35 @@ function ContactForm() {
           className="input-field"
           required
         />
+      </div>
+      <div>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-300 mb-1.5">
+          I&apos;m interested in
+        </label>
+        <select name="interest" className="input-field" defaultValue="">
+          <option value="">Select a service (optional)</option>
+          <optgroup label="Studio">
+            <option>Podcast Studio</option>
+            <option>VFX Podcast</option>
+            <option>Monologue Shoot</option>
+            <option>News Shoot</option>
+            <option>Product Shoots</option>
+          </optgroup>
+          <optgroup label="Tech">
+            <option>Website Building</option>
+            <option>UI/UX Designing</option>
+            <option>Figma Design</option>
+            <option>Mobile App Development</option>
+          </optgroup>
+          <optgroup label="Digital Marketing">
+            <option>Shooting</option>
+            <option>Editing</option>
+            <option>Social Media Management</option>
+            <option>Lead Generation</option>
+            <option>Consultancy</option>
+            <option>Content Creation</option>
+          </optgroup>
+        </select>
       </div>
       {/* Message grows to fill remaining space */}
       <div className="flex flex-col flex-1 min-h-0">
@@ -202,9 +249,13 @@ export default function ContactPage() {
             </div>
 
             {/* ── Right: form starts below heading, button aligns with map bottom ── */}
-            <div className="flex flex-col" style={slide(ready, 0.15)}>
-              {/* Spacer matches heading height so form fields start at boxes level  desktop 2-col layout only */}
-              <div className="hidden lg:block lg:h-[72px] flex-shrink-0" />
+            <div
+              className="flex flex-col bg-[#f8f8f8] dark:bg-[#1e1e1e] p-6 sm:p-8"
+              style={slide(ready, 0.15)}
+            >
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6">
+                Send Us an Enquiry
+              </h2>
               <ContactForm />
             </div>
           </div>

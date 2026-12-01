@@ -13,7 +13,7 @@ export default function TermsPage() {
           <h1 className="text-4xl sm:text-5xl font-black text-gray-900 dark:text-white mb-6 sm:mb-8 lg:mb-12">Terms and Conditions</h1>
 
           <div className="space-y-6 text-[15px] leading-relaxed text-gray-600 dark:text-gray-300">
-            <p><strong className="text-gray-900 dark:text-white">Studio Access and Bookings</strong> Podversal Studio offers bookable studio sessions including Podcast, VFX, Monologue, News Shoot, Become a Podcaster, and Product Shoots. A booking is confirmed only after advance payment is received. Slots are held temporarily and released if payment is not completed.</p>
+            <p><strong className="text-gray-900 dark:text-white">Studio Access and Bookings</strong> Podversal Studio offers bookable studio sessions including Podcast, VFX, Monologue, News Shoot, and Product Shoots. A booking is confirmed only after advance payment is received. Slots are held temporarily and released if payment is not completed.</p>
 
             <p><strong className="text-gray-900 dark:text-white">Payments</strong> All payments are processed securely through Razorpay in Indian Rupees (INR). An advance is required to confirm your session. The remaining balance is due on or before the day of the session.</p>
 

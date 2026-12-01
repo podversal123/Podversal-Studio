@@ -11,7 +11,6 @@ import api from '@/lib/api';
 import { AuthResponse } from '@/types';
 import dynamic from 'next/dynamic';
 import Logo from '@/components/Logo';
-const ThemeToggle = dynamic(() => import('@/components/ThemeToggle'), { ssr: false });
 
 const schema = z.object({
   name:        z.string().min(2, 'Full name required'),
@@ -55,7 +54,6 @@ export default function SetupAdminPage() {
 
   return (
     <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#111111] flex items-center justify-center p-4 relative">
-      <div className="absolute top-4 right-4"><ThemeToggle /></div>
 
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
