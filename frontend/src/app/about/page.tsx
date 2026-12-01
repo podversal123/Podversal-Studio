@@ -1,8 +1,14 @@
 'use client';
 
+import React, { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { useScroll } from 'framer-motion';
 import Navbar from '@/components/marketing/Navbar';
 import MarketingFooter from '@/components/marketing/MarketingFooter';
 import { useFadeIn, anim } from '@/lib/use-fade-in';
+
+// three.js only loads on this page, and only in the browser
+const StudioSetScene = dynamic(() => import('@/components/about/StudioSetScene'), { ssr: false });
 
 const MISSION_VISION = [
   {
@@ -19,6 +25,21 @@ export default function AboutPage() {
   const heroAnim  = useFadeIn(0.05);
   const storyAnim = useFadeIn();
   const valAnim   = useFadeIn();
+
+  // 0 near the top of the page, 1 as the section leaves the top of the screen: one full turn across it
+  const storyRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({ target: storyRef, offset: ['start 0.5', 'end 0.1'] });
+
+  // fall back to the studio photo where WebGL is unavailable
+  const [webgl, setWebgl] = useState(true);
+  useEffect(() => {
+    try {
+      const c = document.createElement('canvas');
+      setWebgl(!!(c.getContext('webgl2') || c.getContext('webgl')));
+    } catch {
+      setWebgl(false);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#111111]">
@@ -38,7 +59,13 @@ export default function AboutPage() {
       {/* ── Story ── */}
       <section className="pt-6 sm:pt-8 lg:pt-10 pb-10 sm:pb-14 lg:pb-20 bg-white dark:bg-[#111111]">
         <div className="site-wrap">
-          <div ref={storyAnim.ref} className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div
+            ref={(el) => {
+              storyRef.current = el;
+              (storyAnim.ref as React.MutableRefObject<HTMLDivElement | null>).current = el;
+            }}
+            className="grid lg:grid-cols-2 gap-6 lg:gap-20 items-start"
+          >
 
             <div style={anim(storyAnim.visible)}>
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
@@ -64,16 +91,22 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="relative" style={anim(storyAnim.visible, 0.15)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/studio/s1.jpg"
-                alt="Inside Podversal Studio"
-                className="w-full aspect-[4/3] object-cover"
-              />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-                <p className="text-white font-semibold text-sm">NX One, Tower 4, Greater Noida West, UP</p>
-                <p className="text-white/70 text-xs mt-0.5">Open 6 AM to 2 AM · 7 days a week</p>
+            {/* The sofa stays pinned while the text scrolls past, and turns as you scroll */}
+            <div className="order-first lg:order-last sticky top-[76px] z-10 -mx-4 bg-[#111111] px-4 sm:mx-0 sm:px-0 lg:top-28 lg:self-start">
+              <div style={anim(storyAnim.visible, 0.15)}>
+                {webgl ? (
+                  <StudioSetScene
+                    progress={scrollYProgress}
+                    className="h-[34svh] min-h-[240px] w-full lg:h-[min(560px,calc(100svh-15rem))] lg:min-h-[420px]"
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src="/studio/s1.jpg" alt="Inside Podversal Studio" className="w-full aspect-[4/3] object-cover" />
+                )}
+                <div className="mt-2 hidden text-center lg:mt-4 lg:block">
+                  <p className="text-white font-semibold text-sm">NX One, Tower 4, Greater Noida West, UP</p>
+                  <p className="text-white/60 text-xs mt-0.5">Open 6 AM to 2 AM · 7 days a week</p>
+                </div>
               </div>
             </div>
 

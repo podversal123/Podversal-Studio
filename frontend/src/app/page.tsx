@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
-import VideoThumbnail from "@/components/VideoThumbnail";
 import {
   Mic,
   Video,
@@ -12,8 +11,6 @@ import {
   Newspaper,
   Laptop,
   Camera,
-  Play,
-  Pause,
   Calendar,
 } from "lucide-react";
 import api from "@/lib/api";
@@ -22,6 +19,7 @@ import { useFadeIn, anim } from "@/lib/use-fade-in";
 import { FEATURED_VIDEOS } from "@/lib/featured-videos";
 import CampaignGate from "@/components/founders/CampaignGate";
 import HomeHero from "@/components/home/HomeHero";
+import FeaturedProductions from "@/components/home/FeaturedProductions";
 import TubesCta from "@/components/home/TubesCta";
 import StudioInventory from "@/components/home/StudioInventory";
 import EmberField from "@/components/ui/ember-field";
@@ -77,10 +75,6 @@ interface BlogPost {
 export default function HomePage() {
   const [videos, setVideos] = useState<StudioVideo[]>([]);
   const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
-  const [playingKey, setPlayingKey] = useState<string | null>(null);
-  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
-  const videosRef = useRef<HTMLElement>(null);
 
   const bookHref = "/contact";
 
@@ -111,25 +105,6 @@ export default function HomePage() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Pause all videos when section scrolls out of view
-  useEffect(() => {
-    const onScroll = () => {
-      const el = videosRef.current;
-      if (!el) return;
-      const { top, bottom } = el.getBoundingClientRect();
-      const outOfView = bottom < 0 || top > window.innerHeight;
-      if (outOfView) {
-        el.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
-          if (!v.paused) v.pause();
-        });
-        setActiveVideo(null);
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const prodAnim = useFadeIn();
   const testAnim = useFadeIn();
   const blogAnim = useFadeIn();
 
@@ -153,166 +128,7 @@ export default function HomePage() {
       {/* ════════════════════════════════════════════════════
           FEATURED PRODUCTIONS
       ════════════════════════════════════════════════════ */}
-      <section
-        id="videos"
-        ref={videosRef}
-        className="pt-6 pb-8 sm:pb-10 lg:pb-14 bg-white dark:bg-[#111111] overflow-hidden"
-      >
-        <div className="site-wrap">
-          <div
-            ref={prodAnim.ref}
-            className="mb-6 sm:mb-8 lg:mb-10"
-            style={anim(prodAnim.visible)}
-          >
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
-              Featured Productions
-            </h2>
-          </div>
-        </div>
-
-        {/* Just double (not pad-then-double)  with large local video files, every
-            extra copy is another full video element loading concurrently, which
-            was starving bandwidth and leaving some thumbnails stuck black. */}
-        {(() => {
-          const strip = [...allVideos, ...allVideos];
-          return (
-            <div
-              className="w-full overflow-hidden group/strip pl-4 sm:pl-6 lg:pl-8"
-              style={anim(prodAnim.visible, 0.15)}
-            >
-              <div
-                className="animate-marquee-left group-hover/strip:[animation-play-state:paused] flex gap-6"
-                style={
-                  {
-                    "--dur": "55s",
-                    width: "max-content",
-                  } as React.CSSProperties
-                }
-              >
-                {strip.map((video, i) => {
-                  const key = `${video.id}-${i}`;
-                  return (
-                    <div
-                      key={key}
-                      className="flex-none w-[75vw] sm:w-[44vw] lg:w-[38vw] max-w-[600px] group"
-                    >
-                      <div className="relative aspect-video bg-black overflow-hidden">
-                        {video.videoUrl || video.cloudinaryUrl ? (
-                          <>
-                            {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-                            <video
-                              ref={(el) => {
-                                videoRefs.current[key] = el;
-                              }}
-                              src={video.videoUrl ?? video.cloudinaryUrl ?? ""}
-                              poster={video.thumbnailUrl ?? undefined}
-                              preload={
-                                i < allVideos.length ? "metadata" : "none"
-                              }
-                              playsInline
-                              className="w-full h-full object-cover"
-                              onPlay={() => setPlayingKey(key)}
-                              onPause={() =>
-                                setPlayingKey((p) => (p === key ? null : p))
-                              }
-                              onEnded={(e) => {
-                                // load() resets the element so the poster image reappears
-                                // instead of the video sitting on its last/black frame
-                                e.currentTarget.load();
-                                setPlayingKey((p) => (p === key ? null : p));
-                              }}
-                            />
-                            {/* Play/pause only appears on hover  hidden during playback and after pausing */}
-                            <button
-                              type="button"
-                              aria-label={
-                                playingKey === key
-                                  ? "Pause video"
-                                  : "Play video"
-                              }
-                              className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 focus:opacity-100 bg-black/0 hover:bg-black/20 transition-opacity"
-                              onClick={() => {
-                                const el = videoRefs.current[key];
-                                if (!el) return;
-                                if (el.paused) el.play();
-                                else el.pause();
-                              }}
-                            >
-                              <div className="w-12 h-12 bg-white flex items-center justify-center shadow-lg">
-                                {playingKey === key ? (
-                                  <Pause
-                                    size={16}
-                                    className="text-gray-900"
-                                    fill="currentColor"
-                                  />
-                                ) : (
-                                  <Play
-                                    size={16}
-                                    className="text-gray-900 ml-1"
-                                    fill="currentColor"
-                                  />
-                                )}
-                              </div>
-                            </button>
-                          </>
-                        ) : video.youtubeId ? (
-                          activeVideo === video.id ? (
-                            <iframe
-                              className="w-full h-full"
-                              src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1`}
-                              title={video.title}
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              allowFullScreen
-                            />
-                          ) : (
-                            <button
-                              className="relative w-full h-full"
-                              onClick={() => setActiveVideo(video.id)}
-                            >
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
-                                src={`https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg`}
-                                alt={video.title}
-                                className="w-full h-full object-cover"
-                                onError={(e) => {
-                                  (e.currentTarget as HTMLImageElement).src =
-                                    `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
-                                }}
-                              />
-                              <div className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/20 transition-colors">
-                                <div className="w-12 h-12 bg-white flex items-center justify-center shadow-lg">
-                                  <Play
-                                    size={16}
-                                    className="text-gray-900 ml-1"
-                                    fill="currentColor"
-                                  />
-                                </div>
-                              </div>
-                            </button>
-                          )
-                        ) : null}
-                        <span className="absolute top-3 left-3 z-10 bg-[#E5312A] text-white text-[10px] font-semibold px-2 py-1 uppercase tracking-wide pointer-events-none">
-                          {video.category}
-                        </span>
-                      </div>
-                      <div className="py-3 px-1">
-                        <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
-                          {video.title}
-                        </h3>
-                        {video.description && (
-                          <p className="text-xs text-gray-500 dark:text-gray-300 mt-1 line-clamp-1">
-                            {video.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })()}
-      </section>
+      <FeaturedProductions videos={allVideos} />
 
       {/* ════════════════════════════════════════════════════
           TESTIMONIALS  large photo top, quote below, red name

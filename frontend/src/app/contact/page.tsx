@@ -173,7 +173,7 @@ export default function ContactPage() {
               </h1>
 
               {/* Info boxes  2×2 grid */}
-              <div className="grid grid-cols-2 gap-3 mb-5">
+              <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3 mb-5">
                 <div className="bg-[#f8f8f8] dark:bg-[#161616] p-4">
                   <div className="w-8 h-8 bg-[#E5312A]/10 flex items-center justify-center mb-3">
                     <Phone size={14} className="text-[#E5312A]" />

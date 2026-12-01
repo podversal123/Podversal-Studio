@@ -58,7 +58,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={(e) => handleAnchorClick(e, link.section)}
                 aria-current={(link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)) ? 'page' : undefined}
-                className="nav-link text-gray-300 hover:text-white"
+                className="nav-link"
               >
                 {link.label}
               </Link>

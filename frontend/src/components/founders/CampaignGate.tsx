@@ -9,13 +9,16 @@ import { newsreader } from "./newsreader";
 // a refresh or a new tab). When it finishes the website appears by itself; moving
 // around inside the site and coming back to the home page does not replay it.
 //
-// Switch it off without touching code: set NEXT_PUBLIC_FOUNDERS_GATE=off in the
-// Vercel environment variables and redeploy.
+// CURRENTLY SWITCHED OFF: the website opens straight away. All the intro code is kept.
+// To bring the curtain and invitation back, set INTRO_ENABLED to true below (or set
+// NEXT_PUBLIC_FOUNDERS_GATE=on in the environment variables and redeploy).
+const INTRO_ENABLED = false;
+const enabled = INTRO_ENABLED || process.env.NEXT_PUBLIC_FOUNDERS_GATE === "on";
 
 export default function CampaignGate() {
   // Server and first client render agree (the flag is false on a fresh load); it is
   // only true after an in-site navigation, where there is nothing to hydrate.
-  const [open, setOpen] = useState(() => !introPlayed());
+  const [open, setOpen] = useState(() => enabled && !introPlayed());
 
   const done = useCallback(() => {
     markIntroPlayed();
@@ -39,7 +42,7 @@ export default function CampaignGate() {
     };
   }, [open]);
 
-  if (process.env.NEXT_PUBLIC_FOUNDERS_GATE === "off" || !open) return null;
+  if (!enabled || !open) return null;
 
   return (
     <div className={newsreader.variable}>

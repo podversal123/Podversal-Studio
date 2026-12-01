@@ -7,19 +7,19 @@ import StageDecor, { FP_NOSCRIPT, FP_STYLES } from "./StageDecor";
 type Phase = "pending" | "closed" | "opening" | "open";
 
 // Timeline (all in one place so the pace is easy to change):
-//   closed curtain, "Podversal presents" ........ AUTO_OPEN_MS (a tap skips the wait)
+//   closed curtain, "Podversal presents" ........ AUTO_OPEN_MS (it opens by itself; a tap skips the wait)
 //   curtain parts ............................... OPEN_MS seconds
 //   letter fades up behind it ................... LETTER_DELAY + LETTER_MS seconds into the opening
 //   one sweep of light across the card .......... SHEEN_DELAY seconds into the opening
 //   card stays on screen, then the website opens  HOLD_MS after the curtain is fully open
 // The motion itself lives in CSS (see StageDecor.tsx) so it stays smooth even while
 // the page is busy; this component only moves between phases.
-const AUTO_OPEN_MS = 3200;
-const OPEN_MS = 3.6;
-const LETTER_DELAY = 1.1;
-const LETTER_MS = 2.2;
-const SHEEN_DELAY = 3.2;
-const HOLD_MS = 1600;
+const AUTO_OPEN_MS = 0;
+const OPEN_MS = 1.2;
+const LETTER_DELAY = 0.3;
+const LETTER_MS = 0.9;
+const SHEEN_DELAY = 0.1;
+const HOLD_MS = 500;
 
 // onDone is called when the intro has finished and the website should show.
 export default function CurtainHero({ onDone }: { onDone: () => void }) {
@@ -30,7 +30,7 @@ export default function CurtainHero({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     // Visitors who ask their device for less motion skip the intro.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) onDone();
-    else setPhase("closed");
+    else setPhase("opening"); // no waiting on a closed curtain: it starts parting at once
   }, [onDone]);
 
   const open = useCallback(() => {
@@ -50,7 +50,7 @@ export default function CurtainHero({ onDone }: { onDone: () => void }) {
   // animation calls finish(); if that event were ever missed, this timer does it.
   useEffect(() => {
     if (phase !== "opening") return;
-    const t = setTimeout(finish, OPEN_MS * 1000 + 900);
+    const t = setTimeout(finish, OPEN_MS * 1000 + 250);
     return () => clearTimeout(t);
   }, [phase, finish]);
 
@@ -130,52 +130,11 @@ export default function CurtainHero({ onDone }: { onDone: () => void }) {
             <div className="fp-fabric" />
           </div>
 
-          {/* Pelmet across the top, with a scalloped lower edge */}
-          <div aria-hidden className="absolute inset-x-0 top-0 h-[6.5svh] min-h-[40px]">
-            <div
-              className="h-full w-full"
-              style={{
-                backgroundImage:
-                  "linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0) 75%), repeating-linear-gradient(90deg, #5d0f13 0 46px, #7d1519 46px 92px)",
-              }}
-            />
-            <div
-              className="absolute inset-x-0 top-full h-[23px] drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 23px 0, #6e1317 0, #6e1317 20.5px, rgba(250,245,220,.55) 20.5px, rgba(250,245,220,.55) 22.5px, transparent 23px)",
-                backgroundSize: "46px 100%",
-                backgroundRepeat: "repeat-x",
-              }}
-            />
-          </div>
-
           {/* Closed-curtain message */}
-          <div className="fp-closed absolute inset-0 flex flex-col items-center justify-center gap-6 px-6 text-center">
+          <div className="fp-closed absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
             <p className="text-[clamp(1.6rem,6vw,2.6rem)] italic leading-tight text-[#faf5dc] [text-shadow:0_2px_18px_rgba(0,0,0,.55)]">
               Podversal presents
             </p>
-            <div className="fp-hint flex w-[min(62vw,260px)] flex-col items-center gap-3">
-              <span aria-hidden className="relative block h-px w-full overflow-hidden bg-[#faf5dc]/25">
-                {phase === "closed" && (
-                  <span
-                    className="fp-progress absolute inset-0 bg-[#faf5dc]"
-                    style={{ animationDuration: `${AUTO_OPEN_MS}ms` }}
-                  />
-                )}
-              </span>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  open();
-                }}
-                disabled={phase !== "closed"}
-                className="min-h-[44px] px-3 text-[18px] italic text-[#faf5dc]/90 underline decoration-[#faf5dc]/40 underline-offset-[6px] transition-colors hover:text-[#faf5dc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#faf5dc]"
-              >
-                Tap to open now
-              </button>
-            </div>
           </div>
         </div>
       )}

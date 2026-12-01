@@ -76,12 +76,16 @@ export const easeSine = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t)
 
 /** Scroll windows of the story, 0 to 1 over the pin. */
 export const PHASE = {
-  bio: [0, 0.04],
-  split: [0.06, 0.32],
-  helix: [0, 0.62],
-  grid: [0.53, 0.63],
+  /** the ribbon passes alone first; the headline arrives once it has gone */
+  // the headline is already in place when the section pins, so the screen is never empty on entry
+  headIn: [-0.02, 0],
+  slideIn: [-0.02, 0],
+  bio: [0.06, 0.11],
+  split: [0.09, 0.2],
+  helix: [0.16, 0.6],
+  grid: [0.56, 0.67],
   gridStagger: 0.02,
-  gridScroll: [0.8, 1],
+  gridScroll: [0.82, 1],
   /** reduced motion: fades in place instead */
   calmOut: [0.04, 0.2],
   calmIn: [0.42, 0.58],
@@ -92,8 +96,10 @@ export const HELIX = { perTurn: 7, slices: 4, pitch: 1.34, tiltZ: -17, tiltX: -9
 
 /** Headline lines slide apart: line one right, line two left, by this fraction of the width. */
 export function headline(p: number) {
+  // slides in (line one from the left, line two from the right), holds, slides out the other way
   const t = easeInOut(seg(p, PHASE.split[0], PHASE.split[1]))
-  return { l1: t, l2: -t, gone: t >= 1 }
+  const i = 1 - easeInOut(seg(p, PHASE.slideIn[0], PHASE.slideIn[1]))
+  return { l1: t - i, l2: i - t, gone: t >= 1 }
 }
 
 /** Where the ribbon is: rise 0 = hidden below, 1 = gone above; spin in radians. */
@@ -382,22 +388,23 @@ export default function HelixRibbonHero({
       const hd = headline(p)
       const out = calm ? 1 - seg(p, PHASE.calmOut[0], PHASE.calmOut[1]) : 1
       const shift = W * 0.95
+      const hv = seg(p, PHASE.headIn[0], PHASE.headIn[1])
       const z = L.zHead
       const s = L.persp / (L.persp - z)
       const setHead = (el: HTMLElement, dx: number) => {
         const x = Number(el.dataset.x) + dx / s
         const y = Number(el.dataset.y)
         el.style.transform = "translate3d(" + px(x) + "," + px(y) + "," + px(z) + ")"
-        el.style.opacity = calm ? String(out) : hd.gone ? "0" : "1"
+        el.style.opacity = calm ? String(out) : hd.gone ? "0" : String(hv)
       }
       setHead(l1, calm ? 0 : hd.l1 * shift)
       setHead(port, calm ? 0 : hd.l1 * shift)
       setHead(l2, calm ? 0 : hd.l2 * shift)
       const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1])
-      foot.style.opacity = String(1 - bioT)
+      foot.style.opacity = String(calm ? 1 - bioT : (1 - bioT) * hv)
       foot.style.transform = "translateY(" + px(bioT * 40) + ")"
       const cT = calm ? 1 - out : seg(p, PHASE.split[0], PHASE.split[0] + 0.08)
-      countEl.style.opacity = String(1 - cT)
+      countEl.style.opacity = String(calm ? 1 - cT : (1 - cT) * hv)
       countEl.style.transform = "translateX(" + px(-cT * 30) + ")"
 
       // helix

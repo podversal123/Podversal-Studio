@@ -51,7 +51,7 @@ export default function HomeHero() {
       <div id="services" />
       <HelixRibbonHero
         hideNav
-        screens={6}
+        screens={5}
         greeting="What we do,"
         name="end to end"
         projects={SERVICES}
