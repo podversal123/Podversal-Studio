@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "@/components/ui/select";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -768,7 +769,7 @@ export default function BookingDetailPage() {
             {/* Assign Employee */}
             {["APPROVED", "ADVANCE_PAID", "IN_PROGRESS"].includes(status) && (
               <SectionCard title="Assign Crew">
-                <select
+                <Select
                   value={assignEmp}
                   onChange={(e) => setAssignEmp(e.target.value)}
                   className="input-field mb-3 text-sm"
@@ -779,7 +780,7 @@ export default function BookingDetailPage() {
                       {emp.user?.name ?? emp.id}
                     </option>
                   ))}
-                </select>
+                </Select>
                 <button
                   onClick={() => {
                     if (!assignEmp)

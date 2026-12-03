@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "@/components/ui/select";
 import { useEffect, useRef, useState } from "react";
 // useRef kept for real-time slot availability recheck
 import { useRouter } from "next/navigation";
@@ -314,7 +315,7 @@ export default function NewBookingPage() {
 
           <div>
             <FormLabel required>Service</FormLabel>
-            <select {...register("serviceId")} className="input-field">
+            <Select {...register("serviceId")} className="input-field">
               <option value="">Select a studio service</option>
               {services.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -322,7 +323,7 @@ export default function NewBookingPage() {
                   · min {s.minDuration}h
                 </option>
               ))}
-            </select>
+            </Select>
             {errors.serviceId && (
               <p className="text-[#E5312A] text-xs mt-1">
                 {errors.serviceId.message}
@@ -348,14 +349,14 @@ export default function NewBookingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <FormLabel required>Start Time</FormLabel>
-              <select {...register("startTime")} className="input-field">
+              <Select {...register("startTime")} className="input-field">
                 <option value="">Select start time</option>
                 {START_SLOTS.map((s) => (
                   <option key={s.value} value={s.value}>
                     {s.label}
                   </option>
                 ))}
-              </select>
+              </Select>
               {errors.startTime && (
                 <p className="text-[#E5312A] text-xs mt-1">
                   {errors.startTime.message}
@@ -364,7 +365,7 @@ export default function NewBookingPage() {
             </div>
             <div>
               <FormLabel required>End Time</FormLabel>
-              <select
+              <Select
                 {...register("endTime")}
                 className="input-field"
                 disabled={!startTime}
@@ -377,7 +378,7 @@ export default function NewBookingPage() {
                     {s.label}
                   </option>
                 ))}
-              </select>
+              </Select>
               {errors.endTime && (
                 <p className="text-[#E5312A] text-xs mt-1">
                   {errors.endTime.message}

@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "@/components/ui/select";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -134,7 +135,7 @@ export default function PaymentsPage() {
               <label className="block text-[10px] font-black tracking-[0.12em] uppercase text-[#888] dark:text-[#999] mb-1.5">
                 Booking
               </label>
-              <select {...register("bookingId")} className="input-field">
+              <Select {...register("bookingId")} className="input-field">
                 <option value="">Select a booking</option>
                 {bookings.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -146,7 +147,7 @@ export default function PaymentsPage() {
                     [{STATUS_LABEL[b.status] ?? b.status}]
                   </option>
                 ))}
-              </select>
+              </Select>
               {errors.bookingId && (
                 <p className="text-[#E5312A] text-xs mt-1">
                   {errors.bookingId.message}
@@ -160,23 +161,23 @@ export default function PaymentsPage() {
                 <label className="block text-[10px] font-black tracking-[0.12em] uppercase text-[#888] dark:text-[#999] mb-1.5">
                   Payment Type
                 </label>
-                <select {...register("type")} className="input-field">
+                <Select {...register("type")} className="input-field">
                   <option value="ADVANCE">Advance</option>
                   <option value="FULL">Full</option>
                   <option value="BALANCE">Balance</option>
                   <option value="REFUND">Refund</option>
-                </select>
+                </Select>
               </div>
               <div>
                 <label className="block text-[10px] font-black tracking-[0.12em] uppercase text-[#888] dark:text-[#999] mb-1.5">
                   Mode
                 </label>
-                <select {...register("mode")} className="input-field">
+                <Select {...register("mode")} className="input-field">
                   <option value="CASH">Cash</option>
                   <option value="BANK_TRANSFER">Bank Transfer</option>
                   <option value="UPI">UPI</option>
                   <option value="NET_BANKING">Net Banking</option>
-                </select>
+                </Select>
               </div>
             </div>
 

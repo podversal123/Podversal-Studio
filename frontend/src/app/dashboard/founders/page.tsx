@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "@/components/ui/select";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { Download, Mail, RefreshCw } from "lucide-react";
@@ -243,18 +244,18 @@ export default function FoundersAdminPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3">
-        <select value={status} onChange={(e) => setStatus(e.target.value)} className="input-field !w-auto" aria-label="Filter by status">
+        <Select value={status} onChange={(e) => setStatus(e.target.value)} className="input-field !w-auto" aria-label="Filter by status">
           <option value="">All statuses</option>
           <option value="CONFIRMED">Confirmed</option>
           <option value="COMPLETED">Completed</option>
           <option value="CANCELLED">Cancelled</option>
-        </select>
-        <select value={team} onChange={(e) => setTeam(e.target.value)} className="input-field !w-auto" aria-label="Filter by team">
+        </Select>
+        <Select value={team} onChange={(e) => setTeam(e.target.value)} className="input-field !w-auto" aria-label="Filter by team">
           <option value="">All teams</option>
           {teams.map((t) => (
             <option key={t.id} value={t.id}>{t.name}</option>
           ))}
-        </select>
+        </Select>
         <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="input-field !w-auto" aria-label="Filter by date" />
         {(status || team || date) && (
           <button

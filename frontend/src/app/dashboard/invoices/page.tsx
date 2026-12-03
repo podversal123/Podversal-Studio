@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "@/components/ui/select";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
@@ -115,7 +116,7 @@ export default function InvoicesPage() {
               <label className="block text-[10px] font-black tracking-[0.12em] uppercase text-[#888] dark:text-[#999] mb-1.5">
                 Booking
               </label>
-              <select
+              <Select
                 value={bookingId}
                 onChange={(e) => setBookingId(e.target.value)}
                 className="input-field"
@@ -131,7 +132,7 @@ export default function InvoicesPage() {
                     [{STATUS_LABEL[b.status] ?? b.status}]
                   </option>
                 ))}
-              </select>
+              </Select>
               {bookings.length === 0 && (
                 <p className="text-xs text-[#888] dark:text-[#999] mt-1">
                   No bookings found (Quoted and above)
@@ -143,7 +144,7 @@ export default function InvoicesPage() {
               <label className="block text-[10px] font-black tracking-[0.12em] uppercase text-[#888] dark:text-[#999] mb-1.5">
                 Invoice Type
               </label>
-              <select
+              <Select
                 value={invoiceType}
                 onChange={(e) => setInvoiceType(e.target.value)}
                 className="input-field"
@@ -153,7 +154,7 @@ export default function InvoicesPage() {
                     {t.label}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
 

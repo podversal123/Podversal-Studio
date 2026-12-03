@@ -86,36 +86,55 @@ export const PHASE = {
   grid: [0.56, 0.67],
   gridStagger: 0.02,
   gridScroll: [0.82, 1],
+  /** phones: the cards deal up one by one, stacked, before they spread into the grid */
+  stack: [0.07, 0.6],
   /** reduced motion: fades in place instead */
   calmOut: [0.04, 0.2],
   calmIn: [0.42, 0.58],
+}
+
+/**
+ * On a phone the screen is tall and narrow, so a ribbon (wide, shallow) leaves long empty
+ * stretches above and below it. Instead the cards are dealt up the screen one by one as a
+ * stack that fills its height: the one in front is full size, those already seen sit above it,
+ * tipped back, and the next waits below. It ends on the last card; there is no grid.
+ */
+export const PHASE_MOBILE: typeof PHASE = {
+  ...PHASE,
+  bio: [0.02, 0.06],
+  split: [0.03, 0.1],
+  stack: [0.08, 0.92],
+  // no grid on a phone: the stack already shows every service (windows past the end never run)
+  grid: [5, 6],
+  gridScroll: [5, 6],
+  gridStagger: 0,
 }
 
 /** Cards per helix turn, and the turn's rise in card heights. */
 export const HELIX = { perTurn: 7, slices: 4, pitch: 1.34, tiltZ: -17, tiltX: -9 }
 
 /** Headline lines slide apart: line one right, line two left, by this fraction of the width. */
-export function headline(p: number) {
+export function headline(p: number, ph: typeof PHASE = PHASE) {
   // slides in (line one from the left, line two from the right), holds, slides out the other way
-  const t = easeInOut(seg(p, PHASE.split[0], PHASE.split[1]))
-  const i = 1 - easeInOut(seg(p, PHASE.slideIn[0], PHASE.slideIn[1]))
+  const t = easeInOut(seg(p, ph.split[0], ph.split[1]))
+  const i = 1 - easeInOut(seg(p, ph.slideIn[0], ph.slideIn[1]))
   return { l1: t - i, l2: i - t, gone: t >= 1 }
 }
 
 /** Where the ribbon is: rise 0 = hidden below, 1 = gone above; spin in radians. */
-export function helix(p: number) {
-  const t = seg(p, PHASE.helix[0], PHASE.helix[1])
+export function helix(p: number, ph: typeof PHASE = PHASE) {
+  const t = seg(p, ph.helix[0], ph.helix[1])
   return { rise: easeOut(t) * 0.5 + t * 0.5, spin: -0.85 * Math.PI + t * 2.1 * Math.PI, t }
 }
 
 /** Landing progress of grid card i. */
-export function gridCard(p: number, i: number) {
-  const a = PHASE.grid[0] + i * PHASE.gridStagger
-  return easeOut(seg(p, a, a + (PHASE.grid[1] - PHASE.grid[0])))
+export function gridCard(p: number, i: number, ph: typeof PHASE = PHASE) {
+  const a = ph.grid[0] + i * ph.gridStagger
+  return easeOut(seg(p, a, a + (ph.grid[1] - ph.grid[0])))
 }
 
-export function gridScroll(p: number) {
-  return easeInOut(seg(p, PHASE.gridScroll[0], PHASE.gridScroll[1]))
+export function gridScroll(p: number, ph: typeof PHASE = PHASE) {
+  return easeInOut(seg(p, ph.gridScroll[0], ph.gridScroll[1]))
 }
 
 /** Autoplay: play forward, hold on the grid, rewind, rest on the hero, repeat. */
@@ -254,7 +273,7 @@ export default function HelixRibbonHero({
 
     // ---- layout, redone on resize and when the fonts land ----
     const L = {
-      W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0,
+      mobile: false, W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0,
       l1x: 0, l2x: 0, cols: 3, slot: [] as { x: number; y: number }[], tw: 0, th: 0, gridH: 0, top: 0, g: 0,
     }
     const layout = () => {
@@ -264,16 +283,18 @@ export default function HelixRibbonHero({
       L.W = W
       L.H = H
       const mobile = W < 720
+      L.mobile = mobile
       const g = parseFloat(getComputedStyle(foot).paddingLeft) || 24
       L.g = g
 
       // helix
       const U = Math.max(Math.min(W, H * 1.6), H * 0.62)
-      L.cw = U * 0.3
+      L.cw = mobile ? Math.min(U * 0.36, W * 0.4) : U * 0.3
       L.ch = L.cw / 1.5
-      L.dTheta = (Math.PI * 2) / HELIX.perTurn
+      L.dTheta = (Math.PI * 2) / (mobile ? 5 : HELIX.perTurn)
       L.R = L.cw / L.dTheta
-      L.pitch = L.ch * HELIX.pitch
+      // taller turns on a phone, so the ribbon fills the height of the screen
+      L.pitch = L.ch * (mobile ? 2.1 : HELIX.pitch)
       L.persp = U * 1.05
       view.style.perspective = px(L.persp)
       const sw = 2 * L.R * Math.sin(L.dTheta / S / 2)
@@ -320,7 +341,8 @@ export default function HelixRibbonHero({
       const f = Math.min((mobile ? 0.9 : 0.8) * W / bw, (mobile ? 0.36 : 0.47) * H / bh)
       const capH = cap * f
       const left = -(bw * f) / 2 + (mobile ? 0 : W * 0.015)
-      const topY = H * (mobile ? -0.12 : -0.16) - (bh * f) / 2
+      // phones: the headline sits high, so no black gap opens under the banner above
+      const topY = H * (mobile ? -0.3 : -0.16) - (bh * f) / 2
       const place = (el: HTMLElement, x: number, capTop: number) => {
         el.style.fontSize = px(f / s)
         el.dataset.x = String(x / s)
@@ -383,12 +405,13 @@ export default function HelixRibbonHero({
       const { W, H } = L
       if (!W) return
       const calm = reduced
+      const ph = L.mobile ? PHASE_MOBILE : PHASE
 
       // headline + chrome
-      const hd = headline(p)
+      const hd = headline(p, ph)
       const out = calm ? 1 - seg(p, PHASE.calmOut[0], PHASE.calmOut[1]) : 1
       const shift = W * 0.95
-      const hv = seg(p, PHASE.headIn[0], PHASE.headIn[1])
+      const hv = seg(p, ph.headIn[0], ph.headIn[1])
       const z = L.zHead
       const s = L.persp / (L.persp - z)
       const setHead = (el: HTMLElement, dx: number) => {
@@ -400,16 +423,16 @@ export default function HelixRibbonHero({
       setHead(l1, calm ? 0 : hd.l1 * shift)
       setHead(port, calm ? 0 : hd.l1 * shift)
       setHead(l2, calm ? 0 : hd.l2 * shift)
-      const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1])
+      const bioT = calm ? 1 - out : seg(p, ph.bio[0], ph.bio[1])
       foot.style.opacity = String(calm ? 1 - bioT : (1 - bioT) * hv)
       foot.style.transform = "translateY(" + px(bioT * 40) + ")"
-      const cT = calm ? 1 - out : seg(p, PHASE.split[0], PHASE.split[0] + 0.08)
+      const cT = calm ? 1 - out : seg(p, ph.split[0], ph.split[0] + 0.08)
       countEl.style.opacity = String(calm ? 1 - cT : (1 - cT) * hv)
       countEl.style.transform = "translateX(" + px(-cT * 30) + ")"
 
       // helix
-      const hx = helix(p)
-      if (calm || hx.t <= 0 || hx.t >= 1) {
+      const hx = helix(p, ph)
+      if (calm || L.mobile || hx.t <= 0 || hx.t >= 1) {
         group.style.visibility = "hidden"
       } else {
         group.style.visibility = "visible"
@@ -420,7 +443,7 @@ export default function HelixRibbonHero({
         const screwY = -(L.pitch * phi) / (Math.PI * 2)
         const centre = -(span / 2) + screwY
         group.style.transform =
-          "translate3d(" + px(-W * 0.04) + "," + px(rise - centre) + "," + px(-L.R) + ") rotateZ(" + HELIX.tiltZ + "deg) rotateX(" + HELIX.tiltX + "deg)"
+          "translate3d(" + px(-W * 0.04) + "," + px(rise - centre) + "," + px(-L.R) + ") rotateZ(" + (L.mobile ? -20 : HELIX.tiltZ) + "deg) rotateX(" + HELIX.tiltX + "deg)"
         screw.style.transform = "rotateY(" + ((phi * 180) / Math.PI).toFixed(3) + "deg) translateY(" + px(screwY) + ")"
         for (let k = 0; k < slices.length; k++) {
           const i = Math.floor(k / (2 * S))
@@ -437,15 +460,61 @@ export default function HelixRibbonHero({
       }
 
       // grid
-      const scrollY = gridScroll(p)
+      const scrollY = gridScroll(p, ph)
       const avail = H - L.top - L.g
       const landY = H * 0.4
       const endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH
       const baseY = landY + (endY - landY) * scrollY
+      const stackP = seg(p, ph.stack[0], ph.stack[1])
+      // continuous index of the card in front: -0.55 (the first card already shows low on the screen) .. last card
+      const front = -0.55 + stackP * (cards.length - 1 + 0.55)
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i]
         const slot = L.slot[i]
-        const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i)
+        if (L.mobile && !calm) {
+          const img = el.firstElementChild as HTMLElement
+          const cap = el.lastElementChild as HTMLElement
+          const sw = W - 2 * L.g
+          const sh = sw / 1.5
+          const d = i - front
+          const ad = Math.abs(d)
+          const sc = Math.max(0.74, 1 - 0.07 * ad)
+          const w0 = sw * sc
+          const h0 = w0 / 1.5
+          // already seen: stacked above, close together; waiting: one card below
+          const cy = H * 0.5 + (d < 0 ? d * sh * 0.46 : d * sh * 1.06)
+          const x0 = (W - w0) / 2
+          const y0 = cy - h0 / 2
+          const tilt = d < 0 ? Math.min(2.5, -d) * 9 : 0
+          // solid, so the stack reads as a pile and no card shows through another
+          const op0 = d < 0 ? (ad < 3.2 ? 1 : Math.max(0, 1 - (ad - 3.2) * 2)) : d < 1.8 ? 1 : Math.max(0, 1 - (d - 1.8) * 2)
+          // then into the grid slot
+          const a = ph.grid[0] + i * ph.gridStagger
+          const m = easeInOut(seg(p, a, a + (ph.grid[1] - ph.grid[0])))
+          const gx = slot.x
+          const gy = baseY + slot.y
+          const w = w0 + (L.tw - w0) * m
+          const h = w / 1.5
+          const x = x0 + (gx - x0) * m
+          const y = y0 + (gy - y0) * m
+          const op = op0 + (1 - op0) * m
+          if (op <= 0.01) {
+            el.style.opacity = "0"
+            el.style.pointerEvents = "none"
+            continue
+          }
+          el.style.zIndex = String(100 - Math.round(ad * 10))
+          el.style.width = px(w)
+          img.style.width = px(w)
+          img.style.height = px(h)
+          img.style.filter = m < 1 && d < 0 ? "brightness(" + (1 - 0.14 * Math.min(ad, 3) * (1 - m)).toFixed(3) + ")" : ""
+          el.style.opacity = op.toFixed(3)
+          el.style.pointerEvents = m > 0.97 ? "auto" : "none"
+          el.style.transform = "translate(" + px(x) + "," + px(y) + ") perspective(" + px(L.persp) + ") rotateX(" + (tilt * (1 - m)).toFixed(2) + "deg)"
+          cap.style.opacity = String(seg(m, 0.8, 1))
+          continue
+        }
+        const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i, ph)
         if (t <= 0) {
           el.style.opacity = "0"
           el.style.pointerEvents = "none"

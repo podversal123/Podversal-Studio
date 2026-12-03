@@ -5,15 +5,15 @@ import * as React from "react"
 export type TunnelItem = {
   /** Image, shown portrait. */
   src: string
-  /** Small label on the card. */
+  /** Label on the card. */
   title: string
 }
 
 export interface TunnelGalleryProps {
   items: TunnelItem[]
-  /** The few words held at the centre, between the two stacks. */
+  /** Heading above the cards. */
   title?: string
-  /** A line at the bottom of the stage. */
+  /** One line under the heading. */
   caption?: string
   foreground?: string
   /** Stage height; must be a definite length. */
@@ -22,46 +22,50 @@ export interface TunnelGalleryProps {
 }
 
 /**
- * Two fanned stacks of cards in real 3D. On each side the cards sit one behind another in
- * depth, each turned a little toward the centre: the nearest is large and cut by the edge of
- * the screen, the ones behind it shrink quickly toward the middle. Slowly the whole stack
- * moves toward you; the near card slides off the side and a new one appears at the back.
- * The arrows step it forward or back and the pointer tilts the scene a few degrees.
+ * A 3D carousel. One card stands in front, full size and bright; the ones next to it turn
+ * away, sit a little further back and fade, so the picture in front is always the clear one.
+ * It moves on by itself every few seconds (it waits while the pointer is over it or the
+ * section is off screen), and also by swipe, arrows, dots, or a click on a neighbouring card.
  * The stage is transparent, so whatever sits behind the section shows through.
  */
 
-const N = 7 // cards per side
-const TURN = 26 // degrees each card is turned toward the centre
-
-const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
-const smooth = (a: number, b: number, v: number) => {
-  const t = clamp01((v - a) / (b - a))
-  return t * t * (3 - 2 * t)
+// how the cards fall away from the front one: sideways (in card widths), depth, turn, size, opacity
+const SLOT = {
+  desktop: { x: [0, 0.66, 1.12], z: [0, -150, -300], turn: [0, 34, 40], scale: [1, 0.86, 0.72], alpha: [1, 0.55, 0.22] },
+  mobile: { x: [0, 0.72, 1.05], z: [0, -110, -220], turn: [0, 32, 40], scale: [1, 0.84, 0.7], alpha: [1, 0.5, 0] },
 }
+const SHOWN = 2 // cards shown each side of the front one
+const EVERY = 3800 // ms between automatic moves
 
 const CSS = `
-.tg-root{position:relative;width:100%;overflow:hidden;color:var(--tg-fg);font-family:inherit;isolation:isolate}
+.tg-root{position:relative;width:100%;overflow:hidden;color:var(--tg-fg);font-family:inherit;isolation:isolate;display:flex;flex-direction:column;align-items:center}
+.tg-head{flex:none;text-align:center;padding:clamp(28px,6vh,64px) 24px 0;z-index:3}
+.tg-title{margin:0;font-family:inherit !important;font-weight:600 !important;letter-spacing:-0.01em !important;font-size:clamp(26px,3.2vw,44px);line-height:1.1}
+.tg-cap{margin:10px auto 0;max-width:34em;font-size:clamp(13px,1.05vw,15px);line-height:1.55;opacity:.62}
+.tg-stage{position:relative;flex:1 1 auto;width:100%;min-height:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .tg-view{position:absolute;inset:0}
 .tg-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.tg-card{position:absolute;left:0;top:0;overflow:hidden;background:#1a1816;backface-visibility:hidden;will-change:transform,opacity}
-.tg-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
-.tg-tag{position:absolute;left:0;bottom:0;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:#f7f3ee;text-shadow:0 1px 8px rgba(0,0,0,.75)}
-.tg-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;pointer-events:none;white-space:nowrap}
-.tg-title{margin:0;font-family:inherit !important;font-weight:600 !important;letter-spacing:-0.01em !important;font-size:clamp(18px,1.9vw,28px);line-height:1.1}
-.tg-foot{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,40px);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;pointer-events:none;font-size:clamp(10px,.85vw,12px);opacity:.55}
-.tg-arrow{position:absolute;top:50%;z-index:6;width:40px;height:40px;margin-top:-20px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;color:var(--tg-fg);opacity:.55;cursor:pointer;transition:opacity .2s,background-color .2s}
-.tg-arrow:hover{opacity:1;background:rgba(247,243,238,.1)}
-.tg-arrow.l{left:clamp(8px,1.6vw,24px)}
-.tg-arrow.r{right:clamp(8px,1.6vw,24px)}
+.tg-card{position:absolute;left:0;top:0;overflow:hidden;border-radius:18px;background:#1a1816;backface-visibility:hidden;will-change:transform,opacity;cursor:pointer;
+  transition:transform .8s cubic-bezier(.22,.8,.24,1),opacity .6s ease;box-shadow:0 30px 70px -28px rgba(0,0,0,.8);outline:none}
+.tg-card[data-front=true]{cursor:default}
+.tg-card:focus-visible{box-shadow:0 0 0 2px #E5312A}
+.tg-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;pointer-events:none}
+.tg-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 42%);opacity:var(--tg-shade,1);transition:opacity .6s ease;pointer-events:none}
+.tg-tag{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(14px,2vw,22px);font-size:clamp(13px,1.1vw,16px);font-weight:600;line-height:1.25;color:#f7f3ee;opacity:var(--tg-tag,0);transform:translateY(var(--tg-tag-y,8px));transition:opacity .5s ease .15s,transform .5s ease .15s}
+.tg-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 24px clamp(24px,5vh,48px);z-index:3}
+.tg-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(247,243,238,.18);background:rgba(247,243,238,.06);color:var(--tg-fg);cursor:pointer;transition:background-color .2s,border-color .2s,opacity .2s}
+.tg-btn:hover{background:rgba(247,243,238,.14);border-color:rgba(247,243,238,.3)}
+.tg-btn:focus-visible{outline:2px solid #E5312A;outline-offset:2px}
+.tg-dots{display:flex;align-items:center;gap:8px}
+.tg-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(247,243,238,.28);cursor:pointer;transition:width .35s ease,background-color .35s ease}
+.tg-dot[aria-current=true]{width:22px;background:#E5312A}
+.tg-count{display:none;min-width:64px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.8}
 @media (max-width:719px){
-  .tg-center{top:clamp(28px,7vh,56px);transform:translate(-50%,0)}
-  .tg-title{font-size:clamp(22px,6.4vw,30px)}
-  .tg-arrow{top:auto;bottom:clamp(16px,4vh,32px);margin-top:0;width:44px;height:44px;opacity:.8;background:rgba(247,243,238,.1)}
-  .tg-arrow.l{left:calc(50% - 56px)}
-  .tg-arrow.r{right:calc(50% - 56px)}
-  .tg-tag{font-size:10px;padding:8px 10px}
-  .tg-foot{bottom:clamp(76px,11vh,100px);padding:0 24px}
+  .tg-dots{display:none}
+  .tg-count{display:block}
+  .tg-card{border-radius:14px}
 }
+@media (prefers-reduced-motion:reduce){.tg-card,.tg-tag,.tg-card::after{transition:none}}
 `
 
 export default function TunnelGallery({
@@ -72,120 +76,76 @@ export default function TunnelGallery({
   height = "100svh",
   className,
 }: TunnelGalleryProps) {
+  const n = items.length
   const rootRef = React.useRef<HTMLElement | null>(null)
-  const viewRef = React.useRef<HTMLDivElement | null>(null)
-  const sceneRef = React.useRef<HTMLDivElement | null>(null)
-  const stepRef = React.useRef<(dir: number) => void>(() => {})
+  const stageRef = React.useRef<HTMLDivElement | null>(null)
+  const [index, setIndex] = React.useState(0)
+  const [lay, setLay] = React.useState({ cw: 0, ch: 0, mobile: false, persp: 1200 })
+  const hold = React.useRef(false) // pointer over the stage: do not auto-advance
+  const onScreen = React.useRef(true)
+  const drag = React.useRef<{ x: number; id: number } | null>(null)
 
+  const go = React.useCallback(
+    (by: number) => setIndex((v) => (((v + by) % n) + n) % n),
+    [n],
+  )
+
+  // size the cards from the stage
   React.useEffect(() => {
-    const root = rootRef.current
-    const view = viewRef.current
-    const scene = sceneRef.current
-    if (!root || !view || !scene || !items.length) return
-    const cards = Array.from(scene.querySelectorAll<HTMLDivElement>(".tg-card"))
-    const reduced = !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
-    const L = { W: 0, H: 0, persp: 0, x0: 0, cw: 0, ch: 0, spacing: 0, range: 0, zFar: 0, zNear: 0 }
-    const layout = () => {
-      const W = root.clientWidth
-      const H = root.clientHeight
+    const stage = stageRef.current
+    if (!stage) return
+    const measure = () => {
+      const W = stage.clientWidth
+      const H = stage.clientHeight
       if (!W || !H) return
       const mobile = W < 720
-      L.W = W
-      L.H = H
-      L.persp = Math.max(800, Math.min(W * 0.95, H * 1.5))
-      view.style.perspective = L.persp + "px"
-      L.zNear = L.persp * 0.62
-      L.zFar = -L.persp * 3.0
-      L.range = L.zNear - L.zFar
-      L.spacing = L.range / N
-      L.ch = H * (mobile ? 0.34 : 0.5)
-      L.cw = L.ch * 0.72
-      L.x0 = W * (mobile ? 0.34 : 0.27)
-      cards.forEach((c) => {
-        c.style.width = L.cw + "px"
-        c.style.height = L.ch + "px"
-        c.style.marginLeft = -L.cw / 2 + "px"
-        c.style.marginTop = -L.ch / 2 + "px"
-      })
+      // phones: tall portrait cards that nearly fill the width; tablets: wider; desktop: capped by height
+      const ratio = mobile ? 0.68 : 0.78
+      const ch = Math.max(180, Math.min(H * 0.94, mobile ? 560 : 580))
+      const cw = Math.min(ch * ratio, W * (mobile ? 0.74 : W < 1024 ? 0.5 : 0.36))
+      setLay({ cw, ch: Math.min(ch, cw / ratio), mobile, persp: Math.max(900, Math.min(W * 1.1, 1500)) })
     }
+    const ro = new ResizeObserver(measure)
+    ro.observe(stage)
+    measure()
+    return () => ro.disconnect()
+  }, [])
 
-    let off = 0
-    let target = 0
-    let px = 0
-    let py = 0
-    let tx = 0
-    let ty = 0
-    const draw = () => {
-      if (!L.W) return
-      for (let k = 0; k < cards.length; k++) {
-        const side = k < N ? -1 : 1
-        const i = k % N
-        const phase = (i * L.spacing + (side > 0 ? L.spacing / 2 : 0) + off) % L.range
-        const z = L.zFar + (phase < 0 ? phase + L.range : phase)
-        const el = cards[k]
-        if (z > L.zNear) {
-          if (el.style.visibility !== "hidden") el.style.visibility = "hidden"
-          continue
-        }
-        el.style.visibility = "visible"
-        const far = smooth(L.zFar + L.persp * 0.45, L.zFar + L.persp * 1.15, z)
-        const near = 1 - smooth(L.persp * 0.4, L.zNear, z)
-        el.style.opacity = String(far * near)
-        el.style.transform = "translate3d(" + side * L.x0 + "px,0px," + z.toFixed(1) + "px) rotateY(" + -side * TURN + "deg)"
-      }
-      scene.style.transform = "rotateX(" + (-py * 1.2).toFixed(2) + "deg) rotateY(" + (px * 2).toFixed(2) + "deg)"
-    }
-
-    stepRef.current = (dir: number) => {
-      target += dir * L.spacing
-    }
-
-    let raf = 0
-    let visible = true
-    let last = performance.now()
-    const tick = (now: number) => {
-      const dt = Math.min(64, now - last)
-      last = now
-      if (!reduced) target += (L.persp * 0.2 * dt) / 1000
-      off += (target - off) * (1 - Math.exp(-dt / 260))
-      px += (tx - px) * (1 - Math.exp(-dt / 180))
-      py += (ty - py) * (1 - Math.exp(-dt / 180))
-      draw()
-      raf = visible ? requestAnimationFrame(tick) : 0
-    }
+  // move on by itself
+  React.useEffect(() => {
+    const root = rootRef.current
+    if (!root || n < 2) return
+    const reduced = !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduced) return
     const io = new IntersectionObserver((es) => {
-      visible = es[es.length - 1].isIntersecting
-      if (visible && !raf) {
-        last = performance.now()
-        raf = requestAnimationFrame(tick)
-      }
+      onScreen.current = es[es.length - 1].isIntersecting
     })
     io.observe(root)
-    const onMove = (e: PointerEvent) => {
-      if (reduced) return
-      tx = (e.clientX / window.innerWidth) * 2 - 1
-      ty = (e.clientY / window.innerHeight) * 2 - 1
-    }
-    window.addEventListener("pointermove", onMove, { passive: true })
-    const ro = new ResizeObserver(() => {
-      layout()
-      draw()
-    })
-    ro.observe(root)
-    layout()
-    draw()
-    raf = requestAnimationFrame(tick)
+    const t = window.setInterval(() => {
+      if (!hold.current && onScreen.current && !document.hidden) go(1)
+    }, EVERY)
     return () => {
-      cancelAnimationFrame(raf)
       io.disconnect()
-      ro.disconnect()
-      window.removeEventListener("pointermove", onMove)
+      window.clearInterval(t)
     }
-  }, [items.length])
+  }, [n, go])
 
-  // the right stack starts three images further on, so the two sides never mirror each other
-  const cardItems = Array.from({ length: N * 2 }, (_, k) => items[(k < N ? k : k - N + 3) % items.length])
+  const onDown = (e: React.PointerEvent) => {
+    drag.current = { x: e.clientX, id: e.pointerId }
+  }
+  const onUp = (e: React.PointerEvent) => {
+    const d = drag.current
+    drag.current = null
+    if (!d) return
+    const dx = e.clientX - d.x
+    if (Math.abs(dx) > 44) go(dx < 0 ? 1 : -1)
+  }
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight") go(1)
+    else if (e.key === "ArrowLeft") go(-1)
+  }
+
+  const slot = lay.mobile ? SLOT.mobile : SLOT.desktop
 
   return (
     <section
@@ -193,38 +153,103 @@ export default function TunnelGallery({
       className={"tg-root" + (className ? " " + className : "")}
       style={{ height, ["--tg-fg" as string]: foreground }}
       aria-label={title || "Gallery"}
+      aria-roledescription="carousel"
+      onKeyDown={onKey}
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <div ref={viewRef} className="tg-view">
-        <div ref={sceneRef} className="tg-scene">
-          {cardItems.map((it, k) => (
-            <div key={k} className="tg-card" style={{ visibility: "hidden" }}>
-              <img src={it.src} alt={it.title} draggable={false} decoding="async" />
-              <div className="tg-tag">{it.title}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="tg-center">{title && <h2 className="tg-title">{title}</h2>}</div>
-      {caption && (
-        <div className="tg-foot">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-          </svg>
-          <span>{caption}</span>
+
+      {(title || caption) && (
+        <div className="tg-head">
+          {title && <h2 className="tg-title">{title}</h2>}
+          {caption && <p className="tg-cap">{caption}</p>}
         </div>
       )}
-      <button type="button" className="tg-arrow l" aria-label="Previous" onClick={() => stepRef.current(-1)}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-      </button>
-      <button type="button" className="tg-arrow r" aria-label="Next" onClick={() => stepRef.current(1)}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m9 18 6-6-6-6" />
-        </svg>
-      </button>
+
+      <div
+        ref={stageRef}
+        className="tg-stage"
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") hold.current = true
+        }}
+        onPointerLeave={() => {
+          hold.current = false
+          drag.current = null
+        }}
+        onPointerDown={onDown}
+        onPointerUp={onUp}
+        onPointerCancel={() => (drag.current = null)}
+      >
+        <div className="tg-view" style={{ perspective: lay.persp + "px" }}>
+          <div className="tg-scene">
+            {lay.cw > 0 &&
+              items.map((it, k) => {
+                // signed distance from the front card, the short way round
+                let d = k - index
+                if (d > n / 2) d -= n
+                if (d < -n / 2) d += n
+                const a = Math.abs(d)
+                const sign = d < 0 ? -1 : 1
+                const shown = a <= SHOWN
+                const j = Math.min(a, SHOWN)
+                const front = d === 0
+                const style: React.CSSProperties = {
+                  width: lay.cw,
+                  height: lay.ch,
+                  marginLeft: -lay.cw / 2,
+                  marginTop: -lay.ch / 2,
+                  transform:
+                    "translate3d(" + sign * slot.x[j] * lay.cw + "px,0," + slot.z[j] + "px) rotateY(" + -sign * slot.turn[j] + "deg) scale(" + slot.scale[j] + ")",
+                  opacity: shown ? slot.alpha[j] : 0,
+                  pointerEvents: shown && slot.alpha[j] > 0 ? "auto" : "none",
+                  zIndex: 10 - a,
+                  ["--tg-tag" as string]: front ? 1 : 0,
+                  ["--tg-tag-y" as string]: front ? "0px" : "8px",
+                  ["--tg-shade" as string]: front ? 1 : 0.55,
+                }
+                return (
+                  <div
+                    key={k}
+                    className="tg-card"
+                    data-front={front}
+                    style={style}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={it.title + ", " + (k + 1) + " of " + n}
+                    aria-hidden={shown ? undefined : true}
+                    tabIndex={front ? 0 : -1}
+                    onClick={() => {
+                      if (!front && shown) setIndex(k)
+                    }}
+                  >
+                    <img src={it.src} alt={front ? it.title : ""} draggable={false} decoding="async" />
+                    <div className="tg-tag">{it.title}</div>
+                  </div>
+                )
+              })}
+          </div>
+        </div>
+      </div>
+
+      <div className="tg-bar">
+        <button type="button" className="tg-btn" aria-label="Previous" onClick={() => go(-1)}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <div className="tg-dots">
+          {items.map((it, k) => (
+            <button key={k} type="button" className="tg-dot" aria-label={"Show " + it.title} aria-current={k === index} onClick={() => setIndex(k)} />
+          ))}
+        </div>
+        <span className="tg-count" aria-live="polite">
+          {String(index + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+        </span>
+        <button type="button" className="tg-btn" aria-label="Next" onClick={() => go(1)}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
     </section>
   )
 }

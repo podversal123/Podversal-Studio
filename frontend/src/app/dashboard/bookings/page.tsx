@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "@/components/ui/select";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -211,7 +212,7 @@ export default function BookingsPage() {
             size={14}
             className="text-[#888] dark:text-[#999] flex-shrink-0"
           />
-          <select
+          <Select
             value={statusFilter}
             onChange={(e) =>
               setStatusFilter(e.target.value as BookingStatus | "")
@@ -224,7 +225,7 @@ export default function BookingsPage() {
                 {STATUS_META[s].label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
       </div>
 
