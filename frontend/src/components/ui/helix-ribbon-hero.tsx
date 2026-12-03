@@ -82,9 +82,11 @@ export const PHASE = {
   slideIn: [-0.02, 0],
   bio: [0.06, 0.11],
   split: [0.09, 0.2],
-  helix: [0.16, 0.6],
-  grid: [0.56, 0.67],
-  gridStagger: 0.02,
+  // the ribbon starts rising while the headline is still sliding away, and the grid starts
+  // landing while the ribbon is still leaving, so the screen is never empty
+  helix: [0.1, 0.49],
+  grid: [0.39, 0.49],
+  gridStagger: 0.014,
   gridScroll: [0.82, 1],
   /** phones: the cards deal up one by one, stacked, before they spread into the grid */
   stack: [0.07, 0.6],
