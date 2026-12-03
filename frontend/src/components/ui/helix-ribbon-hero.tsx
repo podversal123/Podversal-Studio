@@ -87,7 +87,8 @@ export const PHASE = {
   helix: [0.1, 0.49],
   grid: [0.39, 0.49],
   gridStagger: 0.014,
-  gridScroll: [0.82, 1],
+  // starts as soon as the last card has landed: no stretch of scrolling where nothing moves
+  gridScroll: [0.6, 0.96],
   /** phones: the cards deal up one by one, stacked, before they spread into the grid */
   stack: [0.07, 0.6],
   /** reduced motion: fades in place instead */
