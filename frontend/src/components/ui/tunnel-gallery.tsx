@@ -3,10 +3,12 @@
 import * as React from "react"
 
 export type TunnelItem = {
-  /** Image, shown portrait. */
+  /** Image, shown whole (the card follows its shape). */
   src: string
   /** Label on the card. */
   title: string
+  /** Width / height of the picture. Cards take this shape, so nothing is cropped. If left out it is read from the image once it loads. */
+  ratio?: number
 }
 
 export interface TunnelGalleryProps {
@@ -80,7 +82,10 @@ export default function TunnelGallery({
   const rootRef = React.useRef<HTMLElement | null>(null)
   const stageRef = React.useRef<HTMLDivElement | null>(null)
   const [index, setIndex] = React.useState(0)
-  const [lay, setLay] = React.useState({ cw: 0, ch: 0, mobile: false, persp: 1200 })
+  // the box every card has to fit inside; each card is the picture's own shape within it
+  const [lay, setLay] = React.useState({ bw: 0, bh: 0, mobile: false, persp: 1200 })
+  const [measured, setMeasured] = React.useState<Record<number, number>>({})
+  const ratioOf = (k: number) => items[k].ratio ?? measured[k] ?? 4 / 3
   const hold = React.useRef(false) // pointer over the stage: do not auto-advance
   const onScreen = React.useRef(true)
   const drag = React.useRef<{ x: number; id: number } | null>(null)
@@ -99,11 +104,10 @@ export default function TunnelGallery({
       const H = stage.clientHeight
       if (!W || !H) return
       const mobile = W < 720
-      // phones: tall portrait cards that nearly fill the width; tablets: wider; desktop: capped by height
-      const ratio = mobile ? 0.68 : 0.78
-      const ch = Math.max(180, Math.min(H * 0.94, mobile ? 560 : 580))
-      const cw = Math.min(ch * ratio, W * (mobile ? 0.74 : W < 1024 ? 0.5 : 0.36))
-      setLay({ cw, ch: Math.min(ch, cw / ratio), mobile, persp: Math.max(900, Math.min(W * 1.1, 1500)) })
+      // the largest a picture may be: most of the width on a phone, about half on a laptop
+      const bh = Math.max(180, Math.min(H * 0.94, mobile ? 560 : 600))
+      const bw = Math.min(W * (mobile ? 0.84 : W < 1024 ? 0.62 : 0.44), mobile ? 520 : 760)
+      setLay({ bw, bh, mobile, persp: Math.max(900, Math.min(W * 1.1, 1500)) })
     }
     const ro = new ResizeObserver(measure)
     ro.observe(stage)
@@ -128,6 +132,29 @@ export default function TunnelGallery({
       io.disconnect()
       window.clearInterval(t)
     }
+  }, [n, go])
+
+  // a sideways swipe on a trackpad (or shift + wheel) moves the cards, no arrow needed
+  React.useEffect(() => {
+    const stage = stageRef.current
+    if (!stage || n < 2) return
+    let acc = 0
+    let lastStep = 0
+    const onWheel = (e: WheelEvent) => {
+      const dx = e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+      if (Math.abs(dx) <= Math.abs(dy) || Math.abs(dx) < 2) return // up/down scrolls the page as usual
+      e.preventDefault()
+      acc += dx
+      const now = performance.now()
+      if (Math.abs(acc) > 40 && now - lastStep > 420) {
+        go(acc > 0 ? 1 : -1)
+        lastStep = now
+        acc = 0
+      }
+    }
+    stage.addEventListener("wheel", onWheel, { passive: false })
+    return () => stage.removeEventListener("wheel", onWheel)
   }, [n, go])
 
   const onDown = (e: React.PointerEvent) => {
@@ -181,7 +208,7 @@ export default function TunnelGallery({
       >
         <div className="tg-view" style={{ perspective: lay.persp + "px" }}>
           <div className="tg-scene">
-            {lay.cw > 0 &&
+            {lay.bw > 0 &&
               items.map((it, k) => {
                 // signed distance from the front card, the short way round
                 let d = k - index
@@ -192,13 +219,17 @@ export default function TunnelGallery({
                 const shown = a <= SHOWN
                 const j = Math.min(a, SHOWN)
                 const front = d === 0
+                // the picture's own shape, as large as fits the box: never cropped
+                const r = ratioOf(k)
+                const cw = Math.min(lay.bw, lay.bh * r)
+                const ch = cw / r
                 const style: React.CSSProperties = {
-                  width: lay.cw,
-                  height: lay.ch,
-                  marginLeft: -lay.cw / 2,
-                  marginTop: -lay.ch / 2,
+                  width: cw,
+                  height: ch,
+                  marginLeft: -cw / 2,
+                  marginTop: -ch / 2,
                   transform:
-                    "translate3d(" + sign * slot.x[j] * lay.cw + "px,0," + slot.z[j] + "px) rotateY(" + -sign * slot.turn[j] + "deg) scale(" + slot.scale[j] + ")",
+                    "translate3d(" + sign * slot.x[j] * lay.bw + "px,0," + slot.z[j] + "px) rotateY(" + -sign * slot.turn[j] + "deg) scale(" + slot.scale[j] + ")",
                   opacity: shown ? slot.alpha[j] : 0,
                   pointerEvents: shown && slot.alpha[j] > 0 ? "auto" : "none",
                   zIndex: 10 - a,
@@ -221,7 +252,16 @@ export default function TunnelGallery({
                       if (!front && shown) setIndex(k)
                     }}
                   >
-                    <img src={it.src} alt={front ? it.title : ""} draggable={false} decoding="async" />
+                    <img
+                      src={it.src}
+                      alt={front ? it.title : ""}
+                      draggable={false}
+                      decoding="async"
+                      onLoad={(e) => {
+                        const im = e.currentTarget
+                        if (im.naturalWidth && im.naturalHeight) setMeasured((m) => (m[k] ? m : { ...m, [k]: im.naturalWidth / im.naturalHeight }))
+                      }}
+                    />
                     <div className="tg-tag">{it.title}</div>
                   </div>
                 )

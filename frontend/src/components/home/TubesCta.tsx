@@ -22,7 +22,6 @@ export default function TubesCta() {
         >
           Start a project
         </Link>
-        <p className="mt-6 text-xs text-[#f7f3ee]/60">Move your cursor · click to change the colours</p>
       </div>
     </TubesCursor>
   );

@@ -702,9 +702,6 @@ export default function HelixRibbonHero({
                 </div>
                 <div className="hrh-cap" style={{ opacity: 0 }}>
                   <span>{pr.title}</span>
-                  <span>
-                    {i + 1}/{tiles.length}
-                  </span>
                 </div>
               </>
             )

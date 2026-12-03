@@ -11,7 +11,7 @@ const GEAR: TunnelItem[] = [
   { src: "/studio/s7.jpg", title: "Acoustic treatment" },
   { src: "/studio/s8.jpg", title: "Fluid-head tripod" },
   { src: "/studio/s1.jpg", title: "The podcast set" },
-  { src: "/studio/s4.jpg", title: "Microphone detail" },
+  { src: "/studio/s4.jpg", title: "Microphone detail", ratio: 1792 / 2400 },
   { src: "/studio/s9.jpg", title: "Boom arm" },
 ];
 

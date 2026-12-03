@@ -30,8 +30,6 @@ export function generateStaticParams() {
 export default function ServiceCard({ params }: { params: { slug: string } }) {
   const s = CATALOG_BY_SLUG[params.slug];
   if (!s || s.pillar === undefined) notFound();
-  const all = [...TECH_SERVICES, ...MARKETING_SERVICES];
-  const n = all.findIndex((x) => x.slug === s.slug) + 1;
   const c = SURFACE[s.pillar as "tech" | "marketing"];
   const word = SHORT[s.slug] ?? s.title;
   const big = word.length > 8 ? 196 : word.length > 6 ? 232 : 270;
@@ -49,14 +47,10 @@ export default function ServiceCard({ params }: { params: { slug: string } }) {
         <span style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 28px", borderRadius: 56, background: RED, color: "#fff4ee", fontSize: 26, fontWeight: 600 }}>
           {c.label}
         </span>
-        <span style={{ color: c.muted, fontWeight: 500 }}>
-          {String(n).padStart(2, "0")} / {all.length}
-        </span>
       </div>
 
-      {/* deliverables */}
+      {/* deliverables (no heading, just the list) */}
       <div style={{ position: "absolute", right: 72, top: 176, width: 480 }}>
-        <div style={{ fontSize: 24, fontWeight: 600, color: c.muted, paddingBottom: 18 }}>What you get</div>
         {s.deliverables.slice(0, 4).map((d) => (
           <div key={d} style={{ display: "flex", alignItems: "center", gap: 18, padding: "20px 0", borderTop: `1px solid ${c.line}`, fontSize: 32, fontWeight: 500, letterSpacing: "-0.015em" }}>
             <span style={{ width: 8, height: 8, borderRadius: 8, background: RED, flex: "none" }} />
@@ -72,7 +66,6 @@ export default function ServiceCard({ params }: { params: { slug: string } }) {
       </div>
       <div style={{ position: "absolute", left: 72, right: 72, bottom: 60, display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 34, fontWeight: 500, letterSpacing: "-0.015em" }}>
         <span style={{ color: c.fg }}>{s.tagline}</span>
-        <span style={{ color: c.muted, fontSize: 26, fontWeight: 600 }}>{s.title}</span>
       </div>
     </div>
   );

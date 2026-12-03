@@ -56,7 +56,7 @@ export default function HomeHero() {
         name="end to end"
         projects={SERVICES}
         count=""
-        bio="Ten services across tech and digital marketing, from websites and apps to shooting, social media and lead generation. Scroll to see each one."
+        bio="From the website and app that carry your brand to the shoot, the edit and the campaign that bring people to it, one team takes care of every step. Design and build on the tech side; shooting, editing, social media, lead generation and strategy on the marketing side. Scroll to see how each one works."
         scrollHint=""
         background="#0b0b0c"
         foreground={CREAM}

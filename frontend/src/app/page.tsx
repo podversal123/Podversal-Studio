@@ -245,7 +245,7 @@ export default function HomePage() {
 
                       <div className="flex flex-col flex-1 p-6">
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-[10px] font-black tracking-[0.15em] uppercase text-[#E5312A] bg-[#E5312A]/8 dark:bg-[#E5312A]/15 px-2.5 py-1">
+                          <span className="text-[10px] font-black tracking-[0.15em] uppercase text-[#E5312A]">
                             {post.category}
                           </span>
                           {post.publishedAt && (

@@ -84,7 +84,7 @@ export default async function BlogPostPage({
 
         {/* Category + Meta */}
         <div className="flex flex-wrap items-center gap-4 mb-5">
-          <span className="text-[10px] font-black tracking-[0.15em] uppercase text-[#E5312A] bg-[#E5312A]/8 dark:bg-[#E5312A]/15 px-3 py-1">
+          <span className="text-[10px] font-black tracking-[0.15em] uppercase text-[#E5312A]">
             {post.category}
           </span>
           <span className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-[#b0b0b0]">
