@@ -150,7 +150,7 @@ export default function StudioGlobe({
       const cam = camera(prog);
       const zoomT = clamp(Math.log(cam.k) / Math.log(STOPS[1].k));
       const cy = size / 2 + (view / 2 - size / 2) * zoomT; // slide the target into the middle of the window
-      const R = size * 0.46 * cam.k;
+      const R = size * 0.49 * cam.k;
       const proj = geoOrthographic()
         .scale(R)
         .translate([size / 2, cy])

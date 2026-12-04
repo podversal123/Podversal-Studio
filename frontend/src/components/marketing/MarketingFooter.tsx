@@ -6,19 +6,30 @@ import Logo from '@/components/Logo';
 import { ArrowUp } from 'lucide-react';type FLink = { label: string; href: string };
 
 const TECH: FLink[] = [
-  { label: 'Website Building', href: '/services/website-development' },
+  { label: 'Software Development', href: '/services/software-development' },
+  { label: 'Web Development', href: '/services/website-development' },
+  { label: 'Ecommerce Website Development', href: '/services/ecommerce-website-development' },
+  { label: 'SaaS Development', href: '/services/saas-development' },
+  { label: 'Mobile Application Development', href: '/services/mobile-app-development' },
   { label: 'UI/UX Designing', href: '/services/ui-ux-design' },
-  { label: 'Figma Design', href: '/services/figma-design' },
-  { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+  { label: 'Figma Designing', href: '/services/figma-design' },
+  { label: 'Frontend Development', href: '/services/frontend-development' },
+  { label: 'Backend Development', href: '/services/backend-development' },
+  { label: 'DevOps', href: '/services/devops' },
 ];
 const MARKETING: FLink[] = [
+  { label: 'Search Engine Optimization Service', href: '/services/seo-service' },
+  { label: 'Social Media Marketing Service', href: '/services/social-media-management' },
+  { label: 'Performance Marketing Service', href: '/services/performance-marketing' },
+  { label: 'Email Marketing Service', href: '/services/email-marketing' },
+  { label: 'WhatsApp Marketing Service', href: '/services/whatsapp-marketing' },
+  { label: 'Content Marketing Service', href: '/services/content-marketing' },
+  { label: 'Lead Generation', href: '/services/lead-generation' },
+  { label: 'Content Creation', href: '/services/content-creation' },
   { label: 'Shooting', href: '/services/shooting' },
   { label: 'Editing', href: '/services/video-editing' },
-  { label: 'Social Media Management', href: '/services/social-media-management' },
-  { label: 'Lead Generation', href: '/services/lead-generation' },
-  { label: 'Consultancy', href: '/services/consultancy' },
-  { label: 'Content Creation', href: '/services/content-creation' },
 ];
+const CONSULT: FLink[] = [{ label: 'Consultancy', href: '/services/consultancy' }];
 const COMPANY: FLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Our Work', href: '/our-work' },
@@ -147,7 +158,7 @@ export default function MarketingFooter() {
         <div className="site-wrap relative z-10 flex w-full flex-1 flex-col justify-between">
 
           {/* ── Links ── */}
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1.2fr_1fr_1fr] gap-x-8 gap-y-10 py-10 lg:my-auto lg:pt-28 lg:pb-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.3fr_1.25fr_1.3fr_0.9fr_1fr] gap-x-8 gap-y-10 py-10 lg:my-auto lg:pt-28 lg:pb-8">
             <AnimatedContainer delay={0.1} className="col-span-2 md:col-span-4 lg:col-span-1">
               <Logo height={64} />
               <p className="mt-6 text-sm lg:text-[15px] text-white/60 leading-relaxed max-w-[300px]">
@@ -174,10 +185,13 @@ export default function MarketingFooter() {
               </div>
             </AnimatedContainer>
 
-            <FooterCol title="Tech" links={TECH} delay={0.2} />
+            <FooterCol title="IT Services" links={TECH} delay={0.2} />
             <FooterCol title="Digital Marketing" links={MARKETING} delay={0.3} />
             <FooterCol title="Company" links={COMPANY} delay={0.4} />
-            <FooterCol title="Legal" links={LEGAL} delay={0.5} />
+            <div className="flex flex-col gap-8">
+              <FooterCol title="Consultancy" links={CONSULT} delay={0.5} />
+              <FooterCol title="Legal" links={LEGAL} delay={0.6} />
+            </div>
           </div>
 
           {/* ── Bottom bar ── */}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
 import CatalogService from "@/components/marketing/CatalogService";
-import { CATALOG, CATALOG_BY_SLUG } from "@/lib/catalog";
+import { ALL_CATALOG_PAGES, CATALOG_BY_SLUG } from "@/lib/catalog";
 import {
   Mic,
   Video,
@@ -91,7 +91,7 @@ const SERVICES: Record<
 };
 
 export function generateStaticParams() {
-  return [...Object.keys(SERVICES), ...CATALOG.map((c) => c.slug)].map(
+  return [...Object.keys(SERVICES), ...ALL_CATALOG_PAGES.map((c) => c.slug)].map(
     (slug) => ({ slug }),
   );
 }

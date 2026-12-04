@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { ALL_CATALOG_PAGES } from '@/lib/catalog';
 
 interface PublicBlogPost {
   slug: string;
@@ -32,16 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/services/monologue-shoot`,     lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/services/news-shoot`,          lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/services/product-shoots`,      lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/website-development`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/ui-ux-design`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/figma-design`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/mobile-app-development`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/shooting`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/video-editing`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/social-media-management`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/lead-generation`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/consultancy`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/services/content-creation`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    ...ALL_CATALOG_PAGES.map((c) => ({ url: `${base}/services/${c.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 
   const posts = await getBlogPosts();

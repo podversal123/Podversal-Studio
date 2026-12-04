@@ -2,9 +2,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/marketing/Navbar";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
-import { CATALOG, STUDIO_SERVICES, type CatalogItem } from "@/lib/catalog";
+import { CATALOG, PILLARS, STUDIO_SERVICES, type CatalogItem } from "@/lib/catalog";
 
-const PILLAR_LABEL = { tech: "Tech", marketing: "Digital Marketing" } as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** A quiet row for a link: title, a line about it, an arrow that moves on hover. */
@@ -40,7 +39,7 @@ export default function CatalogService({ item }: { item: CatalogItem }) {
             <p className="mb-6 flex flex-wrap items-center gap-x-2 text-sm text-white/45">
               <Link href="/#services" className="transition-colors hover:text-white">Services</Link>
               <span aria-hidden>/</span>
-              <span className="text-[#E5312A]">{PILLAR_LABEL[item.pillar]}</span>
+              <span className="text-[#E5312A]">{PILLARS[item.pillar].label}</span>
             </p>
             <h1 className="text-[clamp(40px,6vw,88px)] font-semibold leading-[1.02] tracking-[-0.03em]">{item.title}</h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/65 sm:text-xl">{item.tagline}</p>
@@ -125,7 +124,7 @@ export default function CatalogService({ item }: { item: CatalogItem }) {
       {siblings.length > 0 && (
         <section className="border-t border-white/10">
           <div className="site-wrap py-14 lg:py-20">
-            <h2 className="mb-6 text-2xl font-semibold tracking-[-0.01em] sm:text-3xl">More in {PILLAR_LABEL[item.pillar]}</h2>
+            <h2 className="mb-6 text-2xl font-semibold tracking-[-0.01em] sm:text-3xl">More in {PILLARS[item.pillar].label}</h2>
             <div className="grid lg:grid-cols-2 lg:gap-x-16">
               {siblings.map((s) => (
                 <Row key={s.slug} href={`/services/${s.slug}`} title={s.title} note={s.tagline} />

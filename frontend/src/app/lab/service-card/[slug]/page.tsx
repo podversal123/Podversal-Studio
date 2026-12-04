@@ -1,45 +1,58 @@
 import { notFound } from "next/navigation";
-import { CATALOG_BY_SLUG, MARKETING_SERVICES, TECH_SERVICES } from "@/lib/catalog";
+import { ALL_CATALOG_PAGES, CATALOG_BY_SLUG } from "@/lib/catalog";
 
 /* Poster source: one service card at exactly 1440 x 960, screenshot into /public/services/<slug>.webp.
    Open /lab/service-card/<slug> at a 1440x960 viewport to see it. */
 
 const SHORT: Record<string, string> = {
-  "website-development": "Websites",
+  "software-development": "Software",
+  "website-development": "Web",
+  "ecommerce-website-development": "Ecommerce",
+  "saas-development": "SaaS",
+  "mobile-app-development": "Apps",
   "ui-ux-design": "UI / UX",
   "figma-design": "Figma",
-  "mobile-app-development": "Apps",
+  "frontend-development": "Frontend",
+  "backend-development": "Backend",
+  devops: "DevOps",
+  "digital-marketing": "Marketing",
+  "seo-service": "SEO",
+  "social-media-management": "Social",
+  "performance-marketing": "Paid Ads",
+  "email-marketing": "Email",
+  "whatsapp-marketing": "WhatsApp",
+  "content-marketing": "Content",
+  "lead-generation": "Leads",
+  "content-creation": "Creation",
   shooting: "Shooting",
   "video-editing": "Editing",
-  "social-media-management": "Social",
-  "lead-generation": "Leads",
   consultancy: "Strategy",
-  "content-creation": "Content",
 };
 
 const RED = "#E5312A";
 const SURFACE = {
-  tech: { bg: "#151517", fg: "#f4efe6", muted: "#8f8b84", line: "#2d2d31", panel: "#1d1d20", label: "Tech" },
+  it: { bg: "#151517", fg: "#f4efe6", muted: "#8f8b84", line: "#2d2d31", panel: "#1d1d20", label: "IT Services" },
   marketing: { bg: "#ece6da", fg: "#0f0f10", muted: "#6d685f", line: "#cdc6b8", panel: "#e3dccf", label: "Digital marketing" },
+  consultancy: { bg: "#241a17", fg: "#f4efe6", muted: "#9a8d86", line: "#3a2c27", panel: "#2d211e", label: "Consultancy" },
 };
 
 export function generateStaticParams() {
-  return [...TECH_SERVICES, ...MARKETING_SERVICES].map((s) => ({ slug: s.slug }));
+  return ALL_CATALOG_PAGES.map((s) => ({ slug: s.slug }));
 }
 
 export default function ServiceCard({ params }: { params: { slug: string } }) {
   const s = CATALOG_BY_SLUG[params.slug];
   if (!s || s.pillar === undefined) notFound();
-  const c = SURFACE[s.pillar as "tech" | "marketing"];
+  const c = SURFACE[s.pillar];
   const word = SHORT[s.slug] ?? s.title;
-  const big = word.length > 8 ? 196 : word.length > 6 ? 232 : 270;
+  const big = word.length > 8 ? 196 : word.length > 6 ? 232 : word.length > 4 ? 270 : 330;
 
   return (
     <div
       style={{
         position: "fixed", left: 0, top: 0, width: 1440, height: 960, zIndex: 99999,
         background: c.bg, color: c.fg, overflow: "hidden", fontFamily: "var(--font-display), Inter, sans-serif",
-        boxShadow: s.pillar === "tech" ? "inset 0 0 0 2px #2f2f34" : "none",
+        boxShadow: s.pillar === "marketing" ? "none" : "inset 0 0 0 2px #2f2f34",
       }}
     >
       {/* top row */}

@@ -23,11 +23,22 @@ export type HelixProject = {
   href?: string
 }
 
+export type HelixCategory = {
+  label: string
+  /** One line under the label. */
+  blurb: string
+  /** Colour of the card at the head of the list. */
+  tone: "dark" | "light"
+  items: { title: string; href: string }[]
+}
+
 export interface HelixRibbonHeroProps {
   /** Stage height. Must be a definite length. */
   height?: string
   /** Screen heights of scroll the story takes. */
   screens?: number
+  /** The same on a phone, where every card gets its turn in the stack (default: same as screens). */
+  screensMobile?: number
   /** First line of the headline. */
   greeting?: string
   /** Second line, set under the first. */
@@ -36,8 +47,15 @@ export interface HelixRibbonHeroProps {
   portraitAlt?: string
   /** Up to twelve ride the ribbon. */
   projects?: HelixProject[]
-  /** How many of them land in the closing grid (default: all, up to twelve). */
+  /** The cards of the closing grid, when they are not the same as the ones on the ribbon (any number). */
+  gridProjects?: HelixProject[]
+  /** How many of them land in the closing grid (default: all). */
   gridCount?: number
+  /**
+   * The closing screen: one card per category with its services as slim rows beneath it. They
+   * load by themselves, one after another, as soon as the screen is reached.
+   */
+  categories?: HelixCategory[]
   brand?: string
   links?: { label: string; href: string }[]
   cta?: { label: string; href: string }
@@ -80,15 +98,17 @@ export const PHASE = {
   // the headline is already in place when the section pins, so the screen is never empty on entry
   headIn: [-0.02, 0],
   slideIn: [-0.02, 0],
-  bio: [0.06, 0.11],
-  split: [0.09, 0.2],
+  bio: [0.07, 0.13],
+  split: [0.1, 0.24],
   // the ribbon starts rising while the headline is still sliding away, and the grid starts
   // landing while the ribbon is still leaving, so the screen is never empty
-  helix: [0.1, 0.49],
-  grid: [0.39, 0.49],
-  gridStagger: 0.014,
+  helix: [0.12, 0.7],
+  grid: [0.43, 0.55],
+  /** the category cards start loading here (by themselves, not scroll by scroll), as the ribbon's tail leaves */
+  cats: [0.58, 0.64],
+  gridStagger: 0.02,
   // starts as soon as the last card has landed: no stretch of scrolling where nothing moves
-  gridScroll: [0.6, 0.96],
+  gridScroll: [0.8, 0.99],
   /** phones: the cards deal up one by one, stacked, before they spread into the grid */
   stack: [0.07, 0.6],
   /** reduced motion: fades in place instead */
@@ -106,10 +126,11 @@ export const PHASE_MOBILE: typeof PHASE = {
   ...PHASE,
   bio: [0.02, 0.06],
   split: [0.03, 0.1],
-  stack: [0.08, 0.92],
+  stack: [0.08, 0.7],
+  cats: [0.74, 0.8],
   // no grid on a phone: the stack already shows every service (windows past the end never run)
   grid: [5, 6],
-  gridScroll: [5, 6],
+  gridScroll: [0.78, 0.98],
   gridStagger: 0,
 }
 
@@ -153,7 +174,8 @@ export function autoProgress(ms: number) {
 // #endregion
 
 const CSS = [
-  ".hrh-root{position:relative;width:100%;isolation:isolate}",
+  ".hrh-root{position:relative;width:100%;isolation:isolate;height:calc(var(--hrh-h) * var(--hrh-n))}",
+  "@media (max-width:719px){.hrh-root{height:calc(var(--hrh-h) * var(--hrh-nm))}}",
   ".hrh-root img{max-width:none;display:block}",
   ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:inherit}",
   ".hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}",
@@ -179,6 +201,25 @@ const CSS = [
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
+  ".hrh-cats{position:absolute;left:0;right:0;z-index:5;padding:0 var(--hrh-g);pointer-events:none;will-change:transform}",
+  ".hrh-cats-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);align-items:start}",
+  ".hrh-cat{display:flex;flex-direction:column;gap:8px}",
+  // both category cards are the same flat frosted glass: one even tint, blur, and a bright upper edge
+  ".hrh-cats-in{position:relative;isolation:isolate}",
+  ".hrh-cat-h{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:clamp(128px,15vh,156px);padding:clamp(18px,2vw,26px);border-radius:22px;margin-bottom:6px;color:#f7f3ee;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.05),0 20px 40px -22px rgba(0,0,0,.7)}",
+  ".hrh-cat-h>*{position:relative}",
+  ".hrh-cat-t{margin:0;font-weight:700;letter-spacing:-0.035em;line-height:1;font-size:clamp(30px,3.6vw,52px)}",
+  ".hrh-cat-b{margin:0;font-size:clamp(13px,1vw,15px);font-weight:500;line-height:1.4;opacity:.65;max-width:30em}",
+  ".hrh-cat-r{display:flex;align-items:center;justify-content:space-between;gap:12px;height:clamp(44px,5.6vh,52px);padding:0 clamp(14px,1.4vw,18px);border-radius:12px;border:1px solid rgba(247,243,238,.1);background:#121214;color:#f4efe6;text-decoration:none;font-size:clamp(14px,1.05vw,16px);font-weight:600;letter-spacing:-0.01em;transition:border-color .25s,background-color .25s}",
+  ".hrh-cat-r:hover,.hrh-cat-r:focus-visible{border-color:#E5312A;background:#19191c;outline:none}",
+  ".hrh-cat-r svg{flex:none;opacity:.45;transition:transform .25s,opacity .25s,color .25s}",
+  ".hrh-cat-r:hover svg,.hrh-cat-r:focus-visible svg{transform:translateX(3px);opacity:1;color:#E5312A}",
+  ".hrh-cat-el{opacity:0;transform:translateY(26px)}",
+  ".hrh-cats[data-on=true]{pointer-events:auto}",
+  ".hrh-cats[data-on=true] .hrh-cat-el{animation:hrh-cat-in .7s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i) * 70ms)}",
+  "@keyframes hrh-cat-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}",
+  "@media (max-width:719px){.hrh-cats-in{grid-template-columns:1fr;gap:28px}.hrh-cat-h{min-height:116px}.hrh-cat-r{height:48px}}",
+  "@media (prefers-reduced-motion:reduce){.hrh-cats[data-on=true] .hrh-cat-el{animation:none;opacity:1;transform:none}}",
   ".hrh-card{position:absolute;left:0;top:0;opacity:0;pointer-events:none;color:inherit;text-decoration:none;display:block}",
   ".hrh-card-img{position:relative;overflow:hidden;background:#eee}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
@@ -199,12 +240,15 @@ function prefersReduced() {
 export default function HelixRibbonHero({
   height = "100svh",
   screens = 5,
+  screensMobile,
   greeting = "Hey, I'm",
   name = "Name",
   portrait,
   portraitAlt = "",
   projects = [],
+  gridProjects,
   gridCount,
+  categories = [],
   brand = "Brand",
   links = DEFAULT_LINKS,
   cta = { label: "Book a call", href: "#" },
@@ -229,10 +273,12 @@ export default function HelixRibbonHero({
   const countRef = React.useRef(null as HTMLDivElement | null)
   const footRef = React.useRef(null as HTMLDivElement | null)
   const gridRef = React.useRef(null as HTMLDivElement | null)
+  const catsRef = React.useRef(null as HTMLDivElement | null)
   // The ribbon's lower end leaves the screen last, while the grid lands, so
   // the grid's first cards sit at its upper end and are gone before their tiles arrive.
   const ribbon = projects.slice(0, 12).reverse()
-  const tiles = projects.slice(0, Math.min(12, gridCount ?? projects.length))
+  const gridSource = gridProjects ?? projects
+  const tiles = gridSource.slice(0, gridCount ?? gridSource.length)
   const [ready, setReady] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
 
@@ -267,6 +313,7 @@ export default function HelixRibbonHero({
     const countEl = countRef.current
     const foot = footRef.current
     const grid = gridRef.current
+    const catsEl = catsRef.current
     if (!ready || !root || !stage || !view || !group || !screw || !l1 || !l2 || !port || !countEl || !foot || !grid) return
     if (!ribbon.length) return
     const slices = Array.from(screw.children) as HTMLDivElement[]
@@ -276,7 +323,7 @@ export default function HelixRibbonHero({
 
     // ---- layout, redone on resize and when the fonts land ----
     const L = {
-      mobile: false, W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0,
+      mobile: false, catsH: 0, W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0,
       l1x: 0, l2x: 0, cols: 3, slot: [] as { x: number; y: number }[], tw: 0, th: 0, gridH: 0, top: 0, g: 0,
     }
     const layout = () => {
@@ -389,6 +436,10 @@ export default function HelixRibbonHero({
       const rows = Math.ceil(tiles.length / cols)
       L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
       L.top = navH + (mobile ? 12 : g * 0.6)
+      if (catsEl) {
+        catsEl.style.top = px(L.top)
+        L.catsH = catsEl.offsetHeight
+      }
       L.slot = tiles.map((_, i) => ({ x: g + (i % cols) * (L.tw + gx), y: Math.floor(i / cols) * (L.th + capRow + gy) }))
       cards.forEach((c) => {
         const img = c.firstElementChild as HTMLElement
@@ -474,6 +525,12 @@ export default function HelixRibbonHero({
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i]
         const slot = L.slot[i]
+        if (!(L.mobile && !calm)) {
+          // the cards are only the phone's stack; everywhere else the categories take their place
+          el.style.opacity = "0"
+          el.style.pointerEvents = "none"
+          continue
+        }
         if (L.mobile && !calm) {
           const img = el.firstElementChild as HTMLElement
           const cap = el.lastElementChild as HTMLElement
@@ -500,7 +557,7 @@ export default function HelixRibbonHero({
           const h = w / 1.5
           const x = x0 + (gx - x0) * m
           const y = y0 + (gy - y0) * m
-          const op = op0 + (1 - op0) * m
+          const op = (op0 + (1 - op0) * m) * (1 - seg(p, ph.cats[0] - 0.05, ph.cats[0])) // the stack clears as the categories load
           if (op <= 0.01) {
             el.style.opacity = "0"
             el.style.pointerEvents = "none"
@@ -517,7 +574,7 @@ export default function HelixRibbonHero({
           cap.style.opacity = String(seg(m, 0.8, 1))
           continue
         }
-        const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i, ph)
+        const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, Math.floor(i / L.cols), ph)
         if (t <= 0) {
           el.style.opacity = "0"
           el.style.pointerEvents = "none"
@@ -563,6 +620,23 @@ export default function HelixRibbonHero({
       }
     }
 
+    // ---- the category cards ----
+    let catsOn = false
+    const drawCats = (p: number) => {
+      if (!catsEl) return
+      const ph = L.mobile ? PHASE_MOBILE : PHASE
+      // they start loading as soon as the screen is reached, and again each time it is reached
+      const on = reduced ? p >= ph.cats[0] : p >= ph.cats[0]
+      if (on !== catsOn) {
+        catsOn = on
+        catsEl.dataset.on = on ? "true" : "false"
+      }
+      // taller than the screen (a phone): the whole thing moves up as the scroll goes on
+      const avail = L.H - L.top - L.g
+      const over = Math.max(0, L.catsH - avail)
+      catsEl.style.transform = "translateY(" + px(-over * gridScroll(p, ph)) + ")"
+    }
+
     // ---- scroll, autoplay, loop ----
     const target = () => {
       const r = root.getBoundingClientRect()
@@ -597,6 +671,7 @@ export default function HelixRibbonHero({
         if (Math.abs(goal - cur) < 0.00005) cur = goal
       }
       draw()
+      drawCats(cur)
       raf = visible ? requestAnimationFrame(tick) : 0
     }
     // the loop sleeps while the scene is off screen
@@ -649,7 +724,13 @@ export default function HelixRibbonHero({
     <section
       ref={rootRef}
       className={"hrh-root" + (className ? " " + className : "")}
-      style={{ height: "calc(" + height + " * " + (screens + 1) + ")", ["--hrh-bg" as string]: background, ["--hrh-fg" as string]: foreground }}
+      style={{
+        ["--hrh-h" as string]: height,
+        ["--hrh-n" as string]: screens + 1,
+        ["--hrh-nm" as string]: (screensMobile ?? screens) + 1,
+        ["--hrh-bg" as string]: background,
+        ["--hrh-fg" as string]: foreground,
+      }}
       aria-label={greeting + " " + name}
     >
       {fontHref && <link rel="stylesheet" href={fontHref} />}
@@ -715,6 +796,27 @@ export default function HelixRibbonHero({
               </div>
             )
           })}
+        </div>
+
+        <div ref={catsRef} className="hrh-cats" data-on="false">
+          <div className="hrh-cats-in">
+            {categories.map((c, ci) => (
+              <div key={c.label} className="hrh-cat">
+                <div className="hrh-cat-h hrh-cat-el" data-tone={c.tone} style={{ ["--i" as string]: ci }}>
+                  <h3 className="hrh-cat-t">{c.label}</h3>
+                  <p className="hrh-cat-b">{c.blurb}</p>
+                </div>
+                {c.items.map((it, r) => (
+                  <a key={it.href} href={it.href} className="hrh-cat-r hrh-cat-el" style={{ ["--i" as string]: r + 2 }}>
+                    <span>{it.title}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
         <div ref={footRef} className="hrh-foot">

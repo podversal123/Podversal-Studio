@@ -1,19 +1,38 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import HelixRibbonHero, { type HelixProject } from "@/components/ui/helix-ribbon-hero";
+import HelixRibbonHero, { type HelixCategory, type HelixProject } from "@/components/ui/helix-ribbon-hero";
 import SilkBanner from "@/components/ui/silk-banner";
-import { MARKETING_SERVICES, TECH_SERVICES } from "@/lib/catalog";
+import { ALL_CATALOG_PAGES, CATALOG_BY_SLUG, IT_SERVICES, MARKETING_SERVICES, SPIRAL_SLUGS } from "@/lib/catalog";
 
 const RED = "#E5312A";
 const CREAM = "#f7f3ee";
 
-// every service, tech first: they ride the ribbon and then land in the grid
-const SERVICES: HelixProject[] = [...TECH_SERVICES, ...MARKETING_SERVICES].map((s) => ({
+const card = (s: (typeof ALL_CATALOG_PAGES)[number]): HelixProject => ({
   src: `/services/${s.slug}.webp`,
   title: s.title,
   href: `/services/${s.slug}`,
-}));
+});
+
+// a few of the main ones ride the spiral (and, on a phone, the stack) ...
+const SPIRAL: HelixProject[] = SPIRAL_SLUGS.map((slug) => card(CATALOG_BY_SLUG[slug]));
+
+// ... and then one card per category, with its services as slim rows. Consultancy is left out for now.
+const row = (s: (typeof ALL_CATALOG_PAGES)[number]) => ({ title: s.title, href: `/services/${s.slug}` });
+const CATEGORIES: HelixCategory[] = [
+  {
+    label: "IT Services",
+    blurb: "Software, websites, apps and design, built by one team.",
+    tone: "dark",
+    items: IT_SERVICES.map(row),
+  },
+  {
+    label: "Digital Marketing",
+    blurb: "Search, social, ads, content and our own studio.",
+    tone: "light",
+    items: MARKETING_SERVICES.map(row),
+  },
+];
 
 export default function HomeHero() {
   const wrap = useRef<HTMLDivElement>(null);
@@ -51,12 +70,14 @@ export default function HomeHero() {
       <div id="services" />
       <HelixRibbonHero
         hideNav
-        screens={4}
+        screens={2.1}
+        screensMobile={5}
         greeting="What we do,"
         name="end to end"
-        projects={SERVICES}
+        projects={SPIRAL}
+        categories={CATEGORIES}
         count=""
-        bio="From the website and app that carry your brand to the shoot, the edit and the campaign that bring people to it, one team takes care of every step. Design and build on the tech side; shooting, editing, social media, lead generation and strategy on the marketing side. Scroll to see how each one works."
+        bio="From the software and apps that carry your brand to the content and campaigns that bring people to them, one team takes care of every step. IT services, digital marketing and consultancy, all under one roof in Greater Noida West. Scroll to see how each one works."
         scrollHint=""
         background="#0b0b0c"
         foreground={CREAM}

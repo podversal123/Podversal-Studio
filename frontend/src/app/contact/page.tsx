@@ -119,19 +119,32 @@ ${fd.get("message")}`
             <option>News Shoot</option>
             <option>Product Shoots</option>
           </optgroup>
-          <optgroup label="Tech">
-            <option>Website Building</option>
+          <optgroup label="IT Services">
+            <option>Software Development</option>
+            <option>Web Development</option>
+            <option>Ecommerce Website Development</option>
+            <option>SaaS Development</option>
+            <option>Mobile Application Development</option>
             <option>UI/UX Designing</option>
-            <option>Figma Design</option>
-            <option>Mobile App Development</option>
+            <option>Figma Designing</option>
+            <option>Frontend Development</option>
+            <option>Backend Development</option>
+            <option>DevOps</option>
           </optgroup>
           <optgroup label="Digital Marketing">
+            <option>Search Engine Optimization Service</option>
+            <option>Social Media Marketing Service</option>
+            <option>Performance Marketing Service</option>
+            <option>Email Marketing Service</option>
+            <option>WhatsApp Marketing Service</option>
+            <option>Content Marketing Service</option>
+            <option>Lead Generation</option>
+            <option>Content Creation</option>
             <option>Shooting</option>
             <option>Editing</option>
-            <option>Social Media Management</option>
-            <option>Lead Generation</option>
+          </optgroup>
+          <optgroup label="Consultancy">
             <option>Consultancy</option>
-            <option>Content Creation</option>
           </optgroup>
         </Select>
       </div>
@@ -239,12 +252,17 @@ export default function ContactPage() {
             </div>
 
             {/* ── Globe ── flies from the world to the studio as the page scrolls; its lower edge fades out */}
-            <div className="relative mx-auto aspect-[16/10] w-full max-w-[500px] lg:mx-0" style={slide(ready, 0.36)}>
+            <div className="relative mx-auto aspect-[16/10] w-full max-w-[580px] lg:mx-0" style={slide(ready, 0.36)}>
               <div
                 className="absolute inset-0 overflow-hidden"
+                // every edge fades out, so the map never ends in a hard line when it is zoomed in
                 style={{
-                  WebkitMaskImage: "linear-gradient(to bottom, #000 68%, transparent 100%)",
-                  maskImage: "linear-gradient(to bottom, #000 68%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 68%, transparent)",
+                  maskImage:
+                    "linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 68%, transparent)",
+                  WebkitMaskComposite: "source-in",
+                  maskComposite: "intersect",
                 }}
               >
                 <StudioGlobe
