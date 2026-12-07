@@ -9,6 +9,12 @@ module.exports = {
         '4xl': '2560px',
       },
       colors: {
+        // tokens used by the team lanyard rail; the values live under .team-theme in globals.css
+        ...Object.fromEntries(
+          ['background', 'foreground', 'card', 'card-foreground', 'muted', 'muted-foreground', 'border', 'ring', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'].map(
+            (name) => [name, `color-mix(in srgb, var(--color-${name}) calc(<alpha-value> * 100%), transparent)`],
+          ),
+        ),
         primary: {
           50:  '#fff0f0',
           100: '#ffe0e0',

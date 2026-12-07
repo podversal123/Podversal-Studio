@@ -1,0 +1,288 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - link [ref=e6] [cursor=pointer]:
+          - /url: /
+          - img "Podversal Studio" [ref=e8]
+        - generic [ref=e9]:
+          - link "Home" [ref=e10] [cursor=pointer]:
+            - /url: /
+          - link "Pricing" [ref=e11] [cursor=pointer]:
+            - /url: /pricing
+          - link "Our Work" [ref=e12] [cursor=pointer]:
+            - /url: /our-work
+          - link "Blog" [ref=e13] [cursor=pointer]:
+            - /url: /blog
+          - link "About Us" [ref=e14] [cursor=pointer]:
+            - /url: /about
+          - link "Our Team" [ref=e15] [cursor=pointer]:
+            - /url: /team
+          - link "Contact" [ref=e16] [cursor=pointer]:
+            - /url: /contact
+        - link "Book Now" [ref=e18] [cursor=pointer]:
+          - /url: /contact
+    - main [ref=e20]:
+      - generic [ref=e21]:
+        - heading "Our Team" [level=1] [ref=e22]
+        - paragraph [ref=e23]: The people behind Podversal Studio.
+        - region "Our team" [ref=e24]:
+          - group "Team" [ref=e25]:
+            - button "Nitish Sahay, Team Member" [ref=e26] [cursor=pointer]:
+              - generic [ref=e27]:
+                - generic [ref=e28]:
+                  - generic [ref=e32]: NS
+                  - generic [ref=e36]: Nitish Sahay
+                  - generic [ref=e37]: Team Member
+                - generic [ref=e42]:
+                  - generic [ref=e43]: Nitish Sahay
+                  - generic [ref=e44]: Team Member
+            - button "Sandeep Verma, Team Member" [ref=e49] [cursor=pointer]:
+              - generic [ref=e50]:
+                - generic [ref=e51]:
+                  - generic [ref=e55]: SV
+                  - generic [ref=e59]: Sandeep Verma
+                  - generic [ref=e60]: Team Member
+                - generic [ref=e65]:
+                  - generic [ref=e66]: Sandeep Verma
+                  - generic [ref=e67]: Team Member
+            - button "Deepanshi Paliwal, Chief Operating Officer" [ref=e72] [cursor=pointer]:
+              - generic [ref=e73]:
+                - generic [ref=e74]:
+                  - generic [ref=e78]: DP
+                  - generic [ref=e82]: Deepanshi Paliwal
+                  - generic [ref=e83]: Chief Operating Officer
+                - generic [ref=e88]:
+                  - generic [ref=e89]: Deepanshi Paliwal
+                  - generic [ref=e90]: Chief Operating Officer
+            - button "Alok Sharma, Facility Manager" [ref=e95] [cursor=pointer]:
+              - generic [ref=e96]:
+                - generic [ref=e97]:
+                  - generic [ref=e101]: AS
+                  - generic [ref=e105]: Alok Sharma
+                  - generic [ref=e106]: Facility Manager
+                - generic [ref=e111]:
+                  - generic [ref=e112]: Alok Sharma
+                  - generic [ref=e113]: Facility Manager
+            - button "Shivam Kumar, Chief Technology Officer" [ref=e118] [cursor=pointer]:
+              - generic [ref=e119]:
+                - generic [ref=e120]:
+                  - generic [ref=e124]: SK
+                  - generic [ref=e128]: Shivam Kumar
+                  - generic [ref=e129]: Chief Technology Officer
+                - generic [ref=e134]:
+                  - generic [ref=e135]: Shivam Kumar
+                  - generic [ref=e136]: Chief Technology Officer
+          - generic [ref=e141]:
+            - generic:
+              - paragraph
+        - region "Our team" [ref=e142]:
+          - group "Team" [ref=e143]:
+            - button "Hanshika Shanvi, Chief Experience Officer" [ref=e144] [cursor=pointer]:
+              - generic [ref=e145]:
+                - generic [ref=e146]:
+                  - generic [ref=e150]: HS
+                  - generic [ref=e154]: Hanshika Shanvi
+                  - generic [ref=e155]: Chief Experience Officer
+                - generic [ref=e160]:
+                  - generic [ref=e161]: Hanshika Shanvi
+                  - generic [ref=e162]: Chief Experience Officer
+            - button "Abhishek Mishra, Mobile Application Developer" [ref=e167] [cursor=pointer]:
+              - generic [ref=e168]:
+                - generic [ref=e169]:
+                  - generic [ref=e173]: AM
+                  - generic [ref=e177]: Abhishek Mishra
+                  - generic [ref=e178]: Mobile Application Developer
+                - generic [ref=e183]:
+                  - generic [ref=e184]: Abhishek Mishra
+                  - generic [ref=e185]: Mobile Application Developer
+            - button "Suraj Mandal, Senior Video Editor" [ref=e190] [cursor=pointer]:
+              - generic [ref=e191]:
+                - generic [ref=e192]:
+                  - generic [ref=e196]: SM
+                  - generic [ref=e200]: Suraj Mandal
+                  - generic [ref=e201]: Senior Video Editor
+                - generic [ref=e206]:
+                  - generic [ref=e207]: Suraj Mandal
+                  - generic [ref=e208]: Senior Video Editor
+            - button "Rohan Mech, Creative Producer" [ref=e213] [cursor=pointer]:
+              - generic [ref=e214]:
+                - generic [ref=e215]:
+                  - generic [ref=e219]: RM
+                  - generic [ref=e223]: Rohan Mech
+                  - generic [ref=e224]: Creative Producer
+                - generic [ref=e229]:
+                  - generic [ref=e230]: Rohan Mech
+                  - generic [ref=e231]: Creative Producer
+          - generic [ref=e236]:
+            - generic:
+              - paragraph
+        - region "Our team" [ref=e237]:
+          - group "Team" [ref=e238]:
+            - button "Kanishka Sharma, Fashion & Makeup Director" [ref=e239] [cursor=pointer]:
+              - generic [ref=e240]:
+                - generic [ref=e241]:
+                  - generic [ref=e245]: KS
+                  - generic [ref=e249]: Kanishka Sharma
+                  - generic [ref=e250]: Fashion & Makeup Director
+                - generic [ref=e255]:
+                  - generic [ref=e256]: Kanishka Sharma
+                  - generic [ref=e257]: Fashion & Makeup Director
+            - button "Ritu Mishra, Social Media Executive" [ref=e262] [cursor=pointer]:
+              - generic [ref=e263]:
+                - generic [ref=e264]:
+                  - generic [ref=e268]: RM
+                  - generic [ref=e272]: Ritu Mishra
+                  - generic [ref=e273]: Social Media Executive
+                - generic [ref=e278]:
+                  - generic [ref=e279]: Ritu Mishra
+                  - generic [ref=e280]: Social Media Executive
+            - button "Abhishek Pratap Maurya, Team Member" [ref=e285] [cursor=pointer]:
+              - generic [ref=e286]:
+                - generic [ref=e287]:
+                  - generic [ref=e291]: AM
+                  - generic [ref=e295]: Abhishek Pratap Maurya
+                  - generic [ref=e296]: Team Member
+                - generic [ref=e301]:
+                  - generic [ref=e302]: Abhishek Pratap Maurya
+                  - generic [ref=e303]: Team Member
+            - button "Lalit Shakya, Team Member" [ref=e308] [cursor=pointer]:
+              - generic [ref=e309]:
+                - generic [ref=e310]:
+                  - generic [ref=e314]: LS
+                  - generic [ref=e318]: Lalit Shakya
+                  - generic [ref=e319]: Team Member
+                - generic [ref=e324]:
+                  - generic [ref=e325]: Lalit Shakya
+                  - generic [ref=e326]: Team Member
+          - generic [ref=e331]:
+            - generic:
+              - paragraph
+    - link "Chat on WhatsApp" [ref=e332] [cursor=pointer]:
+      - /url: https://wa.me/917827882058?text=Hi%2C%20I%20would%20like%20to%20book%20a%20studio%20session%20at%20Podversal%20Studio.%20Please%20share%20availability%20and%20pricing.
+      - generic: Chat with us
+    - button "Back to top"
+    - contentinfo [ref=e337]:
+      - generic [ref=e345]:
+        - generic [ref=e346]:
+          - generic [ref=e347]:
+            - img "Podversal Studio" [ref=e349]
+            - paragraph [ref=e350]: A tech and digital marketing team with its own studio in Greater Noida West.
+            - generic [ref=e351]: NX One, Tower 4, Greater Noida West, Uttar Pradesh, 201306
+            - generic [ref=e352]:
+              - link "YouTube" [ref=e353] [cursor=pointer]:
+                - /url: https://studio.youtube.com/channel/UCDpE8P1-l7zT8VyqoA3gRpw
+              - link "Instagram" [ref=e356] [cursor=pointer]:
+                - /url: https://www.instagram.com/podversalhq?igsh=NGRveGs1ZTc2bWRu
+              - link "LinkedIn" [ref=e359] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/podversal-studio/
+              - link "Facebook" [ref=e362] [cursor=pointer]:
+                - /url: https://www.facebook.com/share/1CmPL6rWtj/
+          - generic [ref=e365]:
+            - heading "IT Services" [level=4] [ref=e366]
+            - list [ref=e367]:
+              - listitem [ref=e368]:
+                - link "Software Development" [ref=e369] [cursor=pointer]:
+                  - /url: /services/software-development
+              - listitem [ref=e370]:
+                - link "Web Development" [ref=e371] [cursor=pointer]:
+                  - /url: /services/website-development
+              - listitem [ref=e372]:
+                - link "Ecommerce Website Development" [ref=e373] [cursor=pointer]:
+                  - /url: /services/ecommerce-website-development
+              - listitem [ref=e374]:
+                - link "SaaS Development" [ref=e375] [cursor=pointer]:
+                  - /url: /services/saas-development
+              - listitem [ref=e376]:
+                - link "Mobile Application Development" [ref=e377] [cursor=pointer]:
+                  - /url: /services/mobile-app-development
+              - listitem [ref=e378]:
+                - link "UI/UX Designing" [ref=e379] [cursor=pointer]:
+                  - /url: /services/ui-ux-design
+              - listitem [ref=e380]:
+                - link "Figma Designing" [ref=e381] [cursor=pointer]:
+                  - /url: /services/figma-design
+              - listitem [ref=e382]:
+                - link "Frontend Development" [ref=e383] [cursor=pointer]:
+                  - /url: /services/frontend-development
+              - listitem [ref=e384]:
+                - link "Backend Development" [ref=e385] [cursor=pointer]:
+                  - /url: /services/backend-development
+              - listitem [ref=e386]:
+                - link "DevOps" [ref=e387] [cursor=pointer]:
+                  - /url: /services/devops
+          - generic [ref=e388]:
+            - heading "Digital Marketing" [level=4] [ref=e389]
+            - list [ref=e390]:
+              - listitem [ref=e391]:
+                - link "Search Engine Optimization Service" [ref=e392] [cursor=pointer]:
+                  - /url: /services/seo-service
+              - listitem [ref=e393]:
+                - link "Social Media Marketing Service" [ref=e394] [cursor=pointer]:
+                  - /url: /services/social-media-management
+              - listitem [ref=e395]:
+                - link "Performance Marketing Service" [ref=e396] [cursor=pointer]:
+                  - /url: /services/performance-marketing
+              - listitem [ref=e397]:
+                - link "Email Marketing Service" [ref=e398] [cursor=pointer]:
+                  - /url: /services/email-marketing
+              - listitem [ref=e399]:
+                - link "WhatsApp Marketing Service" [ref=e400] [cursor=pointer]:
+                  - /url: /services/whatsapp-marketing
+              - listitem [ref=e401]:
+                - link "Content Marketing Service" [ref=e402] [cursor=pointer]:
+                  - /url: /services/content-marketing
+              - listitem [ref=e403]:
+                - link "Lead Generation" [ref=e404] [cursor=pointer]:
+                  - /url: /services/lead-generation
+              - listitem [ref=e405]:
+                - link "Content Creation" [ref=e406] [cursor=pointer]:
+                  - /url: /services/content-creation
+              - listitem [ref=e407]:
+                - link "Shooting" [ref=e408] [cursor=pointer]:
+                  - /url: /services/shooting
+              - listitem [ref=e409]:
+                - link "Editing" [ref=e410] [cursor=pointer]:
+                  - /url: /services/video-editing
+          - generic [ref=e411]:
+            - heading "Company" [level=4] [ref=e412]
+            - list [ref=e413]:
+              - listitem [ref=e414]:
+                - link "Home" [ref=e415] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e416]:
+                - link "Our Work" [ref=e417] [cursor=pointer]:
+                  - /url: /our-work
+              - listitem [ref=e418]:
+                - link "About Us" [ref=e419] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e420]:
+                - link "Blog" [ref=e421] [cursor=pointer]:
+                  - /url: /blog
+              - listitem [ref=e422]:
+                - link "Studio Pricing" [ref=e423] [cursor=pointer]:
+                  - /url: /pricing
+              - listitem [ref=e424]:
+                - link "Contact" [ref=e425] [cursor=pointer]:
+                  - /url: /contact
+          - generic [ref=e426]:
+            - generic [ref=e427]:
+              - heading "Consultancy" [level=4] [ref=e428]
+              - list [ref=e429]:
+                - listitem [ref=e430]:
+                  - link "Consultancy" [ref=e431] [cursor=pointer]:
+                    - /url: /services/consultancy
+            - generic [ref=e432]:
+              - heading "Legal" [level=4] [ref=e433]
+              - list [ref=e434]:
+                - listitem [ref=e435]:
+                  - link "Terms & Conditions" [ref=e436] [cursor=pointer]:
+                    - /url: /terms
+                - listitem [ref=e437]:
+                  - link "Privacy Policy" [ref=e438] [cursor=pointer]:
+                    - /url: /privacy-policy
+                - listitem [ref=e439]:
+                  - link "Refund Policy" [ref=e440] [cursor=pointer]:
+                    - /url: /refund-policy
+        - paragraph [ref=e442]: © 2026 Podversal Studio · A Unit Krishiyug Technologies Pvt. Ltd. All rights reserved.
+  - alert [ref=e443]

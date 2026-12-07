@@ -384,6 +384,11 @@ html[data-tone] nav.site-nav {
   transform-origin: center;
   transition: transform .25s ease;
 }
+/* seven links need to sit closer on small tablets */
+@media (min-width: 768px) and (max-width: 819px) {
+  .nav-pill { gap: 0.8rem; }
+  .nav-link { font-size: 0.875rem; }
+}
 .nav-link:hover { color: #fff; }
 .nav-link:hover::after { transform: scaleX(.35); }
 .nav-link[aria-current="page"] { color: #fff; }
@@ -397,5 +402,27 @@ html[data-tone] nav.site-nav {
 }
 @keyframes select-pop {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Team page: colour tokens for components/ui/team-lanyard-rail */
+.team-theme {
+  --color-background: #111111;
+  --color-foreground: #f5f5f6;
+  --color-card: #1d1d20;
+  --color-card-foreground: #f5f5f6;
+  --color-muted: #2a2a2e;
+  --color-muted-foreground: #a3a3ab;
+  --color-border: #323237;
+  --color-ring: #e5312a;
+  --color-chart-1: #e5312a;
+  --color-chart-2: #b3241f;
+  --color-chart-3: #55555d;
+  --color-chart-4: #d9611e;
+  --color-chart-5: #8a8a93;
+}
+/* the keyframes used by the spotlight panel */
+@keyframes team-in {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }

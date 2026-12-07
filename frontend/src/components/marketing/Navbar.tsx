@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'Our Work', href: '/our-work',  section: null },
   { label: 'Blog',     href: '/blog',      section: null },
   { label: 'About Us', href: '/about',     section: null },
+  { label: 'Our Team', href: '/team',      section: null },
   { label: 'Contact',  href: '/contact',   section: null },
 ];
 
