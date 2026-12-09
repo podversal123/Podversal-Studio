@@ -15,6 +15,9 @@ const DETAILS: Record<string, Pick<Partial<LanyardMember>, "role" | "image" | "p
   "Ritu Mishra": { role: "Social Media Executive", image: "/team/ritu-portrait.jpg", photo: "/team/ritu.jpg" },
   "Alok Sharma": { role: "Facility Manager", image: "/team/alok-portrait.jpg", photo: "/team/alok.jpg" },
   "Shivam Kumar": { role: "Chief Technology Officer", image: "/team/shivam-portrait.jpg", photo: "/team/shivam.jpg" },
+  "Nitish Sahay": { role: "Founder", image: "/team/nitish-portrait.jpg", photo: "/team/nitish.jpg" },
+  "Sandeep Verma": { role: "Co-Founder", image: "/team/sandeep-portrait.jpg", photo: "/team/sandeep.jpg" },
+  "Abhishek Pratap Maurya": { role: "Cinematographer", image: "/team/abhishek-maurya-portrait.jpg", photo: "/team/abhishek-maurya.jpg" },
   "Rohan Mech": { role: "Creative Producer", image: "/team/rohan-portrait.jpg", photo: "/team/rohan.jpg" },
 };
 
@@ -31,7 +34,6 @@ const NAMES = [
   "Kanishka Sharma",
   "Ritu Mishra",
   "Abhishek Pratap Maurya",
-  "Lalit Shakya",
 ];
 
 export const TEAM: LanyardMember[] = NAMES.map((name, i) => ({

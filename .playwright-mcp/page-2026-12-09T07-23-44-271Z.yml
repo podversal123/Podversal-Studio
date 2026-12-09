@@ -1,0 +1,137 @@
+- generic [ref=f2e2]:
+  - navigation [ref=f2e3]:
+    - generic [ref=f2e5]:
+      - link [ref=f2e6] [cursor=pointer]:
+        - /url: /
+        - img "Podversal Studio" [ref=f2e8]
+      - button [ref=f2e10] [cursor=pointer]
+  - main [ref=f2e12]:
+    - generic [ref=f2e13]:
+      - heading "Our Team" [level=1] [ref=f2e14]
+      - paragraph [ref=f2e15]: The people behind Podversal Studio.
+  - link "Chat on WhatsApp" [ref=f2e17] [cursor=pointer]:
+    - /url: https://wa.me/917827882058?text=Hi%2C%20I%20would%20like%20to%20book%20a%20studio%20session%20at%20Podversal%20Studio.%20Please%20share%20availability%20and%20pricing.
+  - button "Back to top"
+  - contentinfo [ref=f2e22]:
+    - generic [ref=f2e30]:
+      - generic [ref=f2e31]:
+        - generic [ref=f2e32]:
+          - img "Podversal Studio" [ref=f2e34]
+          - paragraph [ref=f2e35]: A tech and digital marketing team with its own studio in Greater Noida West.
+          - generic [ref=f2e36]: NX One, Tower 4, Greater Noida West, Uttar Pradesh, 201306
+          - generic [ref=f2e37]:
+            - link "YouTube" [ref=f2e38] [cursor=pointer]:
+              - /url: https://studio.youtube.com/channel/UCDpE8P1-l7zT8VyqoA3gRpw
+            - link "Instagram" [ref=f2e41] [cursor=pointer]:
+              - /url: https://www.instagram.com/podversalhq?igsh=NGRveGs1ZTc2bWRu
+            - link "LinkedIn" [ref=f2e44] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/podversal-studio/
+            - link "Facebook" [ref=f2e47] [cursor=pointer]:
+              - /url: https://www.facebook.com/share/1CmPL6rWtj/
+        - generic [ref=f2e50]:
+          - heading "IT Services" [level=4] [ref=f2e51]
+          - list [ref=f2e52]:
+            - listitem [ref=f2e53]:
+              - link "Software Development" [ref=f2e54] [cursor=pointer]:
+                - /url: /services/software-development
+            - listitem [ref=f2e55]:
+              - link "Web Development" [ref=f2e56] [cursor=pointer]:
+                - /url: /services/website-development
+            - listitem [ref=f2e57]:
+              - link "Ecommerce Website Development" [ref=f2e58] [cursor=pointer]:
+                - /url: /services/ecommerce-website-development
+            - listitem [ref=f2e59]:
+              - link "SaaS Development" [ref=f2e60] [cursor=pointer]:
+                - /url: /services/saas-development
+            - listitem [ref=f2e61]:
+              - link "Mobile Application Development" [ref=f2e62] [cursor=pointer]:
+                - /url: /services/mobile-app-development
+            - listitem [ref=f2e63]:
+              - link "UI/UX Designing" [ref=f2e64] [cursor=pointer]:
+                - /url: /services/ui-ux-design
+            - listitem [ref=f2e65]:
+              - link "Figma Designing" [ref=f2e66] [cursor=pointer]:
+                - /url: /services/figma-design
+            - listitem [ref=f2e67]:
+              - link "Frontend Development" [ref=f2e68] [cursor=pointer]:
+                - /url: /services/frontend-development
+            - listitem [ref=f2e69]:
+              - link "Backend Development" [ref=f2e70] [cursor=pointer]:
+                - /url: /services/backend-development
+            - listitem [ref=f2e71]:
+              - link "DevOps" [ref=f2e72] [cursor=pointer]:
+                - /url: /services/devops
+        - generic [ref=f2e73]:
+          - heading "Digital Marketing" [level=4] [ref=f2e74]
+          - list [ref=f2e75]:
+            - listitem [ref=f2e76]:
+              - link "Search Engine Optimization Service" [ref=f2e77] [cursor=pointer]:
+                - /url: /services/seo-service
+            - listitem [ref=f2e78]:
+              - link "Social Media Marketing Service" [ref=f2e79] [cursor=pointer]:
+                - /url: /services/social-media-management
+            - listitem [ref=f2e80]:
+              - link "Performance Marketing Service" [ref=f2e81] [cursor=pointer]:
+                - /url: /services/performance-marketing
+            - listitem [ref=f2e82]:
+              - link "Email Marketing Service" [ref=f2e83] [cursor=pointer]:
+                - /url: /services/email-marketing
+            - listitem [ref=f2e84]:
+              - link "WhatsApp Marketing Service" [ref=f2e85] [cursor=pointer]:
+                - /url: /services/whatsapp-marketing
+            - listitem [ref=f2e86]:
+              - link "Content Marketing Service" [ref=f2e87] [cursor=pointer]:
+                - /url: /services/content-marketing
+            - listitem [ref=f2e88]:
+              - link "Lead Generation" [ref=f2e89] [cursor=pointer]:
+                - /url: /services/lead-generation
+            - listitem [ref=f2e90]:
+              - link "Content Creation" [ref=f2e91] [cursor=pointer]:
+                - /url: /services/content-creation
+            - listitem [ref=f2e92]:
+              - link "Shooting" [ref=f2e93] [cursor=pointer]:
+                - /url: /services/shooting
+            - listitem [ref=f2e94]:
+              - link "Editing" [ref=f2e95] [cursor=pointer]:
+                - /url: /services/video-editing
+        - generic [ref=f2e96]:
+          - heading "Company" [level=4] [ref=f2e97]
+          - list [ref=f2e98]:
+            - listitem [ref=f2e99]:
+              - link "Home" [ref=f2e100] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f2e101]:
+              - link "Our Work" [ref=f2e102] [cursor=pointer]:
+                - /url: /our-work
+            - listitem [ref=f2e103]:
+              - link "About Us" [ref=f2e104] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f2e105]:
+              - link "Blog" [ref=f2e106] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=f2e107]:
+              - link "Studio Pricing" [ref=f2e108] [cursor=pointer]:
+                - /url: /pricing
+            - listitem [ref=f2e109]:
+              - link "Contact" [ref=f2e110] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=f2e111]:
+          - generic [ref=f2e112]:
+            - heading "Consultancy" [level=4] [ref=f2e113]
+            - list [ref=f2e114]:
+              - listitem [ref=f2e115]:
+                - link "Consultancy" [ref=f2e116] [cursor=pointer]:
+                  - /url: /services/consultancy
+          - generic [ref=f2e117]:
+            - heading "Legal" [level=4] [ref=f2e118]
+            - list [ref=f2e119]:
+              - listitem [ref=f2e120]:
+                - link "Terms & Conditions" [ref=f2e121] [cursor=pointer]:
+                  - /url: /terms
+              - listitem [ref=f2e122]:
+                - link "Privacy Policy" [ref=f2e123] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=f2e124]:
+                - link "Refund Policy" [ref=f2e125] [cursor=pointer]:
+                  - /url: /refund-policy
+      - paragraph [ref=f2e127]: © 2026 Podversal Studio · A Unit Krishiyug Technologies Pvt. Ltd. All rights reserved.

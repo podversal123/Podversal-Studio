@@ -133,7 +133,7 @@ function soft(distance: number, max: number) {
   return knee + (max - knee) * (1 - Math.exp(-(distance - knee) / (max - knee)));
 }
 
-function geometry(W: number, items: LanyardMember[]) {
+function geometry(W: number, items: LanyardMember[], compact = false) {
   const u = W / DRAWN_W;
   const H = W * RATIO;
   const railR = Math.max(3, 4.2 * u);
@@ -146,8 +146,8 @@ function geometry(W: number, items: LanyardMember[]) {
   const cordRest = 12 * u;
   const clipH = 13 * u;
   const clipW = 30 * u;
-  const base = 56 * u;
-  const straps = items.map((item, i) => base + Math.max(0, item.drop ?? DROPS[i % DROPS.length] ?? 0) * u);
+  const base = (compact ? 22 : 56) * u;
+  const straps = items.map((item, i) => base + (compact ? 0 : Math.max(0, item.drop ?? DROPS[i % DROPS.length] ?? 0)) * u);
   const reelTops = straps.map((len) => pivotY + len + crimp * 0.6);
   const clipTops = reelTops.map((top) => top + reel * 0.82 + cordRest);
   const cardTops = clipTops.map((top) => top + clipH * 0.62);
@@ -348,7 +348,7 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
 /** Photo, name, designation and description of the person being looked at. */
 function Spotlight({ item, wide, toEnd }: { item: LanyardMember; wide: boolean; toEnd?: boolean }) {
   const src = item.photo ?? item.image;
-  const frame = `shrink-0 rounded-2xl border border-border bg-muted ${wide ? "h-80 w-60" : "h-56 w-[10.5rem]"}`;
+  const frame = `shrink-0 rounded-2xl border border-border bg-muted ${wide ? "h-80 w-60" : "h-48 w-36"}`;
   return (
     <div data-spotlight className={`flex animate-[team-in_.35s_ease-out] items-center gap-5 motion-reduce:animate-none ${wide ? "flex-row text-left" : "flex-col text-center"} ${wide && toEnd ? "justify-end" : ""}`}>
       {src ? (
@@ -414,7 +414,7 @@ export function TeamLanyardRail({
   const valid = (value: number | null | undefined) => (value === null || value === undefined || value < 0 || value >= count ? null : value);
   const active = valid(activeProp !== undefined ? activeProp : innerActive);
   const flipped = valid(flippedProp !== undefined ? flippedProp : innerFlipped);
-  const geo = React.useMemo(() => geometry(size.W, items), [size.W, items]);
+  const geo = React.useMemo(() => geometry(size.W, items, size.carousel), [size.W, items, size.carousel]);
   const live = React.useRef({ active, flipped, size, geo, reduced, count, carouselIndex: 0, cyclic: false, activeControlled: false, flippedControlled: false });
   live.current = { ...live.current, active, flipped, size, geo, reduced, count, activeControlled: activeProp !== undefined, flippedControlled: flippedProp !== undefined };
   const callbacks = React.useRef({ onActiveChange, onFlippedChange });
@@ -977,8 +977,8 @@ export function TeamLanyardRail({
   const W = g.W;
   const base = W / EM;
   const current = active ?? flipped;
-  const person = current === null ? null : items[current] ?? null;
   const centerIndex = size.carousel ? (active ?? live.current.carouselIndex) : null;
+  const person = (current ?? centerIndex) === null ? null : items[(current ?? centerIndex) as number] ?? null;
   // desktop: the panel sits on whichever side of the highlighted card has more room
   const spot = (() => {
     if (current === null || size.carousel || !size.width) return null;
@@ -1015,7 +1015,7 @@ export function TeamLanyardRail({
         role="group"
         aria-label={heading ?? "Team"}
         aria-roledescription="lanyard rail"
-        className="relative mt-4 w-full touch-pan-y select-none"
+        className={`relative w-full touch-pan-y select-none ${size.carousel ? "mt-0" : "mt-4"}`}
         style={{ height: size.carousel ? g.height : Math.max(g.height, 380), overflowX: "clip" }}
         onPointerMove={onPointerMove}
         onPointerDown={onPointerDown}
@@ -1144,21 +1144,20 @@ export function TeamLanyardRail({
         )}
       </div>
 
-      {size.carousel && count > 1 && (
-        <div className="relative z-10 mt-1 flex justify-center gap-1.5" role="group" aria-label={labels.show}>
-          {items.map((item, i) => (
-            <button key={item.id} type="button" aria-label={`${labels.show} ${item.name}`} aria-current={centerIndex === i} onClick={() => { stop(); setActive(i); }} className={`h-1.5 rounded-full outline-none transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${centerIndex === i ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/45"}`} />
-          ))}
-        </div>
-      )}
-
-      <div className="relative z-10 flex flex-col items-center gap-3 px-6 pb-7 pt-3 text-center">
-        <div id={`${uid}-caption`} aria-live="polite" className={size.carousel ? "flex min-h-[18rem] w-full max-w-md flex-col items-center" : "min-h-[1.5rem]"}>
+      <div className={`relative z-10 flex flex-col items-center px-6 text-center ${size.carousel ? "gap-2 pb-5 pt-1" : "gap-3 pb-7 pt-3"}`}>
+        <div id={`${uid}-caption`} aria-live="polite" className={size.carousel ? "flex min-h-[15.5rem] w-full max-w-md flex-col items-center" : "min-h-[1.5rem]"}>
           {!person && <p className="text-sm text-muted-foreground">{caption}</p>}
           {person && size.carousel && <Spotlight key={person.id} item={person} wide={false} />}
           {person && !size.carousel && <span className="sr-only">{`${person.name}, ${person.role}. ${person.bio ?? ""}`}</span>}
         </div>
         {action}
+        {size.carousel && count > 1 && (
+          <div className="relative z-10 flex justify-center gap-1.5" role="group" aria-label={labels.show}>
+            {items.map((item, i) => (
+              <button key={item.id} type="button" aria-label={`${labels.show} ${item.name}`} aria-current={centerIndex === i} onClick={() => { stop(); setActive(i); }} className={`h-1.5 rounded-full outline-none transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${centerIndex === i ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/45"}`} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
