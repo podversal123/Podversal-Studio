@@ -97,7 +97,7 @@ export default function Sidebar({ user, isOpen, onClose }: SidebarProps) {
 
       {/* Logo bar */}
       <div className="h-20 flex items-center px-5 flex-shrink-0 gap-3">
-        <Logo height={56} />
+        <Logo height={44} />
         <div className="flex-1" />
         {onClose && (
           <button

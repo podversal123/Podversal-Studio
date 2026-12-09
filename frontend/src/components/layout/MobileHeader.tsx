@@ -19,7 +19,7 @@ export default function MobileHeader({ onOpen }: Props) {
         <Menu size={20} className="text-gray-600 dark:text-[#b0b0b0]" />
       </button>
       <div className="flex-1">
-        <Logo height={52} />
+        <Logo height={40} />
       </div>
     </header>
   );

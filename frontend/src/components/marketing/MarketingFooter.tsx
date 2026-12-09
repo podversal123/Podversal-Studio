@@ -160,7 +160,7 @@ export default function MarketingFooter() {
           {/* ── Links ── */}
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.3fr_1.25fr_1.3fr_0.9fr_1fr] gap-x-8 gap-y-10 py-10 lg:my-auto lg:pt-28 lg:pb-8">
             <AnimatedContainer delay={0.1} className="col-span-2 md:col-span-4 lg:col-span-1">
-              <Logo height={64} />
+              <Logo height={52} />
               <p className="mt-6 text-sm lg:text-[15px] text-white/60 leading-relaxed max-w-[300px]">
                 A tech and digital marketing team with its own studio in Greater Noida West.
               </p>

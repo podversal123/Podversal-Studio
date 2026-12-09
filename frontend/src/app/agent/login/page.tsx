@@ -69,7 +69,7 @@ export default function AgentLoginPage() {
       <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#111111] flex items-center justify-center p-4 relative">
         <div className="w-full max-w-md 2xl:max-w-lg 3xl:max-w-xl">
           <div className="flex justify-center mb-8">
-            <Link href="/"><Logo height={76} /></Link>
+            <Link href="/"><Logo height={60} /></Link>
           </div>
           <div className="card">
             <button
@@ -112,7 +112,7 @@ export default function AgentLoginPage() {
     <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#111111] flex items-center justify-center p-4 relative">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
-          <Logo height={76} />
+          <Logo height={60} />
         </div>
 
         <p className="text-center text-xs font-bold tracking-widest uppercase text-gray-500 dark:text-white mb-3">Agent Portal</p>

@@ -54,7 +54,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
-            <Logo height={72} adaptive />
+            <Logo height={50} adaptive />
           </Link>
 
           {/* Desktop Nav */}
