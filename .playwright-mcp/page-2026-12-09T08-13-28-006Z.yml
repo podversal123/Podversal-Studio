@@ -1,0 +1,267 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - link [ref=e6] [cursor=pointer]:
+          - /url: /
+          - img "Podversal Studio" [ref=e8]
+        - generic [ref=e9]:
+          - link "Home" [ref=e10] [cursor=pointer]:
+            - /url: /
+          - link "Pricing" [ref=e11] [cursor=pointer]:
+            - /url: /pricing
+          - link "Our Work" [ref=e12] [cursor=pointer]:
+            - /url: /our-work
+          - link "Blog" [ref=e13] [cursor=pointer]:
+            - /url: /blog
+          - link "About Us" [ref=e14] [cursor=pointer]:
+            - /url: /about
+          - link "Our Team" [ref=e15] [cursor=pointer]:
+            - /url: /team
+          - link "Contact" [ref=e16] [cursor=pointer]:
+            - /url: /contact
+        - link "Book Now" [ref=e18] [cursor=pointer]:
+          - /url: /contact
+    - banner [ref=e20]:
+      - generic [ref=e21]:
+        - paragraph [ref=e22]:
+          - link "Services" [ref=e23] [cursor=pointer]:
+            - /url: /#services
+          - text: /IT Services
+        - heading "Mobile Application Development" [level=1] [ref=e24]
+        - paragraph [ref=e25]: iOS and Android apps, built to last.
+        - generic [ref=e26]:
+          - link "Get a quote" [ref=e27] [cursor=pointer]:
+            - /url: /contact
+          - link "or call +91 78278 82058" [ref=e28] [cursor=pointer]:
+            - /url: tel:+917827882058
+    - generic [ref=e29]:
+      - article [ref=e30]:
+        - generic [ref=e31]:
+          - heading "Overview" [level=2] [ref=e32]
+          - generic [ref=e34]:
+            - paragraph [ref=e35]: Cross-platform and native mobile apps, designed, built, tested and published. We take you from the idea and a first version to the store launch, and look after the app once people are using it.
+            - paragraph [ref=e36]: A mobile app earns its place on a phone only if it is quick, reliable and does one job well. Most apps that fail do so not for lack of features but because they are slow, crash on older phones or are confusing in the first minute.
+            - paragraph [ref=e37]: We build apps in React Native and Flutter, which let one codebase serve both iOS and Android and keep cost and maintenance sensible. Where a feature truly needs native code, such as deeper device access, we use it. The app, its backend and its store presence are handled as a single piece of work, so nothing falls between teams.
+        - generic [ref=e38]:
+          - heading "What we cover" [level=2] [ref=e39]
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - term [ref=e43]: App design
+              - definition [ref=e44]: Flows and screens designed for thumbs and small displays, tested on a prototype before development starts.
+            - generic [ref=e45]:
+              - term [ref=e46]: iOS and Android development
+              - definition [ref=e47]: A single cross-platform build with native behaviour where it matters, tested on a range of real devices.
+            - generic [ref=e48]:
+              - term [ref=e49]: Backend and APIs
+              - definition [ref=e50]: Accounts, data storage, admin panel and the server logic your app depends on, built and documented with it.
+            - generic [ref=e51]:
+              - term [ref=e52]: Payments and notifications
+              - definition [ref=e53]: In-app payments, push notifications, deep links and the third-party services your app needs.
+            - generic [ref=e54]:
+              - term [ref=e55]: Store submission
+              - definition [ref=e56]: Developer account setup, store listing, screenshots, privacy details and the review process on the App Store and Play Store.
+            - generic [ref=e57]:
+              - term [ref=e58]: Updates and monitoring
+              - definition [ref=e59]: Crash reporting, version updates and compatibility fixes as new phone versions are released.
+        - generic [ref=e60]:
+          - heading "How it works" [level=2] [ref=e61]
+          - list [ref=e63]:
+            - listitem [ref=e64]:
+              - generic [ref=e65]: Scope
+              - generic [ref=e66]: We agree the first release, the platforms and the features that wait.
+            - listitem [ref=e67]:
+              - generic [ref=e68]: Design and prototype
+              - generic [ref=e69]: A clickable prototype you can hold on your phone before code is written.
+            - listitem [ref=e70]:
+              - generic [ref=e71]: Build and test
+              - generic [ref=e72]: Development in short cycles, with builds shared with you to test as we go.
+            - listitem [ref=e73]:
+              - generic [ref=e74]: Publish and support
+              - generic [ref=e75]: Store submission and launch, followed by monitoring and a maintenance plan.
+        - generic [ref=e76]:
+          - heading "Who it is for" [level=2] [ref=e77]
+          - paragraph [ref=e79]: Startups launching a first app, businesses wanting a customer or staff app alongside their website, and teams whose current app is slow or unreliable.
+        - generic [ref=e80]:
+          - heading "Questions" [level=2] [ref=e81]
+          - generic [ref=e83]:
+            - group [ref=e84]:
+              - generic "Do I need separate apps for iOS and Android?" [ref=e85] [cursor=pointer]:
+                - text: Do I need separate apps for iOS and Android?
+                - generic [aria-hidden] [ref=e86]: +
+            - group [ref=e87]:
+              - generic "Who publishes the app?" [ref=e88] [cursor=pointer]:
+                - text: Who publishes the app?
+                - generic [aria-hidden] [ref=e89]: +
+            - group [ref=e90]:
+              - generic "What happens after launch?" [ref=e91] [cursor=pointer]:
+                - text: What happens after launch?
+                - generic [aria-hidden] [ref=e92]: +
+      - complementary [ref=e93]:
+        - heading "You receive" [level=2] [ref=e94]
+        - list [ref=e95]:
+          - listitem [ref=e96]: iOS and Android app
+          - listitem [ref=e97]: Backend and API
+          - listitem [ref=e98]: Store listing
+          - listitem [ref=e99]: Maintenance plan
+        - paragraph [ref=e100]: Every project is quoted to its size. Tell us what you need and we reply within a few hours.
+        - link "Start a conversation" [ref=e101] [cursor=pointer]:
+          - /url: /contact
+    - generic [ref=e103]:
+      - heading "More in IT Services" [level=2] [ref=e104]
+      - list [ref=e105]:
+        - listitem [ref=e106]:
+          - link "Software Development" [ref=e107] [cursor=pointer]:
+            - /url: /services/software-development
+        - listitem [ref=e108]:
+          - link "Web Development" [ref=e109] [cursor=pointer]:
+            - /url: /services/website-development
+        - listitem [ref=e110]:
+          - link "Ecommerce Website Development" [ref=e111] [cursor=pointer]:
+            - /url: /services/ecommerce-website-development
+        - listitem [ref=e112]:
+          - link "SaaS Development" [ref=e113] [cursor=pointer]:
+            - /url: /services/saas-development
+        - listitem [ref=e114]:
+          - link "UI/UX Designing" [ref=e115] [cursor=pointer]:
+            - /url: /services/ui-ux-design
+        - listitem [ref=e116]:
+          - link "Figma Designing" [ref=e117] [cursor=pointer]:
+            - /url: /services/figma-design
+        - listitem [ref=e118]:
+          - link "Frontend Development" [ref=e119] [cursor=pointer]:
+            - /url: /services/frontend-development
+        - listitem [ref=e120]:
+          - link "Backend Development" [ref=e121] [cursor=pointer]:
+            - /url: /services/backend-development
+        - listitem [ref=e122]:
+          - link "DevOps" [ref=e123] [cursor=pointer]:
+            - /url: /services/devops
+    - link "Chat on WhatsApp" [ref=e124] [cursor=pointer]:
+      - /url: https://wa.me/917827882058?text=Hi%2C%20I%20would%20like%20to%20book%20a%20studio%20session%20at%20Podversal%20Studio.%20Please%20share%20availability%20and%20pricing.
+      - generic: Chat with us
+    - button "Back to top"
+    - contentinfo [ref=e129]:
+      - generic [ref=e137]:
+        - generic [ref=e138]:
+          - generic [ref=e139]:
+            - img "Podversal Studio" [ref=e141]
+            - paragraph [ref=e142]: A tech and digital marketing team with its own studio in Greater Noida West.
+            - generic [ref=e143]: NX One, Tower 4, Greater Noida West, Uttar Pradesh, 201306
+            - generic [ref=e144]:
+              - link "YouTube" [ref=e145] [cursor=pointer]:
+                - /url: https://studio.youtube.com/channel/UCDpE8P1-l7zT8VyqoA3gRpw
+              - link "Instagram" [ref=e148] [cursor=pointer]:
+                - /url: https://www.instagram.com/podversalhq?igsh=NGRveGs1ZTc2bWRu
+              - link "LinkedIn" [ref=e151] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/podversal-studio/
+              - link "Facebook" [ref=e154] [cursor=pointer]:
+                - /url: https://www.facebook.com/share/1CmPL6rWtj/
+          - generic [ref=e157]:
+            - heading "IT Services" [level=4] [ref=e158]
+            - list [ref=e159]:
+              - listitem [ref=e160]:
+                - link "Software Development" [ref=e161] [cursor=pointer]:
+                  - /url: /services/software-development
+              - listitem [ref=e162]:
+                - link "Web Development" [ref=e163] [cursor=pointer]:
+                  - /url: /services/website-development
+              - listitem [ref=e164]:
+                - link "Ecommerce Website Development" [ref=e165] [cursor=pointer]:
+                  - /url: /services/ecommerce-website-development
+              - listitem [ref=e166]:
+                - link "SaaS Development" [ref=e167] [cursor=pointer]:
+                  - /url: /services/saas-development
+              - listitem [ref=e168]:
+                - link "Mobile Application Development" [ref=e169] [cursor=pointer]:
+                  - /url: /services/mobile-app-development
+              - listitem [ref=e170]:
+                - link "UI/UX Designing" [ref=e171] [cursor=pointer]:
+                  - /url: /services/ui-ux-design
+              - listitem [ref=e172]:
+                - link "Figma Designing" [ref=e173] [cursor=pointer]:
+                  - /url: /services/figma-design
+              - listitem [ref=e174]:
+                - link "Frontend Development" [ref=e175] [cursor=pointer]:
+                  - /url: /services/frontend-development
+              - listitem [ref=e176]:
+                - link "Backend Development" [ref=e177] [cursor=pointer]:
+                  - /url: /services/backend-development
+              - listitem [ref=e178]:
+                - link "DevOps" [ref=e179] [cursor=pointer]:
+                  - /url: /services/devops
+          - generic [ref=e180]:
+            - heading "Digital Marketing" [level=4] [ref=e181]
+            - list [ref=e182]:
+              - listitem [ref=e183]:
+                - link "Search Engine Optimization Service" [ref=e184] [cursor=pointer]:
+                  - /url: /services/seo-service
+              - listitem [ref=e185]:
+                - link "Social Media Marketing Service" [ref=e186] [cursor=pointer]:
+                  - /url: /services/social-media-management
+              - listitem [ref=e187]:
+                - link "Performance Marketing Service" [ref=e188] [cursor=pointer]:
+                  - /url: /services/performance-marketing
+              - listitem [ref=e189]:
+                - link "Email Marketing Service" [ref=e190] [cursor=pointer]:
+                  - /url: /services/email-marketing
+              - listitem [ref=e191]:
+                - link "WhatsApp Marketing Service" [ref=e192] [cursor=pointer]:
+                  - /url: /services/whatsapp-marketing
+              - listitem [ref=e193]:
+                - link "Content Marketing Service" [ref=e194] [cursor=pointer]:
+                  - /url: /services/content-marketing
+              - listitem [ref=e195]:
+                - link "Lead Generation" [ref=e196] [cursor=pointer]:
+                  - /url: /services/lead-generation
+              - listitem [ref=e197]:
+                - link "Content Creation" [ref=e198] [cursor=pointer]:
+                  - /url: /services/content-creation
+              - listitem [ref=e199]:
+                - link "Shooting" [ref=e200] [cursor=pointer]:
+                  - /url: /services/shooting
+              - listitem [ref=e201]:
+                - link "Editing" [ref=e202] [cursor=pointer]:
+                  - /url: /services/video-editing
+          - generic [ref=e203]:
+            - heading "Company" [level=4] [ref=e204]
+            - list [ref=e205]:
+              - listitem [ref=e206]:
+                - link "Home" [ref=e207] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e208]:
+                - link "Our Work" [ref=e209] [cursor=pointer]:
+                  - /url: /our-work
+              - listitem [ref=e210]:
+                - link "About Us" [ref=e211] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e212]:
+                - link "Blog" [ref=e213] [cursor=pointer]:
+                  - /url: /blog
+              - listitem [ref=e214]:
+                - link "Studio Pricing" [ref=e215] [cursor=pointer]:
+                  - /url: /pricing
+              - listitem [ref=e216]:
+                - link "Contact" [ref=e217] [cursor=pointer]:
+                  - /url: /contact
+          - generic [ref=e218]:
+            - generic [ref=e219]:
+              - heading "Consultancy" [level=4] [ref=e220]
+              - list [ref=e221]:
+                - listitem [ref=e222]:
+                  - link "Consultancy" [ref=e223] [cursor=pointer]:
+                    - /url: /services/consultancy
+            - generic [ref=e224]:
+              - heading "Legal" [level=4] [ref=e225]
+              - list [ref=e226]:
+                - listitem [ref=e227]:
+                  - link "Terms & Conditions" [ref=e228] [cursor=pointer]:
+                    - /url: /terms
+                - listitem [ref=e229]:
+                  - link "Privacy Policy" [ref=e230] [cursor=pointer]:
+                    - /url: /privacy-policy
+                - listitem [ref=e231]:
+                  - link "Refund Policy" [ref=e232] [cursor=pointer]:
+                    - /url: /refund-policy
+        - paragraph [ref=e234]: © 2026 Podversal Studio · A Unit Krishiyug Technologies Pvt. Ltd. All rights reserved.
+  - alert [ref=e235]

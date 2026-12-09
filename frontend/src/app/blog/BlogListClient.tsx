@@ -167,25 +167,6 @@ export default function BlogListClient({ initialPosts }: { initialPosts: BlogPos
         </div>
       </section>
 
-      {/* Footer CTA  matches theme */}
-      <div className="border-t border-[#e5e5e5] dark:border-[#2a2a2a] bg-[#E5312A] py-10 sm:py-12 lg:py-14 px-4 text-center">
-        <p className="text-[11px] font-black tracking-[0.2em] uppercase text-white/70 mb-4">
-          Ready to record?
-        </p>
-        <h2 className="text-2xl font-black text-white mb-3">
-          Book your studio session today
-        </h2>
-        <p className="text-white/70 text-sm mb-6">
-          Professional studio. Seamless online booking. GST invoice included.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center bg-white text-[#E5312A] font-bold px-7 py-3 hover:bg-white/90 transition-colors text-sm"
-        >
-          Book Now
-        </Link>
-      </div>
-
       <MarketingFooter />
     </div>
   );

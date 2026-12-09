@@ -1,0 +1,334 @@
+- generic [ref=f1e2]:
+  - navigation [ref=f1e3]:
+    - generic [ref=f1e5]:
+      - link [ref=f1e6] [cursor=pointer]:
+        - /url: /
+        - img "Podversal Studio" [ref=f1e8]
+      - generic [ref=f1e9]:
+        - link "Home" [ref=f1e10] [cursor=pointer]:
+          - /url: /
+        - link "Pricing" [ref=f1e11] [cursor=pointer]:
+          - /url: /pricing
+        - link "Our Work" [ref=f1e12] [cursor=pointer]:
+          - /url: /our-work
+        - link "Blog" [ref=f1e13] [cursor=pointer]:
+          - /url: /blog
+        - link "About Us" [ref=f1e14] [cursor=pointer]:
+          - /url: /about
+        - link "Our Team" [ref=f1e15] [cursor=pointer]:
+          - /url: /team
+        - link "Contact" [ref=f1e16] [cursor=pointer]:
+          - /url: /contact
+      - link "Book Now" [ref=f1e18] [cursor=pointer]:
+        - /url: /contact
+  - generic [ref=f1e20]:
+    - region "Websites, apps and content that grow brands" [ref=f1e21]:
+      - generic [ref=f1e24]:
+        - heading "Websites, apps and content that grow brands" [level=1] [ref=f1e25]:
+          - generic [ref=f1e26]: Websites, apps
+          - generic [ref=f1e28]: and content
+          - generic [ref=f1e30]: that grow brands
+        - paragraph [ref=f1e32]: Podversal is a tech and digital marketing team in Greater Noida West. We design and build websites and mobile apps, then run the shooting, editing, social media and lead generation that bring them customers. One team, so design, build and growth stay connected.
+        - generic [ref=f1e33]:
+          - link "Start a project" [ref=f1e34] [cursor=pointer]:
+            - /url: /contact
+          - link "See all services" [ref=f1e35] [cursor=pointer]:
+            - /url: "#services"
+    - region "What we do, end to end" [ref=f1e36]:
+      - generic [ref=f1e37]:
+        - generic:
+          - link "Software Development Software Development":
+            - /url: /services/software-development
+            - generic:
+              - img "Software Development"
+            - generic: Software Development
+          - link "Mobile Application Development Mobile Application Development":
+            - /url: /services/mobile-app-development
+            - generic:
+              - img "Mobile Application Development"
+            - generic: Mobile Application Development
+          - link "Web Development Web Development":
+            - /url: /services/website-development
+            - generic:
+              - img "Web Development"
+            - generic: Web Development
+          - link "Figma Designing Figma Designing":
+            - /url: /services/figma-design
+            - generic:
+              - img "Figma Designing"
+            - generic: Figma Designing
+          - link "Digital Marketing Digital Marketing":
+            - /url: /services/digital-marketing
+            - generic:
+              - img "Digital Marketing"
+            - generic: Digital Marketing
+          - link "Search Engine Optimization Service Search Engine Optimization Service":
+            - /url: /services/seo-service
+            - generic:
+              - img "Search Engine Optimization Service"
+            - generic: Search Engine Optimization Service
+          - link "Social Media Marketing Service Social Media Marketing Service":
+            - /url: /services/social-media-management
+            - generic:
+              - img "Social Media Marketing Service"
+            - generic: Social Media Marketing Service
+          - link "Lead Generation Lead Generation":
+            - /url: /services/lead-generation
+            - generic:
+              - img "Lead Generation"
+            - generic: Lead Generation
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: 10 services
+                - heading "IT Services" [level=3]
+                - paragraph: Software, websites, apps and design, built by one team.
+              - link "Software Development":
+                - /url: /services/software-development
+              - link "Web Development":
+                - /url: /services/website-development
+              - link "Ecommerce Website Development":
+                - /url: /services/ecommerce-website-development
+              - link "SaaS Development":
+                - /url: /services/saas-development
+              - link "Mobile Application Development":
+                - /url: /services/mobile-app-development
+              - link "UI/UX Designing":
+                - /url: /services/ui-ux-design
+              - link "Figma Designing":
+                - /url: /services/figma-design
+              - link "Frontend Development":
+                - /url: /services/frontend-development
+              - link "Backend Development":
+                - /url: /services/backend-development
+              - link "DevOps":
+                - /url: /services/devops
+            - generic:
+              - generic:
+                - generic: 10 services
+                - heading "Digital Marketing" [level=3]
+                - paragraph: Search, social, ads, content and our own studio.
+              - link "Search Engine Optimization Service":
+                - /url: /services/seo-service
+              - link "Social Media Marketing Service":
+                - /url: /services/social-media-management
+              - link "Performance Marketing Service":
+                - /url: /services/performance-marketing
+              - link "Email Marketing Service":
+                - /url: /services/email-marketing
+              - link "WhatsApp Marketing Service":
+                - /url: /services/whatsapp-marketing
+              - link "Content Marketing Service":
+                - /url: /services/content-marketing
+              - link "Lead Generation":
+                - /url: /services/lead-generation
+              - link "Content Creation":
+                - /url: /services/content-creation
+              - link "Shooting":
+                - /url: /services/shooting
+              - link "Editing":
+                - /url: /services/video-editing
+  - generic [ref=f1e39]:
+    - generic [ref=f1e41]:
+      - heading "Featured Productions" [level=2] [ref=f1e42]
+      - paragraph [ref=f1e43]: A few of the shoots, podcasts and edits we have made. Tap one to watch it.
+    - generic [ref=f1e46]:
+      - button "Play Mandala" [ref=f1e47] [cursor=pointer]:
+        - img "Mandala" [ref=f1e48]
+        - generic [ref=f1e51]: Podcast
+        - generic [ref=f1e55]:
+          - heading "Mandala" [level=3] [ref=f1e57]
+          - generic [ref=f1e58]: 0:18
+      - button "Play DU" [ref=f1e59] [cursor=pointer]:
+        - img "DU" [ref=f1e60]
+        - generic [ref=f1e63]: Podcast
+        - generic [ref=f1e67]:
+          - heading "DU" [level=3] [ref=f1e69]
+          - generic [ref=f1e70]: 0:20
+      - button "Play Agriculture" [ref=f1e71] [cursor=pointer]:
+        - img "Agriculture" [ref=f1e72]
+        - generic [ref=f1e75]: Shoot
+        - generic [ref=f1e79]:
+          - heading "Agriculture" [level=3] [ref=f1e81]
+          - generic [ref=f1e82]: 0:28
+  - generic [ref=f1e84]:
+    - heading "Testimonials" [level=2] [ref=f1e86]
+    - generic [ref=f1e87]:
+      - generic [ref=f1e88]:
+        - img "Ankita Ramvir Singh" [ref=f1e90]
+        - generic [ref=f1e91]:
+          - paragraph [ref=f1e92]: “Booked my first session with zero prior experience. The team made it completely stress-free. Sound quality was better than anything I had recorded before.”
+          - generic [ref=f1e93]:
+            - paragraph [ref=f1e94]: Ankita Ramvir Singh
+            - paragraph [ref=f1e95]: Content Creator
+      - generic [ref=f1e96]:
+        - img "Devendra Sharma" [ref=f1e98]
+        - generic [ref=f1e99]:
+          - paragraph [ref=f1e100]: “We shot 30 modules over three days. The lighting stayed consistent, the teleprompter saved us hours, and every recording looked broadcast-quality straight out of the studio.”
+          - generic [ref=f1e101]:
+            - paragraph [ref=f1e102]: Devendra Sharma
+            - paragraph [ref=f1e103]: President, Delhi University
+      - generic [ref=f1e104]:
+        - img "Sandeep Verma" [ref=f1e106]
+        - generic [ref=f1e107]:
+          - paragraph [ref=f1e108]: “Our product launch visuals came out exactly how we imagined them. Professional setup, no guesswork, and the team understood what our brand needed.”
+          - generic [ref=f1e109]:
+            - paragraph [ref=f1e110]: Sandeep Verma
+            - paragraph [ref=f1e111]: Business Professional
+  - generic [ref=f1e113]:
+    - region "Our studio" [ref=f1e114]:
+      - generic [ref=f1e115]:
+        - heading "Our studio" [level=2] [ref=f1e116]
+        - paragraph [ref=f1e117]: Cameras, microphones, teleprompters and lights in Greater Noida West
+      - generic [ref=f1e120]:
+        - button "Previous" [ref=f1e121] [cursor=pointer]
+        - generic [ref=f1e124]:
+          - button "Show Sennheiser Profile microphone" [ref=f1e125] [cursor=pointer]
+          - button "Show Sony Alpha ZV-E10" [ref=f1e126] [cursor=pointer]
+          - button "Show Digitek teleprompter" [ref=f1e127] [cursor=pointer]
+          - button "Show Studio lighting rig" [ref=f1e128] [cursor=pointer]
+          - button "Show Acoustic treatment" [ref=f1e129] [cursor=pointer]
+          - button "Show Fluid-head tripod" [ref=f1e130] [cursor=pointer]
+          - button "Show The podcast set" [ref=f1e131] [cursor=pointer]
+          - button "Show Microphone detail" [ref=f1e132] [cursor=pointer]
+          - button "Show Boom arm" [ref=f1e133] [cursor=pointer]
+        - button "Next" [ref=f1e134] [cursor=pointer]
+    - generic [ref=f1e139]:
+      - generic [ref=f1e140]:
+        - heading "Blog" [level=2] [ref=f1e142]
+        - link "All Posts" [ref=f1e143] [cursor=pointer]:
+          - /url: /blog
+      - paragraph [ref=f1e145]: Blog posts coming soon.
+  - generic [ref=f1e149] [cursor=pointer]:
+    - paragraph [ref=f1e150]: Tech and digital marketing, one team
+    - heading "Let's build something" [level=2] [ref=f1e151]: Let's buildsomething
+    - link "Start a project" [ref=f1e152]:
+      - /url: /contact
+  - link "Chat on WhatsApp" [ref=f1e153] [cursor=pointer]:
+    - /url: https://wa.me/917827882058?text=Hi%2C%20I%20would%20like%20to%20book%20a%20studio%20session%20at%20Podversal%20Studio.%20Please%20share%20availability%20and%20pricing.
+    - generic: Chat with us
+  - button "Back to top"
+  - contentinfo [ref=f1e158]:
+    - generic [ref=f1e166]:
+      - generic [ref=f1e167]:
+        - generic [ref=f1e168]:
+          - img "Podversal Studio" [ref=f1e170]
+          - paragraph [ref=f1e171]: A tech and digital marketing team with its own studio in Greater Noida West.
+          - generic [ref=f1e172]: NX One, Tower 4, Greater Noida West, Uttar Pradesh, 201306
+          - generic [ref=f1e173]:
+            - link "YouTube" [ref=f1e174] [cursor=pointer]:
+              - /url: https://studio.youtube.com/channel/UCDpE8P1-l7zT8VyqoA3gRpw
+            - link "Instagram" [ref=f1e177] [cursor=pointer]:
+              - /url: https://www.instagram.com/podversalhq?igsh=NGRveGs1ZTc2bWRu
+            - link "LinkedIn" [ref=f1e180] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/podversal-studio/
+            - link "Facebook" [ref=f1e183] [cursor=pointer]:
+              - /url: https://www.facebook.com/share/1CmPL6rWtj/
+        - generic [ref=f1e186]:
+          - heading "IT Services" [level=4] [ref=f1e187]
+          - list [ref=f1e188]:
+            - listitem [ref=f1e189]:
+              - link "Software Development" [ref=f1e190] [cursor=pointer]:
+                - /url: /services/software-development
+            - listitem [ref=f1e191]:
+              - link "Web Development" [ref=f1e192] [cursor=pointer]:
+                - /url: /services/website-development
+            - listitem [ref=f1e193]:
+              - link "Ecommerce Website Development" [ref=f1e194] [cursor=pointer]:
+                - /url: /services/ecommerce-website-development
+            - listitem [ref=f1e195]:
+              - link "SaaS Development" [ref=f1e196] [cursor=pointer]:
+                - /url: /services/saas-development
+            - listitem [ref=f1e197]:
+              - link "Mobile Application Development" [ref=f1e198] [cursor=pointer]:
+                - /url: /services/mobile-app-development
+            - listitem [ref=f1e199]:
+              - link "UI/UX Designing" [ref=f1e200] [cursor=pointer]:
+                - /url: /services/ui-ux-design
+            - listitem [ref=f1e201]:
+              - link "Figma Designing" [ref=f1e202] [cursor=pointer]:
+                - /url: /services/figma-design
+            - listitem [ref=f1e203]:
+              - link "Frontend Development" [ref=f1e204] [cursor=pointer]:
+                - /url: /services/frontend-development
+            - listitem [ref=f1e205]:
+              - link "Backend Development" [ref=f1e206] [cursor=pointer]:
+                - /url: /services/backend-development
+            - listitem [ref=f1e207]:
+              - link "DevOps" [ref=f1e208] [cursor=pointer]:
+                - /url: /services/devops
+        - generic [ref=f1e209]:
+          - heading "Digital Marketing" [level=4] [ref=f1e210]
+          - list [ref=f1e211]:
+            - listitem [ref=f1e212]:
+              - link "Search Engine Optimization Service" [ref=f1e213] [cursor=pointer]:
+                - /url: /services/seo-service
+            - listitem [ref=f1e214]:
+              - link "Social Media Marketing Service" [ref=f1e215] [cursor=pointer]:
+                - /url: /services/social-media-management
+            - listitem [ref=f1e216]:
+              - link "Performance Marketing Service" [ref=f1e217] [cursor=pointer]:
+                - /url: /services/performance-marketing
+            - listitem [ref=f1e218]:
+              - link "Email Marketing Service" [ref=f1e219] [cursor=pointer]:
+                - /url: /services/email-marketing
+            - listitem [ref=f1e220]:
+              - link "WhatsApp Marketing Service" [ref=f1e221] [cursor=pointer]:
+                - /url: /services/whatsapp-marketing
+            - listitem [ref=f1e222]:
+              - link "Content Marketing Service" [ref=f1e223] [cursor=pointer]:
+                - /url: /services/content-marketing
+            - listitem [ref=f1e224]:
+              - link "Lead Generation" [ref=f1e225] [cursor=pointer]:
+                - /url: /services/lead-generation
+            - listitem [ref=f1e226]:
+              - link "Content Creation" [ref=f1e227] [cursor=pointer]:
+                - /url: /services/content-creation
+            - listitem [ref=f1e228]:
+              - link "Shooting" [ref=f1e229] [cursor=pointer]:
+                - /url: /services/shooting
+            - listitem [ref=f1e230]:
+              - link "Editing" [ref=f1e231] [cursor=pointer]:
+                - /url: /services/video-editing
+        - generic [ref=f1e232]:
+          - heading "Company" [level=4] [ref=f1e233]
+          - list [ref=f1e234]:
+            - listitem [ref=f1e235]:
+              - link "Home" [ref=f1e236] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f1e237]:
+              - link "Our Work" [ref=f1e238] [cursor=pointer]:
+                - /url: /our-work
+            - listitem [ref=f1e239]:
+              - link "About Us" [ref=f1e240] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f1e241]:
+              - link "Blog" [ref=f1e242] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=f1e243]:
+              - link "Studio Pricing" [ref=f1e244] [cursor=pointer]:
+                - /url: /pricing
+            - listitem [ref=f1e245]:
+              - link "Contact" [ref=f1e246] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=f1e247]:
+          - generic [ref=f1e248]:
+            - heading "Consultancy" [level=4] [ref=f1e249]
+            - list [ref=f1e250]:
+              - listitem [ref=f1e251]:
+                - link "Consultancy" [ref=f1e252] [cursor=pointer]:
+                  - /url: /services/consultancy
+          - generic [ref=f1e253]:
+            - heading "Legal" [level=4] [ref=f1e254]
+            - list [ref=f1e255]:
+              - listitem [ref=f1e256]:
+                - link "Terms & Conditions" [ref=f1e257] [cursor=pointer]:
+                  - /url: /terms
+              - listitem [ref=f1e258]:
+                - link "Privacy Policy" [ref=f1e259] [cursor=pointer]:
+                  - /url: /privacy-policy
+              - listitem [ref=f1e260]:
+                - link "Refund Policy" [ref=f1e261] [cursor=pointer]:
+                  - /url: /refund-policy
+      - paragraph [ref=f1e263]: © 2026 Podversal Studio · A Unit Krishiyug Technologies Pvt. Ltd. All rights reserved.

@@ -1,0 +1,265 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - navigation [ref=f1e3]:
+      - generic [ref=f1e5]:
+        - link [ref=f1e6] [cursor=pointer]:
+          - /url: /
+          - img "Podversal Studio" [ref=f1e8]
+        - button "Open menu" [ref=f1e10] [cursor=pointer]
+    - banner [ref=f1e12]:
+      - generic [ref=f1e13]:
+        - paragraph [ref=f1e14]:
+          - link "Services" [ref=f1e15] [cursor=pointer]:
+            - /url: /#services
+          - text: /Digital Marketing
+        - heading "Shooting" [level=1] [ref=f1e16]
+        - paragraph [ref=f1e17]: Studio-grade production, in-house.
+        - generic [ref=f1e18]:
+          - link "Get a quote" [ref=f1e19] [cursor=pointer]:
+            - /url: /contact
+          - link "or call +91 78278 82058" [ref=f1e20] [cursor=pointer]:
+            - /url: tel:+917827882058
+    - generic [ref=f1e21]:
+      - article [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - heading "Overview" [level=2] [ref=f1e24]
+          - generic [ref=f1e26]:
+            - paragraph [ref=f1e27]: "Our Greater Noida studio handles every kind of shoot: podcasts, VFX, monologues, news and product, with lighting, cameras, teleprompters and a crew that knows the craft."
+            - paragraph [ref=f1e28]: Good footage cannot be fully rescued in editing. Poor sound, flat lighting or a distracting background limit what any editor can do. The easiest way to a better result is to shoot it properly in the first place, in a space made for it.
+            - paragraph [ref=f1e29]: Our studio in Greater Noida West is built for recorded content. The room is acoustically treated, the lighting is controlled and there are several formats to choose from, each with its own set-up. You arrive with an idea or a script, and the crew takes care of cameras, sound and light, so you can focus on what you want to say.
+        - generic [ref=f1e30]:
+          - heading "What we cover" [level=2] [ref=f1e31]
+          - generic [ref=f1e33]:
+            - generic [ref=f1e34]:
+              - term [ref=f1e35]: Podcast Studio
+              - definition [ref=f1e36]: Multi-microphone audio recording in a treated room for up to four guests, with live monitoring and clean multi-track files.
+            - generic [ref=f1e37]:
+              - term [ref=f1e38]: VFX Podcast
+              - definition [ref=f1e39]: A video podcast against an LED backdrop with live motion graphics, shot on multiple 4K cameras.
+            - generic [ref=f1e40]:
+              - term [ref=f1e41]: Monologue Shoot
+              - definition [ref=f1e42]: A single speaker with a teleprompter, three-point lighting and multi-angle coverage, for talks, lessons and messages.
+            - generic [ref=f1e43]:
+              - term [ref=f1e44]: News Shoot
+              - definition [ref=f1e45]: A green screen, anchor desk and broadcast-style framing for news segments and corporate announcements.
+            - generic [ref=f1e46]:
+              - term [ref=f1e47]: Product Shoots
+              - definition [ref=f1e48]: Controlled lighting, backdrops and consistent colour for e-commerce, campaigns and launches.
+        - generic [ref=f1e49]:
+          - heading "How it works" [level=2] [ref=f1e50]
+          - list [ref=f1e52]:
+            - listitem [ref=f1e53]:
+              - generic [ref=f1e54]: Choose a format
+              - generic [ref=f1e55]: We match your idea to the right studio set-up and suggest how long you need.
+            - listitem [ref=f1e56]:
+              - generic [ref=f1e57]: Prepare
+              - generic [ref=f1e58]: Script, props and guests are confirmed, and the room is set up before you arrive.
+            - listitem [ref=f1e59]:
+              - generic [ref=f1e60]: Record
+              - generic [ref=f1e61]: The crew runs cameras and sound while you focus on delivery.
+            - listitem [ref=f1e62]:
+              - generic [ref=f1e63]: Receive
+              - generic [ref=f1e64]: Footage and audio are delivered, with edited versions if you have booked editing.
+        - generic [ref=f1e65]:
+          - heading "Who it is for" [level=2] [ref=f1e66]
+          - paragraph [ref=f1e68]: Podcasters, founders and educators who need a professional space, and brands that want controlled, repeatable production for their campaigns.
+        - generic [ref=f1e69]:
+          - heading "Studio formats" [level=2] [ref=f1e70]
+          - list [ref=f1e72]:
+            - listitem [ref=f1e73]:
+              - link "Podcast Studio" [ref=f1e74] [cursor=pointer]:
+                - /url: /services/podcast-studio
+            - listitem [ref=f1e76]:
+              - link "VFX Podcast" [ref=f1e77] [cursor=pointer]:
+                - /url: /services/vfx-podcast
+            - listitem [ref=f1e79]:
+              - link "Monologue Shoot" [ref=f1e80] [cursor=pointer]:
+                - /url: /services/monologue-shoot
+            - listitem [ref=f1e82]:
+              - link "News Shoot" [ref=f1e83] [cursor=pointer]:
+                - /url: /services/news-shoot
+            - listitem [ref=f1e85]:
+              - link "Product Shoots" [ref=f1e86] [cursor=pointer]:
+                - /url: /services/product-shoots
+        - generic [ref=f1e88]:
+          - heading "Questions" [level=2] [ref=f1e89]
+          - generic [ref=f1e91]:
+            - group [ref=f1e92]:
+              - generic "How do I book a session?" [ref=f1e93] [cursor=pointer]:
+                - text: How do I book a session?
+                - generic [aria-hidden] [ref=f1e94]: +
+            - group [ref=f1e95]:
+              - generic "Is a crew included?" [ref=f1e96] [cursor=pointer]:
+                - text: Is a crew included?
+                - generic [aria-hidden] [ref=f1e97]: +
+            - group [ref=f1e98]:
+              - generic "What do I get after the shoot?" [ref=f1e99] [cursor=pointer]:
+                - text: What do I get after the shoot?
+                - generic [aria-hidden] [ref=f1e100]: +
+      - complementary [ref=f1e101]:
+        - heading "You receive" [level=2] [ref=f1e102]
+        - list [ref=f1e103]:
+          - listitem [ref=f1e104]: Raw footage
+          - listitem [ref=f1e105]: Colour-graded cuts
+          - listitem [ref=f1e106]: Audio masters
+          - listitem [ref=f1e107]: Same-day export (on request)
+        - paragraph [ref=f1e108]: Every project is quoted to its size. Tell us what you need and we reply within a few hours.
+        - link "Start a conversation" [ref=f1e109] [cursor=pointer]:
+          - /url: /contact
+    - generic [ref=f1e111]:
+      - heading "More in Digital Marketing" [level=2] [ref=f1e112]
+      - list [ref=f1e113]:
+        - listitem [ref=f1e114]:
+          - link "Search Engine Optimization Service" [ref=f1e115] [cursor=pointer]:
+            - /url: /services/seo-service
+        - listitem [ref=f1e116]:
+          - link "Social Media Marketing Service" [ref=f1e117] [cursor=pointer]:
+            - /url: /services/social-media-management
+        - listitem [ref=f1e118]:
+          - link "Performance Marketing Service" [ref=f1e119] [cursor=pointer]:
+            - /url: /services/performance-marketing
+        - listitem [ref=f1e120]:
+          - link "Email Marketing Service" [ref=f1e121] [cursor=pointer]:
+            - /url: /services/email-marketing
+        - listitem [ref=f1e122]:
+          - link "WhatsApp Marketing Service" [ref=f1e123] [cursor=pointer]:
+            - /url: /services/whatsapp-marketing
+        - listitem [ref=f1e124]:
+          - link "Content Marketing Service" [ref=f1e125] [cursor=pointer]:
+            - /url: /services/content-marketing
+        - listitem [ref=f1e126]:
+          - link "Lead Generation" [ref=f1e127] [cursor=pointer]:
+            - /url: /services/lead-generation
+        - listitem [ref=f1e128]:
+          - link "Content Creation" [ref=f1e129] [cursor=pointer]:
+            - /url: /services/content-creation
+        - listitem [ref=f1e130]:
+          - link "Editing" [ref=f1e131] [cursor=pointer]:
+            - /url: /services/video-editing
+    - link "Chat on WhatsApp" [ref=f1e132] [cursor=pointer]:
+      - /url: https://wa.me/917827882058?text=Hi%2C%20I%20would%20like%20to%20book%20a%20studio%20session%20at%20Podversal%20Studio.%20Please%20share%20availability%20and%20pricing.
+    - button "Back to top"
+    - contentinfo [ref=f1e137]:
+      - generic [ref=f1e145]:
+        - generic [ref=f1e146]:
+          - generic [ref=f1e147]:
+            - img "Podversal Studio" [ref=f1e149]
+            - paragraph [ref=f1e150]: A tech and digital marketing team with its own studio in Greater Noida West.
+            - generic [ref=f1e151]: NX One, Tower 4, Greater Noida West, Uttar Pradesh, 201306
+            - generic [ref=f1e152]:
+              - link "YouTube" [ref=f1e153] [cursor=pointer]:
+                - /url: https://studio.youtube.com/channel/UCDpE8P1-l7zT8VyqoA3gRpw
+              - link "Instagram" [ref=f1e156] [cursor=pointer]:
+                - /url: https://www.instagram.com/podversalhq?igsh=NGRveGs1ZTc2bWRu
+              - link "LinkedIn" [ref=f1e159] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/podversal-studio/
+              - link "Facebook" [ref=f1e162] [cursor=pointer]:
+                - /url: https://www.facebook.com/share/1CmPL6rWtj/
+          - generic [ref=f1e165]:
+            - heading "IT Services" [level=4] [ref=f1e166]
+            - list [ref=f1e167]:
+              - listitem [ref=f1e168]:
+                - link "Software Development" [ref=f1e169] [cursor=pointer]:
+                  - /url: /services/software-development
+              - listitem [ref=f1e170]:
+                - link "Web Development" [ref=f1e171] [cursor=pointer]:
+                  - /url: /services/website-development
+              - listitem [ref=f1e172]:
+                - link "Ecommerce Website Development" [ref=f1e173] [cursor=pointer]:
+                  - /url: /services/ecommerce-website-development
+              - listitem [ref=f1e174]:
+                - link "SaaS Development" [ref=f1e175] [cursor=pointer]:
+                  - /url: /services/saas-development
+              - listitem [ref=f1e176]:
+                - link "Mobile Application Development" [ref=f1e177] [cursor=pointer]:
+                  - /url: /services/mobile-app-development
+              - listitem [ref=f1e178]:
+                - link "UI/UX Designing" [ref=f1e179] [cursor=pointer]:
+                  - /url: /services/ui-ux-design
+              - listitem [ref=f1e180]:
+                - link "Figma Designing" [ref=f1e181] [cursor=pointer]:
+                  - /url: /services/figma-design
+              - listitem [ref=f1e182]:
+                - link "Frontend Development" [ref=f1e183] [cursor=pointer]:
+                  - /url: /services/frontend-development
+              - listitem [ref=f1e184]:
+                - link "Backend Development" [ref=f1e185] [cursor=pointer]:
+                  - /url: /services/backend-development
+              - listitem [ref=f1e186]:
+                - link "DevOps" [ref=f1e187] [cursor=pointer]:
+                  - /url: /services/devops
+          - generic [ref=f1e188]:
+            - heading "Digital Marketing" [level=4] [ref=f1e189]
+            - list [ref=f1e190]:
+              - listitem [ref=f1e191]:
+                - link "Search Engine Optimization Service" [ref=f1e192] [cursor=pointer]:
+                  - /url: /services/seo-service
+              - listitem [ref=f1e193]:
+                - link "Social Media Marketing Service" [ref=f1e194] [cursor=pointer]:
+                  - /url: /services/social-media-management
+              - listitem [ref=f1e195]:
+                - link "Performance Marketing Service" [ref=f1e196] [cursor=pointer]:
+                  - /url: /services/performance-marketing
+              - listitem [ref=f1e197]:
+                - link "Email Marketing Service" [ref=f1e198] [cursor=pointer]:
+                  - /url: /services/email-marketing
+              - listitem [ref=f1e199]:
+                - link "WhatsApp Marketing Service" [ref=f1e200] [cursor=pointer]:
+                  - /url: /services/whatsapp-marketing
+              - listitem [ref=f1e201]:
+                - link "Content Marketing Service" [ref=f1e202] [cursor=pointer]:
+                  - /url: /services/content-marketing
+              - listitem [ref=f1e203]:
+                - link "Lead Generation" [ref=f1e204] [cursor=pointer]:
+                  - /url: /services/lead-generation
+              - listitem [ref=f1e205]:
+                - link "Content Creation" [ref=f1e206] [cursor=pointer]:
+                  - /url: /services/content-creation
+              - listitem [ref=f1e207]:
+                - link "Shooting" [ref=f1e208] [cursor=pointer]:
+                  - /url: /services/shooting
+              - listitem [ref=f1e209]:
+                - link "Editing" [ref=f1e210] [cursor=pointer]:
+                  - /url: /services/video-editing
+          - generic [ref=f1e211]:
+            - heading "Company" [level=4] [ref=f1e212]
+            - list [ref=f1e213]:
+              - listitem [ref=f1e214]:
+                - link "Home" [ref=f1e215] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=f1e216]:
+                - link "Our Work" [ref=f1e217] [cursor=pointer]:
+                  - /url: /our-work
+              - listitem [ref=f1e218]:
+                - link "About Us" [ref=f1e219] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=f1e220]:
+                - link "Blog" [ref=f1e221] [cursor=pointer]:
+                  - /url: /blog
+              - listitem [ref=f1e222]:
+                - link "Studio Pricing" [ref=f1e223] [cursor=pointer]:
+                  - /url: /pricing
+              - listitem [ref=f1e224]:
+                - link "Contact" [ref=f1e225] [cursor=pointer]:
+                  - /url: /contact
+          - generic [ref=f1e226]:
+            - generic [ref=f1e227]:
+              - heading "Consultancy" [level=4] [ref=f1e228]
+              - list [ref=f1e229]:
+                - listitem [ref=f1e230]:
+                  - link "Consultancy" [ref=f1e231] [cursor=pointer]:
+                    - /url: /services/consultancy
+            - generic [ref=f1e232]:
+              - heading "Legal" [level=4] [ref=f1e233]
+              - list [ref=f1e234]:
+                - listitem [ref=f1e235]:
+                  - link "Terms & Conditions" [ref=f1e236] [cursor=pointer]:
+                    - /url: /terms
+                - listitem [ref=f1e237]:
+                  - link "Privacy Policy" [ref=f1e238] [cursor=pointer]:
+                    - /url: /privacy-policy
+                - listitem [ref=f1e239]:
+                  - link "Refund Policy" [ref=f1e240] [cursor=pointer]:
+                    - /url: /refund-policy
+        - paragraph [ref=f1e242]: © 2026 Podversal Studio · A Unit Krishiyug Technologies Pvt. Ltd. All rights reserved.
+  - alert [ref=f1e243]
