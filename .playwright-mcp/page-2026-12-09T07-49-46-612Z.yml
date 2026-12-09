@@ -1,0 +1,156 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - link [ref=e6] [cursor=pointer]:
+          - /url: /
+          - img "Podversal Studio" [ref=e8]
+        - generic [ref=e9]:
+          - link "Home" [ref=e10] [cursor=pointer]:
+            - /url: /
+          - link "Pricing" [ref=e11] [cursor=pointer]:
+            - /url: /pricing
+          - link "Our Work" [ref=e12] [cursor=pointer]:
+            - /url: /our-work
+          - link "Blog" [ref=e13] [cursor=pointer]:
+            - /url: /blog
+          - link "About Us" [ref=e14] [cursor=pointer]:
+            - /url: /about
+          - link "Our Team" [ref=e15] [cursor=pointer]:
+            - /url: /team
+          - link "Contact" [ref=e16] [cursor=pointer]:
+            - /url: /contact
+        - link "Book Now" [ref=e18] [cursor=pointer]:
+          - /url: /contact
+    - main [ref=e20]:
+      - generic [ref=e21]:
+        - heading "Our Team" [level=1] [ref=e22]
+        - paragraph [ref=e23]: The people behind Podversal Studio.
+    - link "Chat on WhatsApp" [ref=e25] [cursor=pointer]:
+      - /url: https://wa.me/917827882058?text=Hi%2C%20I%20would%20like%20to%20book%20a%20studio%20session%20at%20Podversal%20Studio.%20Please%20share%20availability%20and%20pricing.
+      - generic: Chat with us
+    - button "Back to top"
+    - contentinfo [ref=e30]:
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]:
+            - img "Podversal Studio" [ref=e42]
+            - paragraph [ref=e43]: A tech and digital marketing team with its own studio in Greater Noida West.
+            - generic [ref=e44]: NX One, Tower 4, Greater Noida West, Uttar Pradesh, 201306
+            - generic [ref=e45]:
+              - link "YouTube" [ref=e46] [cursor=pointer]:
+                - /url: https://studio.youtube.com/channel/UCDpE8P1-l7zT8VyqoA3gRpw
+              - link "Instagram" [ref=e49] [cursor=pointer]:
+                - /url: https://www.instagram.com/podversalhq?igsh=NGRveGs1ZTc2bWRu
+              - link "LinkedIn" [ref=e52] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/podversal-studio/
+              - link "Facebook" [ref=e55] [cursor=pointer]:
+                - /url: https://www.facebook.com/share/1CmPL6rWtj/
+          - generic [ref=e58]:
+            - heading "IT Services" [level=4] [ref=e59]
+            - list [ref=e60]:
+              - listitem [ref=e61]:
+                - link "Software Development" [ref=e62] [cursor=pointer]:
+                  - /url: /services/software-development
+              - listitem [ref=e63]:
+                - link "Web Development" [ref=e64] [cursor=pointer]:
+                  - /url: /services/website-development
+              - listitem [ref=e65]:
+                - link "Ecommerce Website Development" [ref=e66] [cursor=pointer]:
+                  - /url: /services/ecommerce-website-development
+              - listitem [ref=e67]:
+                - link "SaaS Development" [ref=e68] [cursor=pointer]:
+                  - /url: /services/saas-development
+              - listitem [ref=e69]:
+                - link "Mobile Application Development" [ref=e70] [cursor=pointer]:
+                  - /url: /services/mobile-app-development
+              - listitem [ref=e71]:
+                - link "UI/UX Designing" [ref=e72] [cursor=pointer]:
+                  - /url: /services/ui-ux-design
+              - listitem [ref=e73]:
+                - link "Figma Designing" [ref=e74] [cursor=pointer]:
+                  - /url: /services/figma-design
+              - listitem [ref=e75]:
+                - link "Frontend Development" [ref=e76] [cursor=pointer]:
+                  - /url: /services/frontend-development
+              - listitem [ref=e77]:
+                - link "Backend Development" [ref=e78] [cursor=pointer]:
+                  - /url: /services/backend-development
+              - listitem [ref=e79]:
+                - link "DevOps" [ref=e80] [cursor=pointer]:
+                  - /url: /services/devops
+          - generic [ref=e81]:
+            - heading "Digital Marketing" [level=4] [ref=e82]
+            - list [ref=e83]:
+              - listitem [ref=e84]:
+                - link "Search Engine Optimization Service" [ref=e85] [cursor=pointer]:
+                  - /url: /services/seo-service
+              - listitem [ref=e86]:
+                - link "Social Media Marketing Service" [ref=e87] [cursor=pointer]:
+                  - /url: /services/social-media-management
+              - listitem [ref=e88]:
+                - link "Performance Marketing Service" [ref=e89] [cursor=pointer]:
+                  - /url: /services/performance-marketing
+              - listitem [ref=e90]:
+                - link "Email Marketing Service" [ref=e91] [cursor=pointer]:
+                  - /url: /services/email-marketing
+              - listitem [ref=e92]:
+                - link "WhatsApp Marketing Service" [ref=e93] [cursor=pointer]:
+                  - /url: /services/whatsapp-marketing
+              - listitem [ref=e94]:
+                - link "Content Marketing Service" [ref=e95] [cursor=pointer]:
+                  - /url: /services/content-marketing
+              - listitem [ref=e96]:
+                - link "Lead Generation" [ref=e97] [cursor=pointer]:
+                  - /url: /services/lead-generation
+              - listitem [ref=e98]:
+                - link "Content Creation" [ref=e99] [cursor=pointer]:
+                  - /url: /services/content-creation
+              - listitem [ref=e100]:
+                - link "Shooting" [ref=e101] [cursor=pointer]:
+                  - /url: /services/shooting
+              - listitem [ref=e102]:
+                - link "Editing" [ref=e103] [cursor=pointer]:
+                  - /url: /services/video-editing
+          - generic [ref=e104]:
+            - heading "Company" [level=4] [ref=e105]
+            - list [ref=e106]:
+              - listitem [ref=e107]:
+                - link "Home" [ref=e108] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e109]:
+                - link "Our Work" [ref=e110] [cursor=pointer]:
+                  - /url: /our-work
+              - listitem [ref=e111]:
+                - link "About Us" [ref=e112] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e113]:
+                - link "Blog" [ref=e114] [cursor=pointer]:
+                  - /url: /blog
+              - listitem [ref=e115]:
+                - link "Studio Pricing" [ref=e116] [cursor=pointer]:
+                  - /url: /pricing
+              - listitem [ref=e117]:
+                - link "Contact" [ref=e118] [cursor=pointer]:
+                  - /url: /contact
+          - generic [ref=e119]:
+            - generic [ref=e120]:
+              - heading "Consultancy" [level=4] [ref=e121]
+              - list [ref=e122]:
+                - listitem [ref=e123]:
+                  - link "Consultancy" [ref=e124] [cursor=pointer]:
+                    - /url: /services/consultancy
+            - generic [ref=e125]:
+              - heading "Legal" [level=4] [ref=e126]
+              - list [ref=e127]:
+                - listitem [ref=e128]:
+                  - link "Terms & Conditions" [ref=e129] [cursor=pointer]:
+                    - /url: /terms
+                - listitem [ref=e130]:
+                  - link "Privacy Policy" [ref=e131] [cursor=pointer]:
+                    - /url: /privacy-policy
+                - listitem [ref=e132]:
+                  - link "Refund Policy" [ref=e133] [cursor=pointer]:
+                    - /url: /refund-policy
+        - paragraph [ref=e135]: © 2026 Podversal Studio · A Unit Krishiyug Technologies Pvt. Ltd. All rights reserved.
+  - alert [ref=e136]

@@ -47,8 +47,8 @@ export default function TeamPage() {
   return (
     <div className="team-theme dark min-h-screen bg-[#111111]">
       <Navbar />
-      <main className="pt-[68px] sm:pt-[80px]">
-        <div className="site-wrap pb-6 pt-1 sm:pb-24 sm:pt-10">
+      <main className="pt-[80px]">
+        <div className="site-wrap pb-6 pt-3 sm:pb-24 sm:pt-10">
           <h1 className="text-center text-3xl font-semibold leading-tight tracking-[-0.02em] text-white sm:text-5xl">Our Team</h1>
           <p className="mx-auto mt-1.5 max-w-xl sm:mt-4 text-balance text-center text-sm leading-relaxed text-white/60 sm:text-base">
             The people behind Podversal Studio.
