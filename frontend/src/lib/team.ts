@@ -7,18 +7,18 @@ import type { LanyardMember } from "@/components/ui/team-lanyard-rail";
  */
 /** Designation, photo and description of the people we have them for, by name. */
 const DETAILS: Record<string, Pick<Partial<LanyardMember>, "role" | "image" | "photo" | "bio">> = {
-  "Deepanshi Paliwal": { role: "Chief Operating Officer", image: "/team/deepanshi-studio-portrait.jpg", photo: "/team/deepanshi-studio.jpg" },
+  "Deepanshi Paliwal": { role: "Operations Head", image: "/team/deepanshi-studio-portrait.jpg", photo: "/team/deepanshi-studio.jpg" },
   "Suraj Mandal": { role: "Senior Video Editor", image: "/team/suraj-portrait.jpg", photo: "/team/suraj.jpg" },
-  "Kanishka Sharma": { role: "Fashion & Makeup Director", image: "/team/kanishka-portrait.jpg", photo: "/team/kanishka.jpg" },
-  "Hanshika Shanvi": { role: "Chief Experience Officer", image: "/team/hanshika-portrait.jpg", photo: "/team/hanshika.jpg" },
+  "Kanishka Sharma": { role: "Fashion and Makeup Artist", image: "/team/kanishka-portrait.jpg", photo: "/team/kanishka.jpg" },
+  "Hanshika Shanvi": { role: "Software Developer", image: "/team/hanshika-portrait.jpg", photo: "/team/hanshika.jpg" },
   "Abhishek Mishra": { role: "Mobile Application Developer", image: "/team/abhishek-mishra-portrait.jpg", photo: "/team/abhishek-mishra.jpg" },
   "Ritu Mishra": { role: "Social Media Executive", image: "/team/ritu-portrait.jpg", photo: "/team/ritu.jpg" },
   "Alok Sharma": { role: "Facility Manager", image: "/team/alok-portrait.jpg", photo: "/team/alok.jpg" },
-  "Shivam Kumar": { role: "Chief Technology Officer", image: "/team/shivam-portrait.jpg", photo: "/team/shivam.jpg" },
+  "Shivam Kumar": { role: "Technical Head", image: "/team/shivam-portrait.jpg", photo: "/team/shivam.jpg" },
   "Nitish Sahay": { role: "Founder", image: "/team/nitish-portrait.jpg", photo: "/team/nitish.jpg" },
   "Sandeep Verma": { role: "Co-Founder", image: "/team/sandeep-portrait.jpg", photo: "/team/sandeep.jpg" },
   "Abhishek Pratap Maurya": { role: "Cinematographer", image: "/team/abhishek-maurya-portrait.jpg", photo: "/team/abhishek-maurya.jpg" },
-  "Rohan Mech": { role: "Creative Producer", image: "/team/rohan-portrait.jpg", photo: "/team/rohan.jpg" },
+  "Rohan Mech": { role: "Video Editor", image: "/team/rohan-portrait.jpg", photo: "/team/rohan.jpg" },
 };
 
 const NAMES = [

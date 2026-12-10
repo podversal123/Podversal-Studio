@@ -5,6 +5,8 @@ import { useState, useRef, useEffect } from "react";
 import Navbar from "@/components/marketing/Navbar";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
 import StudioGlobe from "@/components/ui/studio-globe";
+import DartSendButton from "@/components/ui/dart-send-button";
+import ContactSuccess from "@/components/marketing/ContactSuccess";
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
@@ -55,14 +57,12 @@ function Dots() {
 }
 
 function ContactForm() {
-  const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    setSubmitting(true);
+  // the button shows "Sent" only if this resolves
+  const send = async () => {
+    const fd = new FormData(formRef.current);
     try {
       await api.post("/notifications/contact", {
         name: fd.get("name"),
@@ -74,24 +74,18 @@ function ContactForm() {
 ${fd.get("message")}`
           : fd.get("message"),
       });
-      setSent(true);
-    } catch {
+    } catch (err) {
       toast.error("Something went wrong. Please try again.");
-    } finally {
-      setSubmitting(false);
+      throw err;
     }
   };
 
   if (sent) {
-    return (
-      <div role="status" className="rounded-xl border border-[#E5312A]/30 bg-[#E5312A]/10 px-6 py-8 text-center text-base leading-relaxed text-white sm:text-lg">
-        Thank you. Your enquiry has been received. Our team will get back to you within a few hours.
-      </div>
-    );
+    return <ContactSuccess onReset={() => setSent(false)} />;
   }
 
   return (
-    <form ref={formRef} className="flex flex-col gap-4" onSubmit={handleSubmit}>
+    <form ref={formRef} className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label htmlFor="c-name" className={LABEL}>Name</label>
@@ -161,14 +155,14 @@ ${fd.get("message")}`
         />
       </div>
 
-      <button
+      <DartSendButton
         type="submit"
-        disabled={submitting}
-        className="group mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#E5312A] px-8 text-sm font-semibold text-white transition-colors hover:bg-[#cc2a24] disabled:cursor-not-allowed disabled:opacity-50 sm:w-fit"
-      >
-        {submitting ? "Sending…" : "Send Message"}
-        {!submitting && <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />}
-      </button>
+        tone="brand"
+        label="Send Message"
+        className="mt-1 self-center sm:self-start"
+        onSend={send}
+        onSent={() => setSent(true)}
+      />
     </form>
   );
 }
