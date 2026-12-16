@@ -76,7 +76,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3">
 
             <Link
-              href="/contact"
+              href="/book"
               className="glow-btn"
             >
               <span className="glow-dots" aria-hidden />Book Now
@@ -122,7 +122,7 @@ export default function Navbar() {
               })}
             </ul>
             <div className="mt-5" style={{ animation: 'menu-item .35s 400ms ease-out both' }}>
-              <Link href="/contact" className="glow-btn w-full" onClick={() => setMenuOpen(false)}>
+              <Link href="/book" className="glow-btn w-full" onClick={() => setMenuOpen(false)}>
                 <span className="glow-dots" aria-hidden />Book Now
               </Link>
               <p className="mt-4 text-center text-xs text-[#8a8a8a]">Podcast &amp; video studio · Greater Noida West</p>

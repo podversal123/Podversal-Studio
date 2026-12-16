@@ -101,7 +101,7 @@ export default function PricingPage() {
                 {/* Bottom CTA */}
                 <div className="p-6 pt-0 space-y-2">
                   <Link
-                    href="/contact"
+                    href="/book"
                     className="block w-full text-center bg-gray-900 dark:bg-black hover:bg-[#E5312A] text-white font-bold py-4 text-[11px] tracking-[0.22em] uppercase transition-colors"
                   >
                     Book Now
