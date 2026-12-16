@@ -63,17 +63,25 @@ function ContactForm() {
   // the button shows "Sent" only if this resolves
   const send = async () => {
     const fd = new FormData(formRef.current);
-    try {
-      await api.post("/notifications/contact", {
-        name: fd.get("name"),
-        phone: fd.get("phone"),
-        email: fd.get("email"),
-        message: fd.get("interest")
-          ? `Interested in: ${fd.get("interest")}
+    const enquiry = {
+      name: fd.get("name"),
+      phone: fd.get("phone"),
+      email: fd.get("email"),
+      message: fd.get("interest")
+        ? `Interested in: ${fd.get("interest")}
 
 ${fd.get("message")}`
-          : fd.get("message"),
-      });
+        : fd.get("message"),
+    };
+    try {
+      await api.post("/notifications/contact", enquiry);
+      // A copy for the CRM. Not waited for, and a failure here never reaches the visitor.
+      void fetch("/api/crm-lead", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(enquiry),
+        keepalive: true,
+      }).catch(() => {});
     } catch (err) {
       toast.error("Something went wrong. Please try again.");
       throw err;
