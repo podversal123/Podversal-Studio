@@ -1,10 +1,10 @@
 "use client";
 
+import { loadContent } from "@/lib/content-client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
-import api from "@/lib/api";
 import { Play, X } from "lucide-react";
 import VideoThumbnail from "@/components/VideoThumbnail";
 import CldVideoThumb from "@/components/CldVideoThumb";
@@ -37,10 +37,7 @@ export default function VideosPage() {
   const gridAnim = useFadeIn();
 
   const fetchVideos = () => {
-    api
-      .get<StudioVideo[]>("/studio-videos/public")
-      .then((r) => setApiVideos(r.data))
-      .catch(() => {});
+    loadContent<StudioVideo>("videos").then(setApiVideos);
   };
 
   useEffect(() => {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { crmContentStrict } from "@/lib/crm-content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
@@ -19,14 +20,7 @@ interface BlogPost {
 }
 
 async function getPost(slug: string): Promise<BlogPost | null> {
-  const base = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
-  try {
-    const res = await fetch(`${base}/blogs/public/${slug}`, { next: { revalidate: 3600 } });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
-  }
+  return await crmContentStrict<BlogPost>(`blogs/${encodeURIComponent(slug)}`, { revalidate: 3600 });
 }
 
 export async function generateMetadata({

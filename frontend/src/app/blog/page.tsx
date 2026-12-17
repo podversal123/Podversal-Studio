@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { crmContentStrict } from "@/lib/crm-content";
 import BlogListClient from "./BlogListClient";
 
 export const metadata: Metadata = {
@@ -20,14 +21,7 @@ interface BlogPost {
 }
 
 async function getPosts(): Promise<BlogPost[]> {
-  const base = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
-  try {
-    const res = await fetch(`${base}/blogs/public`, { cache: "no-store" });
-    if (!res.ok) return [];
-    return await res.json();
-  } catch {
-    return [];
-  }
+  return (await crmContentStrict<BlogPost[]>("blogs", { revalidate: 3600 })) ?? [];
 }
 
 export default async function BlogPage() {

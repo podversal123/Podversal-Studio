@@ -1,5 +1,6 @@
 "use client";
 
+import { loadContent } from "@/lib/content-client";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
@@ -17,7 +18,6 @@ import {
   Pause,
   Calendar,
 } from "lucide-react";
-import api from "@/lib/api";
 import { useRefetchOnFocus } from "@/lib/use-refetch-on-focus";
 import { useFadeIn, anim } from "@/lib/use-fade-in";
 import { FEATURED_VIDEOS } from "@/lib/featured-videos";
@@ -86,14 +86,8 @@ export default function HomePage() {
   const bookHref = "/contact";
 
   const fetchPublicData = () => {
-    api
-      .get<StudioVideo[]>("/studio-videos/public")
-      .then((r) => setVideos(r.data))
-      .catch(() => {});
-    api
-      .get<BlogPost[]>("/blogs/public")
-      .then((r) => setPosts(r.data))
-      .catch(() => {});
+    loadContent<StudioVideo>("videos").then(setVideos);
+    loadContent<BlogPost>("blogs").then(setPosts);
   };
 
   useEffect(() => {

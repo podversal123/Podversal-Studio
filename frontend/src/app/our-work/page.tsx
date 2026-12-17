@@ -1,11 +1,11 @@
 'use client';
 
+import { loadContent } from "@/lib/content-client";
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Play, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import Navbar from '@/components/marketing/Navbar';
 import MarketingFooter from '@/components/marketing/MarketingFooter';
-import api from '@/lib/api';
 import { useFadeIn, anim } from '@/lib/use-fade-in';
 import { FEATURED_VIDEOS, type FeaturedVideo as StudioVideo } from '@/lib/featured-videos';
 
@@ -30,7 +30,7 @@ export default function OurWorkPage() {
   const galleryAnim = useFadeIn();
 
   useEffect(() => {
-    api.get<StudioVideo[]>('/studio-videos/public').then(r => setVideos(r.data)).catch(() => {});
+    loadContent<StudioVideo>("videos").then(setVideos);
   }, []);
 
   // Keyboard navigation for lightbox

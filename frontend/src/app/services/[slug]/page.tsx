@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { crmContent } from "@/lib/crm-content";
 import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
@@ -111,12 +112,9 @@ async function getLivePricePerHour(
   serviceType: string,
 ): Promise<number | null> {
   try {
-    const base = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
-    // Revalidate every 5 min so a dashboard price change shows up without a redeploy
-    const res = await fetch(`${base}/services`, { next: { revalidate: 3600 } });
-    if (!res.ok) return null;
-    const services: Array<{ type: string; pricePerHour: number }> =
-      await res.json();
+    // Revalidated hourly, so a price changed in the CRM shows up without a redeploy
+    const services = await crmContent<Array<{ type: string; pricePerHour: number | null }>>("services", { revalidate: 3600 });
+    if (!services) return null;
     const match = services.find((s) => s.type === serviceType);
     return match ? Number(match.pricePerHour) : null;
   } catch {

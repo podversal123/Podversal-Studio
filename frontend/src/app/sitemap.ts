@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { crmContentStrict } from "@/lib/crm-content";
 import { ALL_CATALOG_PAGES } from '@/lib/catalog';
 
 interface PublicBlogPost {
@@ -7,14 +8,7 @@ interface PublicBlogPost {
 }
 
 async function getBlogPosts(): Promise<PublicBlogPost[]> {
-  const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
-  try {
-    const res = await fetch(`${apiBase}/blogs/public`, { next: { revalidate: 86400 } });
-    if (!res.ok) return [];
-    return await res.json();
-  } catch {
-    return [];
-  }
+  return (await crmContentStrict<PublicBlogPost[]>('blogs', { revalidate: 86400 })) ?? [];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

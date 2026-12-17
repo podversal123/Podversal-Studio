@@ -1,10 +1,10 @@
 "use client";
 
+import { loadContent } from "@/lib/content-client";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import Navbar from "@/components/marketing/Navbar";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
-import api from "@/lib/api";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRefetchOnFocus } from "@/lib/use-refetch-on-focus";
 import { useFadeIn, anim } from "@/lib/use-fade-in";
@@ -68,10 +68,7 @@ export default function GalleryPage() {
   const gridAnim = useFadeIn();
 
   const fetchImages = () => {
-    api
-      .get<GalleryImage[]>("/gallery/public")
-      .then((r) => setApiImages(r.data))
-      .catch(() => {});
+    loadContent<GalleryImage>("gallery").then(setApiImages);
   };
 
   useEffect(() => {
