@@ -21,7 +21,7 @@ interface BlogPost {
 async function getPost(slug: string): Promise<BlogPost | null> {
   const base = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
   try {
-    const res = await fetch(`${base}/blogs/public/${slug}`, { next: { revalidate: 300 } });
+    const res = await fetch(`${base}/blogs/public/${slug}`, { next: { revalidate: 3600 } });
     if (!res.ok) return null;
     return await res.json();
   } catch {

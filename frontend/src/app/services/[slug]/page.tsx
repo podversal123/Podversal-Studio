@@ -113,7 +113,7 @@ async function getLivePricePerHour(
   try {
     const base = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
     // Revalidate every 5 min so a dashboard price change shows up without a redeploy
-    const res = await fetch(`${base}/services`, { next: { revalidate: 300 } });
+    const res = await fetch(`${base}/services`, { next: { revalidate: 3600 } });
     if (!res.ok) return null;
     const services: Array<{ type: string; pricePerHour: number }> =
       await res.json();
